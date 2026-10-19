@@ -1,5 +1,55 @@
 # Systems and subsystems
 
+The [World mutation foundation](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/mutations.md)
+preserves distinct Chunk setter schedules, incremental height/skylight repair,
+live registry captures and ordered observer/neighbor calls. Log/leaf removal
+and inherited empty hooks are implemented. Other concrete descendants remain
+explicit failures; full population and synchronous gameplay closure remain open.
+
+The [Block class construction contract](https://github.com/frankischilling/minecraft-c/blob/main/docs/block/registry.md)
+and the [Item construction contract](https://github.com/frankischilling/minecraft-c/blob/main/docs/item/registry.md)
+describe the real recursive initialization cycle, 96 Block and 106 named Item
+chains, subtype/tool arrays, conditional fire setup and five shared-profile
+Random constructions. Ordinary Block initialization now completes its reached
+statistics, achievement and recipe dependencies; other entry orders retain
+their documented failures. Full startup and gameplay remain open.
+
+The [World construction contract](https://github.com/frankischilling/minecraft-c/blob/main/docs/world/construction.md)
+describes one stable 43-field runtime, ordered profile/clock and metadata
+construction, typed Dimension/biome ownership and a native normal provider.
+Direct, copy and already-loaded normal paths can complete their represented
+constructor tails. Fresh spawn, full registries/subclass bootstrap, population
+and live-player saving remain unfinished. The
+[Dimension observations](https://github.com/frankischilling/minecraft-c/blob/main/docs/reference/dimension.md)
+qualify standalone factory/array/table/angle scenarios separately from World
+startup.
+
+The [shared World registry](https://github.com/frankischilling/minecraft-c/blob/main/docs/world/registry.md)
+is bound before the first allocation without initializing Block. Native borrows
+protect its lifetime across RAW, failed and retired Worlds. Material and spawn
+queries perform real active use after acquiring the block/top result. Numerical
+biome IDs and generator composition remain separate from the concrete
+[shared Biome registry](https://github.com/frankischilling/minecraft-c/blob/main/docs/world/biome-registry.md).
+That module owns actual objects, spawn lists/Class handles and reference arrays,
+and performs the real lookup after climate stores. Class-bound Dimension setup
+retains actual normal/fixed managers, independent Registry borrows and source-
+ordered reference caches. Retained managers can outlive their Worlds. Live
+generation and population joins remain unfinished.
+
+The [concrete World lighting operations](https://github.com/frankischilling/minecraft-c/blob/main/docs/world/runtime-lighting.md)
+use current provider presence/getter calls and actual C/A storage. Distinct
+owned regions preserve their addresses through merging and list growth. Native
+retirement retains C until final free. The
+[generated Chunk owner](https://github.com/frankischilling/minecraft-c/blob/main/docs/world/chunk-objects.md)
+adopts the original block allocation, retains actual child identities, and runs
+live finishing through these World operations. All 38 selected native cases
+pass on MSVC/GCC/Clang; full generation and propagation remain unfinished.
+
+The [World block access contract](https://github.com/frankischilling/minecraft-c/blob/main/docs/world/blocks.md)
+adds real acquired metadata reads and quiet writes, normal dirty marking and
+blank no-op success. Block-ID handlers, notifying wrappers and complete
+registry/bootstrap remain unfinished.
+
 Project-owned runtime code uses C17. Implementations live under
 `src/<system>/<subsystem>/`; public headers mirror those paths under `include/mc/`,
 and tests mirror them under `tests/`. Create folders with actual implementations

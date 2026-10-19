@@ -1,5 +1,55 @@
 # Build and tests
 
+The [mutation foundation](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/mutations.md)
+passes 218 new checks within 52 selected cases on MSVC/GCC/Clang, with Linux
+ASan/UBSan and leak detection. All 618 selected inputs and 44 products per host
+are retained. Separate fresh original direct-Chunk experiments cover 25 calls
+per side, with matching local arrays/scalars/outcomes and preserved context.
+They have no native replay yet and do not qualify complete cached population,
+dedicated routes or original save interoperability.
+
+The [generated Chunk contracts](https://github.com/frankischilling/minecraft-c/blob/main/docs/world/chunk-objects.md)
+pass 33,458 checks within all 38 selected cases on MSVC/GCC/Clang, with Linux
+ASan/UBSan and leak detection. Real owners retain their identities through
+finishing and array save/reload; quota and lifetime failures preserve reached
+effects. All 596 inputs and 35 products per host are retained; formatting passes
+313 C/header files. Full GAME generation, population and save acceptance remain
+unfinished; these tests provide no new executed-original Chunk comparison.
+
+The [concrete World height/queue contracts](https://github.com/frankischilling/minecraft-c/blob/main/docs/world/runtime-lighting.md)
+pass 177 height and 2,000,382 queue checks within 33 selected cases on
+MSVC/GCC/Clang, with Linux ASan/UBSan and leak detection. Real million-entry
+overflow, nonempty allocation-peak failure and exact console order are covered.
+All 588 inputs and 33 products per host are retained; formatting passes 305
+C/header files. These are native client-World contracts, without a new original
+World or complete generation/population comparison.
+
+The [Biome observations](https://github.com/frankischilling/minecraft-c/blob/main/docs/reference/biome-registry.md)
+capture ordinary bootstrap, six graph snapshots and 3,824 raw-bit queries per
+side. Public replay uses these observations without Java or original archives.
+All 26 selected cases pass on MSVC/GCC/Clang, including 101,396 registry,
+609 reference-sampling and 33,155 numerical checks. Graph replay passes with
+synthetic and imported resources, including 20 corruption guards. Linux uses
+ASan/UBSan and leak detection; all 575 inputs and 26 products per host are
+retained. Formatting passes 292 C/header files.
+
+The [World registry integration](https://github.com/frankischilling/minecraft-c/blob/main/docs/world/registry.md)
+passes 22 selected cases on MSVC/GCC/Clang, including 150 constructed World
+checks, existing recorded-observation replays and Linux sanitizers. All 559
+code/tool/fixture inputs match retained copies; 22 products per host are
+retained. Formatting passes 284 C/header files. This does not qualify complete
+fresh-world startup, population or gameplay persistence.
+
+The preceding [recipe initialization](https://github.com/frankischilling/minecraft-c/blob/main/docs/item/recipes.md)
+checkpoint constructs all 151 recipes and ten smelts, and completes the crafting
+statistics array. Thirty original captures cover five entry orders on both
+sides. All ten numeric graphs and catalogs, plus both Stack projections, match
+MSVC/GCC/Clang. All 30 selected Windows and 32 cases per Linux compiler pass,
+with Linux sanitizers. Ordinary Statistics and Block initialization returns;
+Item and direct managers preserve their recorded null-reference failures.
+Full World startup, crafting/furnace gameplay, population, synchronous mutations
+and persistence acceptance remain unfinished.
+
 Use a C17 compiler, CMake 3.24+, Ninja, and Python 3.10+ for tests. The current
 baseline is x86-64 Linux and Windows. Public tests need no display, audio,
 Minecraft assets, account, or JVM. Storage links statically to zlib 1.3.2;
@@ -32,6 +82,58 @@ importer.
 GCC/Clang builds support `MC_ENABLE_SANITIZERS=ON`, including
 the zlib dependency. CI runs native Windows MSVC and Linux GCC/Clang plus
 clang-format18. No original JARs/assets are downloaded by CI.
+
+The [joined Block](https://github.com/frankischilling/minecraft-c/blob/main/docs/block/registry.md)
+and [Item construction](https://github.com/frankischilling/minecraft-c/blob/main/docs/item/registry.md)
+passes six selected cases on MSVC and Linux GCC/Clang, with Linux sanitizers.
+The units have 102,659 Block and 530,295 Item checks covering both entry orders,
+retained aliases/subtypes, Random continuation and real allocation-budget
+failures. The finite comparisons match all
+[33,064 Item rows](https://github.com/frankischilling/minecraft-c/blob/main/docs/reference/item-registry.md)
+and [3,950 Block rows](https://github.com/frankischilling/minecraft-c/blob/main/docs/reference/block-registry.md)
+per side. Full bootstrap and broader original equivalence remain open.
+
+The [quiet metadata addition](https://github.com/frankischilling/minecraft-c/blob/main/docs/world/blocks.md)
+passes six selected native cases on MSVC and Linux GCC/Clang, with Linux
+sanitizers. The GAME case has 4,397 checks, including actual stored/blank
+identities, packed-key aliases, equal writes, bounds, retained failure effects
+and an in-memory typed codec round trip. This addition has no fresh full-suite
+or executed-original result.
+
+The [native World construction checkpoint](https://github.com/frankischilling/minecraft-c/blob/main/docs/world/construction.md)
+at `e227e57` passes all 97 public cases on MSVC and Linux GCC/Clang, with Linux sanitizers.
+Five new cases pass 12,474 native checks. The separate
+[Dimension replay](https://github.com/frankischilling/minecraft-c/blob/main/docs/reference/dimension.md)
+matches 48,782 original-derived rows per side and checks corruption/protocol
+refusals. All 377 code/tool/fixture inputs stay unchanged; clang-format 18
+passes 196 C/header files. This does not qualify complete original World
+startup, population or the entire local-original inventory.
+
+The earlier SavedData ID checkpoint passed 25 selected storage/runtime cases on native
+MSVC and Linux GCC/Clang, with Linux sanitizers. Its new unit has 196,823 checks;
+the public memory replay matches 78 original-derived rows, rejects fourteen
+altered outputs and executes four protocol refusals. The declared inventory
+was then 91, without a fresh complete-suite claim at that checkpoint.
+[SavedData evidence](https://github.com/frankischilling/minecraft-c/blob/main/docs/reference/saved-data-ids.md)
+keeps original HashMap disk order, named subtypes and actual World startup open.
+
+The preceding metadata binding checkpoint passes all 89 public cases on native
+MSVC and Linux GCC/Clang, with Linux sanitizers. Its new integration case has
+173 checks for actual live-cell ownership, callback failures, typed files and
+per-Info growth. [Binding evidence](https://github.com/frankischilling/minecraft-c/blob/main/docs/reference/world-info-runtime.md)
+keeps original World construction and live-player metadata saving open.
+
+The earlier WorldInfo ownership and no-list serialization checkpoint passed 8,465 native checks and all
+750 stable original-derived graph rows on MSVC/GCC/Clang, with Linux sanitizers.
+Fourteen verifier corruptions are rejected per compiler. This is selected
+two-case validation; its declared inventory was 88, without a fresh full-suite
+claim. [WorldInfo evidence](https://github.com/frankischilling/minecraft-c/blob/main/docs/reference/world-info.md)
+documents shared references, native error mapping and original-construction limits.
+
+The native millisecond wall clock adds 251 checks on MSVC/GCC/Clang, including
+four ordered OS brackets per compiler. Its selected five-case clock/Random run
+passes with Linux sanitizers. World construction remains unfinished; see the
+[source and test limits](https://github.com/frankischilling/minecraft-c/blob/main/docs/reference/wall-clock.md).
 
 `core/math` adds original float lookup/floor tests without Java. Its optional
 `MC_ENABLE_MATH_REFERENCE_TESTS` checks every initialized table entry and
