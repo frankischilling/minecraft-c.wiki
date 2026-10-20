@@ -1,5 +1,48 @@
 # minecraft-c
 
+The [fluid checkpoint](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/fluids.md)
+adds flowing/still bodies, mixing, solid support and actual drop construction
+prefixes. All 65 selected native cases pass on MSVC and sanitized GCC/Clang.
+Entity publication and complete synchronous population remain unfinished.
+
+The [concrete World height and lighting operations](https://github.com/frankischilling/minecraft-c/blob/main/docs/world/runtime-lighting.md)
+use the actual provider, C records and shared A. All 33 selected cases pass on
+MSVC/GCC/Clang, including 177 height and 2,000,382 queue checks with Linux
+sanitizers. These native client-World contracts add no new original World
+comparison. Live Chunk finishing, propagation, complete generation, population,
+synchronous mutations and persistence acceptance remain unfinished.
+
+The [World/Dimension Biome managers](https://github.com/frankischilling/minecraft-c/blob/main/docs/world/biome-registry.md#world-and-dimension-managers)
+retain actual shared references, cached arrays and independent Registry borrows.
+All 28 selected cases pass on MSVC/GCC/Clang, including 304 World-manager and
+386 fixed-manager checks with Linux sanitizers. These native contracts add no
+new original World comparison. Live generation, lighting, population, complete
+mutations and persistence remain unfinished.
+
+The [shared Biome module](https://github.com/frankischilling/minecraft-c/blob/main/docs/world/biome-registry.md)
+adds actual objects, spawn lists/Class handles and a source-ordered reference
+sampler. Both original graphs and 3,824 queries per side match MSVC/GCC/Clang.
+All 26 selected cases pass, including 101,396 registry and 609 sampling checks,
+with Linux sanitizers. Live generation, population and full persistence remain
+unfinished.
+
+The [World registry integration](https://github.com/frankischilling/minecraft-c/blob/main/docs/world/registry.md)
+adds shared owner lifetimes, material identities and ordered Dimension spawn
+predicates. All 22 selected cases pass on MSVC/GCC/Clang, including 150 new
+constructed checks and Linux sanitizers. Actual missing-chunk generation,
+the World/Biome join, population and full persistence remain unfinished. These
+native checks supply no new executed-original World comparison.
+
+The preceding [recipe initialization](https://github.com/frankischilling/minecraft-c/blob/main/docs/item/recipes.md)
+checkpoint constructs all 151 recipes and ten smelts, and completes the crafting
+statistics array. Thirty original captures cover five entry orders on both
+sides. All ten numeric graphs and catalogs, plus both Stack projections, match
+MSVC/GCC/Clang. All 30 selected Windows and 32 cases per Linux compiler pass,
+with Linux sanitizers. Ordinary Statistics and Block initialization returns;
+Item and direct managers preserve their recorded null-reference failures.
+Full World startup, crafting/furnace gameplay, population, synchronous mutations
+and persistence acceptance remain unfinished.
+
 The project targets Minecraft Beta 1.7.3 in C17, with a graphical single-player
 and multiplayer client plus a dedicated headless server. Players select local
 usernames; account authentication is excluded.
@@ -72,3 +115,19 @@ records the current branch, tested commits and remaining work.
 
 These pages are versioned under `docs/wiki/`. Exact tested sources, retained
 evidence and remaining work are recorded in the linked development documents.
+
+The native
+[translation consumer](https://github.com/frankischilling/minecraft-c/blob/main/docs/resources/translation.md)
+now reads imported language files on the shared class owner. Its complete
+633-property observations match both originals on MSVC/GCC/Clang. Separate
+[Properties evidence](https://github.com/frankischilling/minecraft-c/blob/main/docs/reference/properties.md)
+covers 252 recorded JDK byte-stream loads and 980 queries. These prerequisites
+do not complete statistics, registry bootstrap or population/persistence.
+
+The native
+[achievement-key loader](https://github.com/frankischilling/minecraft-c/blob/main/docs/statistics/keys.md)
+also matches all 446 entries and 453 lookups from both original JARs. Its
+[line reader](https://github.com/frankischilling/minecraft-c/blob/main/docs/reference/reader.md)
+matches 800 recorded JDK owners and 7,136 actions. Fourteen selected cases pass
+on MSVC/GCC/Clang with Linux sanitizers. Complete statistics, registry startup
+and population/persistence remain unfinished.
