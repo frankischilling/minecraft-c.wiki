@@ -1,5 +1,27 @@
 # Storage and original references
 
+The [concrete World lighting source](https://github.com/frankischilling/minecraft-c/blob/main/docs/reference/lighting.md#concrete-world-source)
+records paired height, enqueue, Light and region-constructor order. Native
+client-World tests use actual store-owned restored chunks, real allocation
+limits and explicitly controlled shared depth. They supply no new original
+World observation. Complete live generation, propagation and population remain
+unfinished; see the [runtime contract](https://github.com/frankischilling/minecraft-c/blob/main/docs/world/runtime-lighting.md).
+
+The [Biome capture](https://github.com/frankischilling/minecraft-c/blob/main/docs/reference/biome-registry.md)
+records natural ordinary initialization on both originals in three JVM modes,
+all Biome/list/record/Class aliases, six snapshots and 3,824 raw-bit queries per
+side. Complete public protocols exclude original assets. Native comparison
+distinguishes its producer policy and projects exception kinds, without
+claiming Java Throwable identity or full World startup.
+
+The [Dimension capture](https://github.com/frankischilling/minecraft-c/blob/main/docs/reference/dimension.md)
+records actual original constructors, retained arrays, standalone light tables
+and 48,739 celestial calls per side. Its public projection compares exact bits
+and identities without requiring Java or original archives. The separate
+[native World contract](https://github.com/frankischilling/minecraft-c/blob/main/docs/world/construction.md)
+documents normal constructor completion and the remaining spawn, registry,
+population, subclass and persistence dependencies.
+
 Storage provides raw NBT, gzip/zlib memory compression, metadata codecs,
 region inspection and writing, stable stored chunks, native region transport
 and world-store ownership through `mc_persistence`. The finite storage foundation
