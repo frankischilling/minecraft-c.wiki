@@ -2,12 +2,20 @@
 
 [Dedicated construction](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/dedicated-world-construction.md)
 now has actual Server and World owners, separate subclass fields and a
-duplicate-preserving Entity index. A finite MSVC/GCC/Clang development comparison
-matches 17 calls across 18 boundaries, including protected and distant drops,
-maintenance and reload. Its capture tools remain private prototypes without
-clean-source reference qualification. Public constructor and
-fluid-recursion contracts provide separate native coverage; server startup and
-general unload/restart remain unfinished.
+duplicate-preserving Entity index. Its public original-only fixture and
+production native replay preserve the measured constructor inputs and complete
+finite state. The fresh reference workflow captures and audits the supplied
+original before comparing a new native run. The
+[clean checkpoint](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/dedicated-world-construction.md#committed-checkpoint)
+at `9c87827` passes 622 local tests on MSVC/GCC/Clang and 601 hosted public/JDK
+tests. Fresh schema-2 audits and comparisons pass for seed23, seventeen calls,
+eighteen boundaries and fifteen interned original states, including population,
+full saves, protected and distant drops, maintenance and reload. All eighteen
+actual Store-token boundaries match on each side. The fixture retains its
+inherited dirty source and null tested commit. The finite profile has empty
+Entity, Tile, named-data and index collections. Server startup, networking,
+general scheduling, nonempty behavior and unrestricted unload/restart remain
+unfinished.
 
 The [fresh World population comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/natural-population.md)
 matches seed23 origin and ring profiles on client/base-server sides. The
