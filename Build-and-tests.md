@@ -1,11 +1,29 @@
 # Build and tests
 
+The [numeric-text code checkpoint](https://github.com/frankischilling/minecraft-c/actions/runs/40096880704)
+`e614fb1` passes all four hosted jobs: 216 MSVC, 219 GCC and 219 Clang tests.
+All 654 cases passed without skips, alongside 626-file formatting, controller
+mirrors and lifecycle interval checks. A compile-time Font assertion resolves
+MSVC 19.44's C4127 diagnostic without relaxing strict warnings.
+
 The [native frontend](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/startup.md)
-passes six tests on MSVC and sanitized GCC/Clang, including actual OpenGL
-contexts, and a bounded 200-frame run per compiler. Windows controls also
+passes eight focused tests on MSVC and sanitized GCC/Clang, including actual OpenGL
+contexts, and a bounded 200-frame run per compiler. Earlier Windows controls also
 cover window close, Quit, and resize to 512x384 followed by Quit. Linux CI
 enables the display test under Xvfb with software Mesa; a missing context
 fails the test.
+
+The later shared title renderer replays ordered binary32 matrix operations.
+Its conditional Windows/NVIDIA image matches all 409,920 original RGBA pixels.
+Linux retains one differing pixel against that Windows baseline; the cause
+remains unresolved. All eight focused cases pass per compiler, including
+100 actual display checks. Its ordered FontRenderer interface adds 262,377
+checks while retaining the existing 220 glyph checks. The
+[legacy float formatter](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/core/java-float-format.md)
+matches 5,708 retained JDK rows and 49,532 separate model cases per compiler
+through the public core library. All 13 selected client-disabled tests pass
+per compiler. These finite results do not complete options persistence or
+the client.
 
 The preceding complete snapshot passed 211 MSVC and 213 Clang cases.
 GCC passed 212 of 213 initially; its strict named-data replay rejected an
@@ -13,7 +31,7 @@ observed 1,253 ms backward wall-clock step. One unchanged-code retry with
 fresh OS samples passed. The failed capture remains failed. The final
 minimized-window change then passed focused frontend tests and captures on
 all three compilers. These finite results do not establish playability or
-matched original rendering. See the
+general original rendering parity. See the
 [test scope](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md)
 and [original title evidence](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/client-title.md).
 
