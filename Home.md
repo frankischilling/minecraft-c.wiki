@@ -7,9 +7,9 @@ or dedicated server yet; the C runtime requires no JVM.
 
 The [native title frontend](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/startup.md)
 draws imported resources. A separate fixed-camera inspection renders generated
-terrain. The current combined source passes 1,072 local tests: 376 Windows and
-348 per sanitized Linux compiler. The local Linux matrix is headless; Windows
-also exercises the actual graphical frontend.
+terrain. The combined RenderEngine/Biped source passes 1,151 local tests:
+389 Windows and 381 per sanitized Linux compiler. All three profiles exercise
+real graphical startup and fixed-camera World inspection.
 
 [LocalPlayer NBT](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/player-nbt.md)
 now reaches actual Inventory hooks, first-Player metadata saving and saved

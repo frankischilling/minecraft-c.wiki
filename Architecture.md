@@ -70,6 +70,10 @@ classes retain shared identities and initialization prefixes. [SavedData](https:
 keeps named MapData, ID counters and mutable color handles separate from Store
 and WorldInfo lifetimes.
 
+The [RenderEngine](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/render-engine.md) separates CPU constructor/font state from actual Display resources.
+[Biped construction](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/biped-construction.md) shares concrete model geometry without aliasing Notice's owner.
+Both pass the current full Windows/Linux matrix; normal App adoption remains unfinished.
+
 The [OpenAL backend](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/audio-backend.md) owns real devices, caches and
 workers; [sound resources](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/sound.md) retain streams and decoder state.
 Application audio startup and original device correspondence remain unfinished.
