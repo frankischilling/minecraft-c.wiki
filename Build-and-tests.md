@@ -1,13 +1,21 @@
 # Build and tests
 
-Published checkpoint `2a440c5` passes
-[all four hosted jobs](https://github.com/frankischilling/minecraft-c/actions/runs/40737361887):
+Published checkpoint `5d61f89` passes
+[all four hosted jobs](https://github.com/frankischilling/minecraft-c/actions/runs/40746811719):
 1,264 public/JDK cases, with 410 Windows, 427 GCC and 427 Clang cases. None failed
 or skipped. Formatting checks 1,220 files. Native jobs check 4,445 current source
 bindings across 2,283 distinct files before configuration and retain their
 complete test suites. Audited logs contain matching unique Start/Passed pairs;
 all four tested merge checkouts have the same complete tree as the published
 head. Supplied-original comparisons keep their separate scopes.
+
+The complete hosted suites now use four CTest workers. A timing-dependent
+owned-child fixture was corrected with a real live-inventory handshake; its
+supervisor, validation assertions and timeout stay unchanged. The corrected
+run retains every baseline case. Test steps take 346/355/371 seconds on
+Windows/GCC/Clang, compared with the earlier two-worker 432/417/273. These
+separate hosted observations include cloud/build variance and do not establish
+a general or causal speedup.
 
 The published startup-tail source has focused local coverage of 47 selected
 Windows cases. Nine Core output cases retain their earlier Windows source and
