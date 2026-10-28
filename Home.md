@@ -7,11 +7,13 @@ or dedicated server yet; the C runtime requires no JVM.
 
 The [native title frontend](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/startup.md)
 draws imported resources. A separate fixed-camera inspection renders generated
-terrain. Checkpoint `671c003` passes 1,226 hosted public/JDK tests: 398 Windows
-and 414 per Linux compiler. Later native startup checks reach actual Stats,
-callback installation, logo drawing and MouseHelper publication. The next
-unexecuted source call is Controllers.create at offset 383.
-[Build and tests](Build-and-tests) separates hosted coverage, local graphical
+terrain. Published startup-tail checkpoint `2a440c5` passes
+[all four hosted jobs](https://github.com/frankischilling/minecraft-c/actions/runs/40737361887):
+1,264 public/JDK cases, with 410 Windows and 427 per Linux compiler.
+Its focused native startup checks complete empty Controllers discovery, GL
+diagnostics and setup through offset 466. The next unexecuted operation is
+`cx` allocation at offset 470; World entry remains unfinished.
+[Build and tests](Build-and-tests) separates hosted coverage, focused native
 startup, component checks and finite original comparisons.
 
 [LocalPlayer NBT](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/player-nbt.md)

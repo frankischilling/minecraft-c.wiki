@@ -1,13 +1,36 @@
 # Build and tests
 
-Checkpoint `671c003` passes [all four hosted jobs](https://github.com/frankischilling/minecraft-c/actions/runs/40639713371):
-1,226 public/JDK cases, with 398 Windows and 414 per Linux compiler. None failed
-or skipped. Formatting covers 1,164 files. Native jobs check current source
-bindings before configuration and retain the complete test suites. The Font
-cleanup correction and preceding failed runs remain in the testing record.
-Supplied-original comparisons and newer startup additions keep separate scopes.
+Published checkpoint `2a440c5` passes
+[all four hosted jobs](https://github.com/frankischilling/minecraft-c/actions/runs/40737361887):
+1,264 public/JDK cases, with 410 Windows, 427 GCC and 427 Clang cases. None failed
+or skipped. Formatting checks 1,220 files. Native jobs check 4,445 current source
+bindings across 2,283 distinct files before configuration and retain their
+complete test suites. Audited logs contain matching unique Start/Passed pairs;
+all four tested merge checkouts have the same complete tree as the published
+head. Supplied-original comparisons keep their separate scopes.
 
-Later focused native coverage includes nineteen Windows loading-screen drawing
+The published startup-tail source has focused local coverage of 47 selected
+Windows cases. Nine Core output cases retain their earlier Windows source and
+test-header binding. Clang 18 and GCC 13 each pass 41 CPU/protocol and twelve
+real-device cases, 53 per compiler, with ASan, UBSan and leak detection. Fresh
+Windows normal Session and real-GL-error startup profiles pass 103 and 109
+checks. Startup reaches the second GL diagnostic at 466 and stops before `cx`
+allocation at 470; the last App publication remains MouseHelper `C380`.
+
+A separate Release headless build completes all 372 build steps and links the
+actual `mc_region_inspect` utility, with `MC_BUILD_CLIENT`,
+`MC_BUILD_CLIENT_SOUND`, `MC_BUILD_CLIENT_AUDIO` and `BUILD_TESTING` disabled.
+No runtime tests ran in that graph. Utility linkage does not qualify server
+behavior. The focused client cases do not establish a complete local suite,
+Linux default-directory/Session startup, original-JVM or visual correspondence,
+World entry or a playable client.
+
+Earlier hosted checkpoint `671c003` passes [all four jobs](https://github.com/frankischilling/minecraft-c/actions/runs/40639713371):
+1,226 public/JDK cases, with 398 Windows and 414 per Linux compiler. Formatting
+covers 1,164 files. The Font cleanup correction and preceding failures remain
+in the testing record.
+
+Earlier focused native coverage includes nineteen Windows loading-screen drawing
 profiles with 888 checks and nine Windows startup profiles with 173,090 checks
 across twelve actual Apps. Startup reaches EntityRenderer and RenderManager
 construction, then stops before statistics startup at offset 324. A combined
@@ -17,7 +40,7 @@ playable session. The separate SaveHandler metadata/session cohort passes 27
 selected tests per Linux compiler, with native Windows coverage recorded in
 the [test record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md).
 
-The newer statistics/callback/logo/input composition reaches Controllers383
+An earlier statistics/callback/logo/input composition reaches Controllers383
 on the genuine Windows Session path (92 checks). Its Windows qualification
 retains 26 actual CTests and two direct profiles over separately recorded
 source phases. Clang and GCC each build the client and pass 56 selected CPU
@@ -73,10 +96,10 @@ individual operation profiles:
 | Water animation | 103,098 native checks and the separate exact original array/RGBA comparison |
 | Item tick | 1,089 native checks and 70 original records: 37 states, 33 complete calls and four prefixes |
 
-Earlier isolated profiles retain their own coherent products. The genuine active-App original
-profile retains its Windows LWJGL scope. Method comparisons do not establish a
-World gameplay loop, fog, normal RenderEngine startup, drawing or a playable
-client. See [active Player ticking](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/player-active-tick.md),
+Earlier isolated profiles retain their own coherent products. The genuine
+active-App original profile retains its Windows LWJGL scope. These component
+comparisons do not establish a connected World gameplay loop or original visual
+parity. Native startup and drawing results above keep their separate scopes. See [active Player ticking](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/player-active-tick.md),
 [pickup/effects](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/particles.md) and [Item ticking](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/item-tick.md).
 
 The preceding published `4a6b805`
