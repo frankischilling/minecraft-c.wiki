@@ -1,18 +1,56 @@
 # Build and tests
 
-The new [standard Block geometry](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/render-blocks.md)
-passes six focused MSVC Debug CTests in 1.61 seconds. Exact replays cover 1,680
+The [standard-lighting extension](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/standard-lighting.md)
+matches all 86 original state/parameter rows on Windows MSVC Debug. Three
+focused lighting tests pass in 2.05 seconds. The loaded-World test passes in
+18.59 seconds, preserves all 72 focus histories and saves/resources, and reaches
+Entity/TileEntity rendering at PX510 after lighting and eye-position return.
+Lit pixels and repeated interactive frames remain unfinished. Hosted
+[lighting source 0c0cc5a](https://github.com/frankischilling/minecraft-c/actions/runs/40968986848)
+passes all four jobs and 1,520 tests: Windows 484/GCC 518/Clang 518, with zero
+failures/skips and no dropped names from the preceding terrain checkpoint.
+Both Linux sanitizer profiles match all 86 lighting rows; hosted Windows runs
+the CPU control, with local device evidence described above.
+
+The preceding terrain [source checkpoint 33f12b1](https://github.com/frankischilling/minecraft-c/actions/runs/40966959872)
+passes all four jobs and 1,513 tests: Windows 483/GCC 515/Clang 515, with zero
+failures/skips and no dropped names from 6ccdc82. Linux software contexts compare
+30 ordinary N rows and leave five unsupported occlusion rows uncredited; strict
+local Windows replay compares all 35. Linux CI now caches compilation separately
+for GCC and Clang and saves successful builds before running tests. Warm builds
+take 91/85 seconds, versus 304/294 during the preceding cache population. Both
+compilers report 97.99% cache hits. These runs use different revisions and
+runner instances; every test still executes.
+The earlier native terrain qualification follows.
+
+The [terrain-submission increment](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/terrain-submission.md)
+implements N outer/subset paths, recenter/JO, TG buffers and ARB query operations.
+At that checkpoint the frame called real N at PX486 and reached the explicit
+U.b496 dependency. Seven selected MSVC Debug targets were built one at a time;
+all eight focused CTests pass in 4.51 seconds, zero failures/skips. Whole-N
+comparisons cover 12 CPU failure profiles and 35 exact device rows. The loaded
+UI separately passes 704 checks in 12.69 seconds, preserves all 72 focus histories
+and resource/save bytes, and reaches 496. Its inspected back buffer shows real
+authored grass terrain with Sky and no HUD. That local result included no ALL
+build or local Linux runtime suite. Issued-query
+N execution, including a 17-entry case, and matched whole frames remain outside
+the qualification. The [testing record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md#terrain-submission-windows-qualification)
+records the fixture corrections and first hosted attempt.
+
+The following [standard Block geometry](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/render-blocks.md)
+results belong to the previous checkpoint `6ccdc82`. Six focused MSVC Debug CTests
+passed in 1.61 seconds. Exact replays covered 1,680
 face/float-color rows, 25 flat calls, 48 AO calls, 25 Block colors and seven
-actual static AO queries. Native DK controls publish one draw with 36 expanded
-vertices and preserve that list across a following specialized-family failure.
-The loaded UI passes 702 checks, preserves saves/resources and all 72 focus
-histories, and reaches terrain submission at `px.a(FJ)V:486`. Its inspected back
-buffer still shows Sky without terrain or HUD. Hosted [source checkpoint 6ccdc82](https://github.com/frankischilling/minecraft-c/actions/runs/40947497797)
-passes all four jobs and 1,490 tests: Windows 478 in 338.57 seconds, GCC 506
-in 200.46 seconds and Clang 506 in 365.99 seconds. There are zero failures/skips,
+actual static AO queries. Native DK controls published one draw with 36 expanded
+vertices and preserved it across a following specialized-family failure.
+The loaded UI passed 702 checks, preserved saves/resources and all 72 focus
+histories, and reached PX486 before submission was connected. Its inspected
+back buffer showed Sky without terrain or HUD. Hosted [source checkpoint 6ccdc82](https://github.com/frankischilling/minecraft-c/actions/runs/40947497797)
+passed all four jobs and 1,490 tests: Windows 478 in 338.57 seconds, GCC 506
+in 200.46 seconds and Clang 506 in 365.99 seconds. There were zero failures/skips,
 no dropped preceding test names and five additions per platform. Formatting
-checks 1,557 files. Runtime/test sources remain that qualified checkpoint;
-subsequent record edits change only documentation and current bindings. The
+checked 1,557 files. Runtime/test sources qualified there were those of `6ccdc82`;
+subsequent record edits changed documentation and bindings. The
 remaining totals below qualify the earlier cache/compiler checkpoint.
 
 The preceding [cache/compiler checkpoint](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/chunk-compilation.md)
