@@ -1,17 +1,51 @@
 # Build and tests
 
-Checkpoint `37dc83f` passes [all four hosted jobs](https://github.com/frankischilling/minecraft-c/actions/runs/40544932686):
-1,127 public/JDK cases, with 367 Windows and 380 per Linux compiler. All 1,115
-preceding cases remain; four public resource-observer checks are added per
-compiler. Actual checkout `5b671b26` matches the checkpoint's
-`fdda932e6f3578c1ec37cde5d0762cbc2601a3ed` tree and all 2,027 archived blobs.
-Independent raw-log readback confirms unique Start/Passed pairs with no skips
-or failures. Formatting covers 1,027 C/header files; controller mirrors and
-556 positive/2,011 negative lifecycle controls pass per platform.
-Supplied-original comparisons and later startup source proposals keep their
-separate scope.
+The current Windows MSVC Debug source passes 460 selected CTests without
+failures or skips, including real startup windows, resource HTTP/XML and source
+menu controls. The selection excludes configured reference-label profiles.
+Formatting checks 1,319 files. A separate headless Release ALL build passes.
+Current Linux qualification remains separate.
 
-The later normal-startup graph builds ALL on MSVC, Clang and GCC. Windows
+Hosted baseline `5d61f89` passes [all four jobs](https://github.com/frankischilling/minecraft-c/actions/runs/40746811719):
+410 Windows cases and 427 per Linux compiler, 1,264 total, without skips.
+The [testing record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md)
+keeps this hosted baseline separate from newer local results.
+[Build instructions](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/building.md)
+cover prerequisites, resource import and opt-in window/reference profiles.
+
+CI caches CTest timing estimates by platform/compiler and retains four workers
+and complete suites. A later warm hosted run must establish the speedup.
+
+## Earlier checkpoints
+
+
+Checkpoint `671c003` passes [all four hosted jobs](https://github.com/frankischilling/minecraft-c/actions/runs/40639713371):
+1,226 public/JDK cases, with 398 Windows and 414 per Linux compiler. None failed
+or skipped. Formatting covers 1,164 files. Native jobs check current source
+bindings before configuration and retain the complete test suites. The Font
+cleanup correction and preceding failed runs remain in the testing record.
+Supplied-original comparisons and newer startup additions keep separate scopes.
+
+Later focused native coverage includes nineteen Windows loading-screen drawing
+profiles with 888 checks and nine Windows startup profiles with 173,090 checks
+across twelve actual Apps. Startup reaches EntityRenderer and RenderManager
+construction, then stops before statistics startup at offset 324. A combined
+source snapshot also passes 29 selected CTests on both sanitized Clang and GCC
+builds and links the native client. These selected runs do not establish a
+playable session. The separate SaveHandler metadata/session cohort passes 27
+selected tests per Linux compiler, with native Windows coverage recorded in
+the [test record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md).
+
+The newer statistics/callback/logo/input composition reaches Controllers383
+on the genuine Windows Session path (92 checks). Its Windows qualification
+retains 26 actual CTests and two direct profiles over separately recorded
+source phases. Clang and GCC each build the client and pass 56 selected CPU
+plus six real graphics cases; the GCC source includes the later strict-warning
+correction. A separate headless encoder scope passes fifteen selected cases
+per compiler, including 91 new checks. These are focused native results;
+World entry and a connected playable session remain unfinished.
+
+An earlier normal-startup graph builds ALL on MSVC, Clang and GCC. Windows
 passes 67 distinct selected CTests; Clang and GCC each pass 74 distinct cases
 across 81 executions. None failed or skipped. This focused scope retains
 774 constructor and 196,715 array/class checks and is separate from the
