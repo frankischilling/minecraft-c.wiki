@@ -11,6 +11,11 @@ terrain. The normal startup owner now reaches resource-thread construction and
 start, followed by the final GL diagnostic. GuiIngame caller allocation at
 Minecraft offset 697 remains unconnected. Independent source-screen owners
 cover splash loading, initialization and buttons.
+
+Hosted baseline `5d61f89` passes
+[all four jobs](https://github.com/frankischilling/minecraft-c/actions/runs/40746811719):
+1,264 public/JDK cases, with 410 Windows and 427 per Linux compiler. That hosted
+result predates the newer resource-thread and menu additions.
 [Build and tests](Build-and-tests) separates hosted coverage, local graphical
 startup, component checks and finite original comparisons.
 

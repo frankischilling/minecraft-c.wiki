@@ -62,8 +62,8 @@ controller updates, mining, item use and complete World entry remain unfinished.
 
 The water owner has its CPU animation body on the existing arrays and shared
 Math profile. Its [comparison guide](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/tests/reference/client/water_animation/README.md)
-records the finite raw-array/RGBA scope. Texture registration and upload remain
-unfinished. [Notice/model ownership](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/achievement-notice.md) is also
+records the finite raw-array/RGBA scope. The reached normal startup now registers
+the water effect; the isolated comparison does not establish GPU correspondence. [Notice/model ownership](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/achievement-notice.md) is also
 separate from notice and Item drawing.
 
 [World rendering](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/world-renderer.md) remains a fixed inspection of a
