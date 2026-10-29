@@ -1,12 +1,26 @@
 # Build and tests
 
-The current Windows MSVC Debug source passes 460 selected CTests without
-failures or skips, including real startup windows, resource HTTP/XML and source
-menu controls. The selection excludes configured reference-label profiles.
-Formatting checks 1,319 files. A separate headless Release ALL build passes.
-Current Linux qualification remains separate.
+The current Windows MSVC Debug source passes all 460 selected CTests without
+failures or skips in 207.15 seconds. The selection excludes configured
+reference-label profiles. Nine focused cases also pass, including real normal
+Session and GL-error startup through the source startup return, statistics and
+source-file deletion, and MouseHelper CPU behavior. MouseHelper methods pass
+4,225 CPU checks and 91 real-window checks; four consecutive window runs pass.
+Formatting checks 1,325 files. A separate headless Release ALL build passes.
+These results do not establish Linux qualification, original visual
+correspondence, a running dedicated server or a playable session.
 
-Hosted baseline `5d61f89` passes
+Published source `8288290` has a [failed hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/40792366222).
+GCC passes all 452 cases. Clang passes 451 of 452; `client.source_gl_startup_device`
+fails during Display creation, and its log does not establish the underlying
+cause. Windows stops during compilation on MSVC C4127 for a constant layout
+condition. Formatting passes for 1,319 files. Both Linux jobs have 452 unique
+Start/result pairs and zero skips; all four tested checkout trees match the
+published source. The current source preserves the layout invariants with
+compile-time assertions and adds actual Display error details without changing
+the failing check. A later hosted run must verify those changes.
+
+Earlier hosted baseline `5d61f89` passes
 [all four hosted jobs](https://github.com/frankischilling/minecraft-c/actions/runs/40746811719):
 1,264 public/JDK cases, with 410 Windows, 427 GCC and 427 Clang cases. None failed
 or skipped. Formatting checks 1,220 files. Native jobs check 4,445 current source
@@ -28,10 +42,18 @@ keeps this hosted baseline separate from the newer local results.
 [Build instructions](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/building.md)
 cover prerequisites, resource import and opt-in window/reference profiles.
 
-CI now caches CTest timing estimates by platform/compiler and retains four
-workers and complete suites. A later warm hosted run must establish the speedup.
+CI caches CTest timing estimates by platform/compiler and retains four workers
+and complete suites. Both Linux jobs in the `8288290` run had cold timing
+caches; the successful GCC job saved its estimates. A later warm hosted run
+must establish any speedup.
 
 ## Earlier checkpoints
+
+The preceding resource-startup increment passed 460 selected CTests without
+failures or skips, including real startup windows, resource HTTP/XML and source
+menu controls. The selection excludes configured reference-label profiles.
+Formatting checked 1,319 files. A separate headless Release ALL build passed.
+That local result did not establish Linux qualification.
 
 An earlier startup-tail source has focused local coverage of 47 selected
 Windows cases. Nine Core output cases retain their earlier Windows source and

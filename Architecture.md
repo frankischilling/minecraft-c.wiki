@@ -17,10 +17,12 @@ owners have separate [native coverage](https://github.com/frankischilling/minecr
 The [normal startup owner](Startup) now connects Display, the game directory,
 Settings, selected Pack, RenderEngine, Font, color maps, EntityRenderer and
 RenderManager on the same App. It continues through statistics, input, texture
-effects, RenderGlobal, particles and resource-thread startup. Its next
-unconnected caller operation is GuiIngame allocation at offset 697.
-The executable still uses its title/inspection entry; complete startup and
-gameplay adoption remain unfinished.
+effects, RenderGlobal, particles and resource-thread startup. The default
+no-connection path now constructs GuiIngame and the main menu, publishes the
+screen, saves statistics and completes scaled screen initialization. That
+source startup method returns; the next unconnected operation is the clock
+read in `Minecraft.run` at offset 32. The executable still uses its
+title/inspection entry; frame scheduling and gameplay adoption remain unfinished.
 
 The runtime uses C17 libraries with explicit ownership. The [architecture](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/architecture.md)
 describes the module boundaries; [parity](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/parity.md) records the qualified
