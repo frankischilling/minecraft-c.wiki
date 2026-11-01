@@ -1,5 +1,39 @@
 # World simulation
 
+## Standalone client hosting
+
+The ordinary client now owns a native Frame and distinct embedded Canvas.
+Display attaches to the child after the startup Graphics calls. Component
+resize, native Frame close and nonnull MouseHelper release are connected.
+Separate menu profiles exercise hidden/visible hosting, real focus recovery,
+physical cursor positioning after resize and terminal cleanup after native
+faults. Loaded-World focus/close, source saving and extended play remain separate
+unfinished work.
+
+The broad Windows selection retains two failed NULL-Canvas loaded tests after
+another desktop application takes focus. These results do not qualify a
+reliable loaded-World session; the detailed test record preserves their scope.
+
+[Frame and Canvas scope](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/frame-canvas.md)
+records the owners, native backend corrections and remaining limits.
+
+## Burning billboards
+
+The Entity post body now renders actual fire layers from the terrain atlas,
+with real tessellator batches and checked failure prefixes. Windows and Linux
+each pass seven finite profiles and eight fresh-process controls. The matching
+Mesa comparison pairs exact geometry, stream, texture and entry identities
+while preserving the existing matrix bound.
+
+Fourteen prepared Windows images match the original byte for byte on the same
+GPU/driver. Linux matches all seven baselines but retains drawn-image
+differences. A later registered loaded-Zombie run returns after the fire body;
+the later Canvas menu profiles retain their own scope. Loaded-World transitions
+and extended play remain unfinished.
+
+[Fire behavior and evidence](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/burning-billboards.md)
+records the finite scope and the retained earlier failures.
+
 ## LivingEntity overlays and framebuffer
 
 Hurt/death tinting and Creeper packed-color redraws now execute the actual
@@ -11,8 +45,9 @@ original alpha0/depth8/stencil0 defaults.
 Five Windows drawn images match exactly. Both Spider images retain one RGB
 pixel difference. Linux retains differences in six draws. Both hosts match all
 seven baseline images; complete image parity remains unqualified.
-[Overlay behavior and evidence](https://github.com/frankischilling/minecraft-c/blob/2de51a09e141cecb4b37ad00ed905f680c396492/docs/client/living-overlays.md)
-records the finite scope. Fire, general focus and further gameplay work remain.
+[Overlay behavior and evidence](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/living-overlays.md)
+records that checkpoint's finite scope. General focus and further gameplay
+work remain.
 
 ## Zombie environment damage
 
@@ -22,41 +57,23 @@ profiles, including a real periodic-fire Mob tick. Fatal death/drop and damage
 with a nonnull attacker remain unfinished. A fresh loaded Windows profile
 passes four World/HUD frames, model reuse and checked cleanup. The reached hurt
 overlay now runs. The final registered run with the original SDK framebuffer
-request gets past that overlay and stops at the missing fire billboard body.
+request gets past that overlay and stops at the then-missing fire billboard
+body. The later fire implementation returns from that child.
 General Canvas/focus transitions remain unfinished; earlier successes and
 failures stay recorded separately.
 
-[Damage behavior and verification](https://github.com/frankischilling/minecraft-c/blob/2de51a09e141cecb4b37ad00ed905f680c396492/docs/entity/living-damage.md)
+[Damage behavior and verification](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/living-damage.md)
 records the finite comparisons and remaining gameplay work. Single-player
 remains pre-playable.
 
-The client constructs all eleven default Mob kinds and runs their spawn
+The client constructs all eleven default Overworld Mob kinds and runs their spawn
 predicates and actual active-tick chains through genuine Living fields.
 Shared environment, action, movement and travel use real World queries; sight
 uses the World ray tracer. The loaded continuation completes 361 Chunk
 coordinates/28,880 samples, then 1,000 random-display samples/6,000 World draws.
 
-<a id="current-focused-qualification"></a>
-
-## Default Mob and Wolf interest qualification
-
-At `2f68b18`, Wolf interest reads a nearby real Player's Inventory and
-selected Stack, including Bone and Food predicates. Each host passes nine
-cases and three native controls: 531 C checks, 122 selected original values
-and 153 within-profile alias relations. Native GI.o4..186 is paired only to
-the observed GI51..126 leaf, without superclass/full-method/tick credit.
-
-Monster melee retains its actual cooldown, distance, vertical and NULL gates.
-The genuine-Pig comparison passes 605 native/360 selected checks per host,
-including two unreturned hurt61 prefixes. Damage completion is outside this
-published checkpoint. [Active ticks](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/entity/mob-active-tick.md)
-and [qualification](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/testing.md)
-record the Source ordering, failed prefixes and loaded-World limits.
-
-## Earlier eight-family checkpoint
-
-The earlier eight-family checkpoint drew Sheep, Pig, Cow, Chicken, Spider,
-Slime, Squid and Creeper. [Mob drawing](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/client/mob-drawing.md) uses the actual TH/GV, concrete
+The client draws all eleven default Overworld Mob kinds, including Wolf, Zombie and
+Skeleton with its genuine Bow. [Mob drawing](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/mob-drawing.md) uses the actual TH/GV, concrete
 renderer/model, PS and NW owners. Four independent loaded Windows sessions
 for Spider/Slime/Squid/Creeper each return four World/HUD frames: delay,
 unticked undrawn traversal, first draw and reuse, then checked cleanup.
@@ -72,7 +89,7 @@ order, dynamic Block classes, original/native pixels and whole-frame equality
 remain unpaired. Prepared matrices alone allow four float ULP or opposite-zero
 numeric equality, with raw differences retained.
 
-[PB particles](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/client/particles.md) now follow the actual Slime landing through N, eight distinct PBs,
+[PB particles](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/particles.md) now follow the actual Slime landing through N, eight distinct PBs,
 DN tick, real World movement and layer 2 sprite drawing. Both hosts pass 1,863
 native checks across five fresh processes and 67,444 selected original checks
 over seventeen operations, including four actual null failures, 180 identity
@@ -84,30 +101,29 @@ entropy and raw landing x/z remain independent. Post-array current color,
 concrete JDK buffer/List layout, boxed-Byte and flattened String identity,
 full texture-state graphs and original/native pixels retain explicit limits.
 
-[Mob ticks](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/entity/mob-active-tick.md) include the actual Creeper attack/unseen bodies. Each host passes 615
+[Mob ticks](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/mob-active-tick.md) include the actual Creeper attack/unseen bodies. Each host passes 615
 native checks and 864 selected original comparisons: nine returns, the actual
 null-World failure and two explosion-entry prefixes. The real FD/QX explosion
 remains unfinished; later death/attacking stores receive no completion credit.
 The sound fixture's empty WorldAccess List gives no audio-device coverage.
 
-This earlier checkpoint did not include Wolf, Zombie or Skeleton with its
-held Bow; the focused drawing work above supersedes that renderer limit.
-Its native loaded controls did not qualify active tutorials, Canvas
-focus/resize, Mob NBT, Source Region writes, save/detach/reload, populated
-item/HUD interactions, mining/placement, combat or TileEntities. Single-player
-remains pre-playable. Server work follows single-player, and account
+Single-player remains pre-playable. Wolf, Zombie and Skeleton with its genuine
+held Bow remain unfinished. Active achievement/tutorial notices, real Canvas
+focus/resize, Mob NBT and source-region writes, save/detach/reload, populated
+item/HUD interactions, mining/placement, combat, further Block overrides and
+TileEntities still require work. Server work follows single-player. Account
 authentication is the sole approved gameplay exclusion.
 
-[Build and tests](Build-and-tests#earlier-local-qualification-at-c88e648) records that earlier local qualification.
+[Build and tests](Build-and-tests#current-local-qualification) records current validation.
 
-The earlier full local selection is recorded at `c88e648` in [Build and tests](Build-and-tests#earlier-local-qualification-at-c88e648). A subsequent
+The full local selection is recorded at `c88e648` in [Build and tests](Build-and-tests#current-local-qualification). A subsequent
 test-only GCC repair makes the existing cosine-count assertion's `&&` grouping
 explicit within `||`, preserving C precedence and every expected count. GCC13
 with the actual target flags rejects the original and accepts the correction.
 Rebuilt Windows and Clang18 creature comparisons each retain 3,722 native checks,
 366,155 selected original checks and twelve rejected comparator corruptions.
 Production and build configuration are unchanged; hosted results keep their
-separate commit scope in [published checkpoint](https://github.com/frankischilling/minecraft-c/pull/52).
+separate commit scope in [draft PR #52](https://github.com/frankischilling/minecraft-c/pull/52).
 
 The preceding path checkpoint retains its own results below.
 
@@ -133,8 +149,8 @@ All eight original-comparison suites pass on each host. Formatting checks 1,722
 files; source bindings cover 8,107 entries across 3,450 current files.
 
 Detailed source order,
-ownership and limits are in [client pathfinding](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/world/pathfinding.md) and
-[Mob active ticks](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/entity/mob-active-tick.md). These scoped results do not
+ownership and limits are in [client pathfinding](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/pathfinding.md) and
+[Mob active ticks](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/mob-active-tick.md). These scoped results do not
 establish a playable client.
 
 ## Integration qualification
@@ -201,14 +217,13 @@ Store shutdown with that malformed source field remains unsupported.
 
 ## Earlier foundation checkpoints
 
-The [Entity render traversal](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/client/render-global-entities.md) reads actual ordinary/weather Lists and
+The [Entity render traversal](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/render-global-entities.md) reads actual ordinary/weather Lists and
 uses the same Entity's distance, frustum, camera/sleeping and Chunk-presence
-predicates. Native World leases protect retained List storage. That earlier
-foundation returned the Sheep, Pig, Cow and Chicken draws. The later default
-renderer bodies have the separate qualification above; nonempty RenderGlobal
-TileEntity rows remain explicit dependencies.
+predicates. Native World leases protect retained List storage. Current Sheep,
+Pig, Cow and Chicken draws return; the seven remaining default families and
+nonempty RenderGlobal TileEntity rows retain explicit dependencies.
 
-The [normal terminal coordinator](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/client/terminal-retirement.md)
+The [normal terminal coordinator](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/terminal-retirement.md)
 now connects menu-run shutdown to actual prefix ending, checked LL/TH retirement,
 complete retained-load classification and fresh selected-World admission. Early
 bootstrap close keeps the same graph retryable while getters stay closed.
@@ -221,15 +236,15 @@ the coordinator with its acquired World intact. Complete Format/App/service
 admission, partial-load shutdown, deferred old Worlds and complete frame drawing
 remain unfinished. There is no original shutdown equivalence claim.
 
-The same Display now handles [lit source geometry](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/client/lighting-raster.md), including actual NW
+The same Display now handles [lit source geometry](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/lighting-raster.md), including actual NW
 normal packing and compiled-list inheritance. Its finite raster qualification
-is separate from World simulation and the complete frame. The qualified
-default Mob draws use it; nonempty TileEntity drawing remains unfinished. The
+is separate from World simulation and the complete frame. The four current
+animal draws use it; remaining families and TileEntity drawing are unfinished. The
 earlier delayed N return continued through
-[particles](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/client/particle-rendering.md)
+[particles](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/particle-rendering.md)
 and translucent terrain to the weather child at932.
 
-The [ordered client scheduler](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/world/ticking.md)
+The [ordered client scheduler](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/ticking.md)
 now connects weather, spawning prefixes, provider maintenance, sky callbacks,
 time/autosave and scheduled drain in reached source order. Eleven original
 observations match native MSVC/GCC/Clang replays. Empty Player/candidate branches
@@ -241,16 +256,16 @@ ambience at `Minecraft.k:1311`. Grass, Leaves, Ice and Snow Block execute their
 actual client ticks; weather can construct a genuine Lightning Entity. Mob
 ticking/NBT/drawing, further Block overrides and gameplay remain unfinished.
 
-The [World color services](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/world/colors.md)
+The [World color services](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/colors.md)
 now supply actual raw temperature, virtual Biome sky, Dimension fog and cloud
 colors to the source renderer. Exact public replays compare 386 leaf and 432
 World-color observations across all three Dimensions. Further
-[sky leaves](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/world/sky.md)
+[sky leaves](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/sky.md)
 add 366 exact celestial/rain/star/horizon/sunrise rows, including actual provider
 array identity. These prepared-receiver scopes remain separate from complete
 World construction, frames and gameplay.
 
-The [WorldAccess interface](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/world/world-access.md)
+The [WorldAccess interface](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/world-access.md)
 uses live-list iteration and retained receiver ownership. The concrete
 RenderGlobal sky-change receiver now executes the whole `n.e()V`: it rereads
 the live DK array, tests A and !u, appends that same DK to the dirty List, then
@@ -258,11 +273,11 @@ marks it dirty. Eight prepared original profiles compare the flags, duplicate
 identities, queue order and source failure prefixes. Native allocation failures
 retain the append-before-dirty boundary and typed callback receipts.
 
-The [client compiler](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/client/chunk-compilation.md)
+The [client compiler](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/chunk-compilation.md)
 now reads those actual dirty identities, acquires the padded EW cache and
 compiles standard Block geometry into the real DK list/NW. Empty and
 standard Block sections complete. Current frame source invokes real
-[terrain submission](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/client/terrain-submission.md)
+[terrain submission](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/terrain-submission.md)
 at `px.a(FJ)V:486`; standard lighting496 and camera eye positioning504 now return
 before Entity/TileEntity rendering510. Three lighting tests pass in 2.05 seconds,
 zero failures/skips. The loaded profile passes in 18.59 seconds, preserves all 72 focus
@@ -275,7 +290,7 @@ Source queue mutations and completed cache/list
 effects survive a later failed child. Shared U class active use also
 precedes the source lighting disables.
 
-At the previous [standard Block geometry checkpoint](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/client/render-blocks.md),
+At the previous [standard Block geometry checkpoint](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/render-blocks.md),
 six focused MSVC tests passed, including 1,680 face/color rows, 25 flat rows,
 48 AO rows, 25 Block colors and seven actual static AO queries. The loaded UI
 passed 702 checks and preserved resources, saves and all 72 focus histories
@@ -319,13 +334,13 @@ controller checks passing. Its [hosted run](https://github.com/frankischilling/m
 passed all four jobs with the same test and formatting counts. This precedes the canonical naming migration and
 covers that checkpoint's native contracts and finite replays.
 
-The [canonical naming build](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/reference/minecraft-names.md)
+The [canonical naming build](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/minecraft-names.md)
 also passes all 619 local tests and 587-file formatting, including the schema-2
 redstone producer's native controls. Controller mirrors and interval checks pass
 on both platforms. Historical fixtures retain their original source pins and
 recorder identity; these checks add no original nonempty WorldAccess observation.
 
-The [synchronous redstone hooks](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/world/redstone.md)
+The [synchronous redstone hooks](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/redstone.md)
 now run real World mutations, recursive strength updates and shared notification
 snapshots. Native contracts cover both sides, a 25-cell path, vertical connections,
 loops, drops and partial failures. A second 350-check case covers negative and
@@ -345,7 +360,7 @@ qualification, original callback-driven reentry comparison,
 wider persistence/failure schedules and default identity generation
 remain required.
 
-The [redstone position Set](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/reference/redstone-position-set.md)
+The [redstone position Set](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/redstone-position-set.md)
 has full coordinate equality, ordered bucket/tree operations and reclaimable
 Registry storage. Shallow snapshots survive clear/refill and nested use. Local
 MSVC/GCC/Clang comparisons match sixteen original collection histories under
@@ -354,13 +369,13 @@ test limits. The committed collection checkpoint separately passes 607 hosted
 public/JDK tests and predates lifecycle integration. Default identity generation
 and broader original World notification-order acceptance remain unfinished.
 
-[Dedicated construction](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/reference/dedicated-world-construction.md)
+[Dedicated construction](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/dedicated-world-construction.md)
 now has actual Server and World owners, separate subclass fields and a
 duplicate-preserving Entity index. Its public original-only fixture and
 production native replay preserve the measured constructor inputs and complete
 finite state. The fresh reference workflow captures and audits the supplied
 original before comparing a new native run. The
-[clean checkpoint](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/reference/dedicated-world-construction.md#committed-checkpoint)
+[clean checkpoint](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/dedicated-world-construction.md#committed-checkpoint)
 at `9c87827` passes 622 local tests on MSVC/GCC/Clang and 601 hosted public/JDK
 tests. Fresh schema-2 audits and comparisons pass for seed 23, seventeen calls,
 eighteen boundaries and fifteen interned original states, including population,
@@ -371,7 +386,7 @@ Entity, TileEntity, named-data and index collections. Server startup, networking
 general scheduling, nonempty behavior and unrestricted unload/restart remain
 unfinished.
 
-The [fresh World population comparison](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/reference/natural-population.md)
+The [fresh World population comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/natural-population.md)
 matches seed 23 origin and ring profiles on client/base-server sides. The
 ten-call ring includes negative coordinates, nine normal Chunks, four populated
 Chunks and 6,968 final ordered light regions. Both profiles check complete
@@ -382,13 +397,13 @@ Both native replays use separately declared minimal resources. Other seeds,
 arbitrary recursive schedules and full persistence retain separate acceptance
 requirements.
 
-The [populated Chunk save/readback comparison](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/reference/population-persistence.md)
+The [populated Chunk save/readback comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/population-persistence.md)
 extends the origin prefix with two forced cache saves and four direct region
 loads. It checks complete typed NBT, normalized arrays, held Info and cache state,
 and all disk bytes in the same World. The
-[full-save profile](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/reference/population-full-save.md)
+[full-save profile](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/population-full-save.md)
 adds metadata and empty named collections. The separate
-[named MapData profile](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/reference/population-named-data.md)
+[named MapData profile](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/population-named-data.md)
 puts one default dirty value through two full saves and a fresh manager load.
 Both original/native sides and public replay match on all three local compilers.
 Its twenty-four complete boundaries retain the same World and actual manager,
@@ -407,25 +422,25 @@ implemented. At that checkpoint, complete local MSVC/GCC/Clang suites pass. On e
 prepared original cases per side match block/metadata maps, both Random streams
 and ordered deterministic drops. Those dependency fixtures do not establish
 original World/Chunk construction, general notification or natural population.
-The [plant evidence](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/reference/plant-lifecycle.md)
+The [plant evidence](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/plant-lifecycle.md)
 records the comparison scope and native full-height removal regression.
 
 | System | Contracts and reference evidence |
 | --- | --- |
-| Plants and light queries | [Plant behavior](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/world/plants.md), [World queries](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/world/queries.md) |
-| Minecarts | [Construction and detection](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/entity/minecart.md), [inventory, NBT and storage](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/entity/minecart-inventory.md) |
-| Rails and power | [Rail topology and lifecycle](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/world/rails.md), [power queries and outputs](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/world/power.md), [pressure plates](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/world/pressure-plates.md) |
-| Pistons | [TileEntity, finalization, collision and pushing](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/world/tile-entities/piston.md), [source map and finite comparisons](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/reference/piston.md) |
-| Entity movement | [Item and FallingSand movement](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/entity/movement.md), [source map and observations](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/reference/entity-movement.md) |
-| Population and saves | [Overworld controller](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/world/population/overworld.md), [live save path](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/world/saving.md), [native storage](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/world/storage.md) |
-| SavedData | [Manager/MapData ownership and type binding](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/world/saved-data.md), [held-World named comparison](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/reference/population-named-data.md) |
+| Plants and light queries | [Plant behavior](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/plants.md), [World queries](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/queries.md) |
+| Minecarts | [Construction and detection](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/minecart.md), [inventory, NBT and storage](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/minecart-inventory.md) |
+| Rails and power | [Rail topology and lifecycle](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/rails.md), [power queries and outputs](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/power.md), [pressure plates](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/pressure-plates.md) |
+| Pistons | [TileEntity, finalization, collision and pushing](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/tile-entities/piston.md), [source map and finite comparisons](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/piston.md) |
+| Entity movement | [Item and FallingSand movement](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/movement.md), [source map and observations](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/entity-movement.md) |
+| Population and saves | [Overworld controller](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/population/overworld.md), [live save path](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/saving.md), [native storage](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/storage.md) |
+| SavedData | [Manager/MapData ownership and type binding](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/saved-data.md), [held-World named comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/population-named-data.md) |
 
-The [Minecart constructor comparison](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/reference/minecart-construction.md#constructor-observations-and-qualification)
-and [inventory/semantic NBT comparison](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/reference/minecart-inventory-nbt.md#finite-inventory-and-semantic-nbt-comparison)
+The [Minecart constructor comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/minecart-construction.md#constructor-observations-and-qualification)
+and [inventory/semantic NBT comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/minecart-inventory-nbt.md#finite-inventory-and-semantic-nbt-comparison)
 retain separate finite original/Windows MSVC results. Their null-World inputs
 do not establish publication, movement, Player interaction or rail travel.
 Inventory comparison on GCC and Clang remains pending. The
-[power comparison](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/reference/power.md#validation-boundary)
+[power comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/power.md#validation-boundary)
 has its own declared snapshot and completion projection; an original-runtime
 rail comparison remains unverified.
 
@@ -433,10 +448,10 @@ Complete redstone propagation, active Minecart ticks and rail physics, full
 population and persistence acceptance, multiplayer interoperability and playable
 client/server integration remain unfinished.
 
-Use the [current status](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/status.md),
-[testing guide](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/testing.md)
-and [parity matrix](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/parity.md)
+Use the [current status](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/status.md),
+[testing guide](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md)
+and [parity matrix](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/parity.md)
 for current validation. Detailed past counts and source checkpoints are retained
-in the [population and runtime history](https://github.com/frankischilling/minecraft-c/blob/2f68b18fa35c49630d90f30d64805a7dba143632/docs/history/population.md).
+in the [population and runtime history](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/history/population.md).
 The [architecture](Architecture), [build](Build-and-tests) and
 [storage/reference](Storage-and-reference) wiki pages provide further navigation.
