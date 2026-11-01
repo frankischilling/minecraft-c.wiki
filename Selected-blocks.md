@@ -11,8 +11,9 @@ three public cache/getter/index controls pass. These results use authored native
 scenarios; they do not establish original pixel equality or complete gameplay.
 
 The loader retains old World graphs until shutdown and currently admits eight
-loads per application session. Ordinary click/mining/placement, unrestricted
-reselection and extended play remain unfinished. Server work follows the client.
+loads per application session. At that checkpoint, ordinary click/mining/placement, unrestricted
+reselection and extended play remain unfinished. [Dirt mining and pickup](Dirt-mining)
+have a later, separately qualified continuation. Server work follows the client.
 
 The repository's [selection contract](https://github.com/frankischilling/minecraft-c/blob/d6b38ff01c8e52218250b79ae902d61428b41a93/docs/client/block-selection.md)
 contains the source ownership, private Chunk lookup behavior, verification and
