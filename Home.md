@@ -5,6 +5,31 @@ ticks, draw terrain and Mobs, and reach mining, placement, pickup, crafting and
 save/reselection in finite Windows scenarios. Complete Beta 1.7.3 parity and
 unrestricted play remain unfinished. Single-player is the current focus.
 
+[Static Registry and cache CPU work](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/performance/world-queries.md#block-static-name-selection-and-cache-validation)
+has new controlled Windows measurements. The public 96-name Block getter falls
+from 168.526 to 28.962 ns/get across four rounds and eight fresh processes.
+Larger-map validation improves mixed keys while retaining measured collision
+regressions and all earlier candidates. These results establish no scene-FPS
+or whole-game parity improvement.
+
+A private GAME save-progress adapter preserves the actual LoadingScreen and
+full save order without exposing an unused mutable cache context. Six frozen
+native profiles pass 378 checks; public/options callbacks and actual raw
+borrows still disable the owned index permanently. The current Windows rebuild
+and seven focused tests pass. Public benchmark smoke has separate semantic
+credit, and public stage controls pass Windows and Linux. Four current Windows
+loaded-client loops and separate Create World unit controls pass. An actual
+seed777 Create World SDK run separately passes 2,616 checks through initial
+save, leave and reload with zero guard/monitor changes. The final Linux full
+suite passes 674/674; Windows remains FAIL at 684/685 at the Pig draw-prefix gate,
+with an unreached model callback after false frustum selection and unresolved
+cause. All final source/product/resource guards pass. The first full suites retain sole stale-Workbench-binding
+failures: 683/684 Windows and 672/673 Linux. A fresh four-profile Workbench
+successor passes 7,574 checks with new current-source bindings and strict
+audits; it does not replace those full results. Default 780-check cache
+controls pass both hosts. Earlier checkpoints below retain their source scope. [Current test scope](Build-and-tests#registry-cache-and-save-progress)
+records the outstanding qualification.
+
 [Bone meal and Dye icons](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/item/dye-use.md)
 now have original-method comparisons and a separate Windows loaded-Crop scene.
 Native replay covers all 39 Block-use wrappers, preserving three distinct
