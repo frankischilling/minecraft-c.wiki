@@ -1,5 +1,82 @@
 # Build and tests
 
+## Dye checkpoint
+
+Hosted [run 41794361719](https://github.com/frankischilling/minecraft-c/actions/runs/41794361719)
+passes all four jobs for `44483ff9`: formatting checks 2,043 files, Windows
+passes 630 tests in 257.93 seconds, GCC passes 687 in 517.30 seconds and Clang
+passes 687 in 381.09 seconds. Every actual checkout is merge `3f6e98de`, whose
+Git tree equals the pushed head's tree. These asset-independent checks have a
+separate scope from the local Windows scene failures retained below.
+
+The [bone meal comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/item/dye-use.md)
+replays a separately captured 39-wrapper original cohort on Windows and
+sanitized Linux. Thirty-six complete selected outcomes match; three callback
+effect prefixes retain distinct native LIMIT and original IllegalStateException
+causes. Both actual Random owners, live GM.b aliasing, count/callback order,
+all five Chunk-array diffs, final Block/metadata maps and used statistics stay
+checked. Twenty-three comparator corruption controls and ten malformed-output
+fixtures pass. Windows and sanitized Linux separately match 33 original Dye
+icon profiles; the four focused Windows icon/render tests also pass.
+
+The Windows `client.dye_loop` scene passes 3,136 checks in 7.96 seconds with
+1,994 selected inputs/products and 413 assets unchanged. One ordinary input
+matures Crop stage 0 to 7, changes the same Dye Stack from count 2 to 1 and
+increments its real used statistic once. HUD/held icon 191, health 5, section
+replacement and save/title/reselection pass. All 48 position/UV records at both
+stages match executed-original Crops geometry; colors use a separate
+source-lighting check. Independent Region/NBT decoding confirms Crop stage 7,
+health 5 and slot 0 Dye 351/count 1/damage 15. This is not an original-pixel
+comparison. Enable `MC_ENABLE_CLIENT_DYE_TESTS=ON` with display tests and
+imported resources, build `mc_test_dye_loop`, then select `^client.dye_loop$`.
+
+The first SDK process reaches its completed input receipt, then fails a compound
+post-use assertion; the exact failed term remains unresolved. The first native
+replay parser also rejects the existing bootstrap prelude before its exact
+two-line contract is corrected. An initial cold-owner fixture wrongly expects
+the Java-new facade to produce a cold RAW Item; the corrected test uses
+Registry-owned RAW metadata. The original GM-first initializer failure and its
+declared LF/path diagnostic projection retain their raw evidence. No passing
+retry erases these failures or establishes the first SDK failure's cause.
+
+Four fresh Workbench shutdown processes pass 8,259 checks in 61.63 seconds,
+preserving 1,449 runtime files, 526 harness files, two binaries and 413 assets:
+1,977 selected inputs. All 57 public controls and private/history/cohort-log
+audits pass. The first guard refuses launch and remains NOT_RUN. The passing
+guard records no timestamp changes; its passive cohort monitor records one,
+which identifies neither a human nor a cause. The previous 8,499-check,
+63.31-second Food/Registry receipt remains historical. This Workbench scenario
+does not invoke Dye growth or measure frame rate.
+
+The final Linux build completes, and its Clang 18 Debug ASan/UBSan public
+suite passes 670/670 tests in 164.89 seconds under Xvfb/software GL, including
+the 33-profile icon replay. The enclosing helper takes 221.574 seconds.
+GCC 13 passes syntax-only checks for seven units; this supplies no full GCC
+build or runtime credit.
+
+Windows passes 679/681 public tests in 350.24 seconds, with chicken/Wolf focus
+failures. A separately retained quiet repeat passes 679/681 in 317.34 seconds:
+Wolf passes, Cow fails initial loaded focus, and the reload decoder rejects a
+metadata-only rotation. Neither is a full Windows pass. All four Dye
+packet/native tests pass in both Windows cohorts and Linux. Each bracket
+preserves 4,742 source files, 544 products and 413 assets; Windows products
+are 543 executables plus one DLL, and Linux products are ELFs.
+
+The quiet guard has 31 samples and zero timestamp changes; its passive cohort
+monitor records nine, identifying neither a human nor a cause. All 17 public
+visible foreground tests share `mc_desktop_focus`; no overlap gap was found.
+The reload native process completes ten epochs and 5,931 checks, and all ten
+individual save-stage decoders pass. Only `after-3` to `before-4` changes
+`alpha/level.dat` LastPlayed and rotates its prior bytes to `level.dat_old`;
+Time 23, Player data and region bytes are unchanged. That interval includes
+a completed loaded frame. Pause pass-0 saving is consistent with the bytes,
+but the exact writer remains unresolved. No test waiver, automatic retry or
+production repair follows. [Detailed test scope](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md#bone-meal-block-use-dye-icons-and-loaded-crop)
+retains the failures. Broader single-player completion, loaded Grass/tree
+growth, Sheep coloring, original pixels/audio and FPS remain open.
+
+## Earlier build and qualification scopes
+
 Linux hosted builds compress final ELF debug sections with
 `CMAKE_EXE_LINKER_FLAGS=-Wl,--compress-debug-sections=zlib`. Source-line
 diagnostics, sanitizer instrumentation and the full test inventory remain
@@ -14,7 +91,7 @@ separate Windows Food scene passes actual clicks, HUD/held drawing and
 save/reselection; Linux loaded input retains its own pre-input diagnosis.
 See [current test scopes](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md#food-use-and-registry-random-ticks).
 
-The current full Linux sanitizer cohort passes 663/663 tests. Windows passes
+The preceding farming Linux sanitizer cohort passes 663/663 tests. Windows passes
 671/674; three saved Water/Lava/Ladder camera or picking checks remain failed.
 The [test record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md#hoe-and-seeds-use)
 keeps their source/product guards and refused passive input retries. Linux CI

@@ -5,6 +5,24 @@ ticks, draw terrain and Mobs, and reach mining, placement, pickup, crafting and
 save/reselection in finite Windows scenarios. Complete Beta 1.7.3 parity and
 unrestricted play remain unfinished. Single-player is the current focus.
 
+[Bone meal and Dye icons](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/item/dye-use.md)
+now have original-method comparisons and a separate Windows loaded-Crop scene.
+Native replay covers all 39 Block-use wrappers, preserving three distinct
+callback-refusal causes; both platforms also match 33 icon profiles. One ordinary
+right-click matures a Crop from stage 0 to 7, consumes one bone meal and returns
+HUD/held icon 191. The 3,136-check scene preserves health and Inventory through
+ordinary Save and Quit/reselection and independent Region/NBT readback.
+
+Four fresh Workbench shutdown profiles pass 8,259 checks in 61.63 seconds on
+the Dye-era source cohort. This qualifies native ownership and cleanup without
+invoking Dye growth. The final Linux public suite passes 670/670 in 164.89
+seconds. Both Windows cohorts pass 679/681, retaining focus and final reload
+decoder failures; all four Dye packet/native tests pass in all three cohorts.
+Loaded Grass/tree growth, Sheep coloring and broader single-player
+completion remain open; these finite results establish no original-pixel or
+FPS claim. [Build and test scopes](Build-and-tests#dye-checkpoint) retain the
+earlier failures and qualification limits.
+
 [Food and soup use](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/item/food-use.md)
 now preserves immediate healing, count changes and Bowl replacement through the
 ordinary ItemStack/controller path. All 28 selected original method observations

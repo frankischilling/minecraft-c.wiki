@@ -1,5 +1,43 @@
 # History
 
+## Bone meal, Dye icons and loaded Crop
+
+Commit `44483ff9` passes all four hosted jobs in
+[run 41794361719](https://github.com/frankischilling/minecraft-c/actions/runs/41794361719):
+Windows 630 tests, GCC and Clang 687 each, formatting 2,043 files. Actual merge
+checkout `3f6e98de` has the same tree as the pushed commit. The local Windows
+asset-scene failures below retain their separate unresolved scope.
+
+The [Dye increment](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/item/dye-use.md)
+implements the Sapling, Crop and 128-attempt Grass Block-use body through the
+actual ItemStack wrapper, including signed counts and live Random reloads.
+Windows and sanitized Linux compare 39 separately captured original wrappers:
+36 complete selected outcomes and three callback effect prefixes with distinct
+native causes. An earlier 78-call interleaved corpus stays supporting history.
+Both platforms also match 33 original icon profiles, including signed arithmetic
+and mutable-bh cases.
+
+The separate Windows Crop scene passes 3,136 checks in 7.96 seconds. Actual
+input, stage 0 to 7, one consumed bone meal, HUD/held icon 191 and ordinary
+save/reload pass with independent Region/Player NBT decoding. Exact original
+position/UV geometry and native source-color observations have separate scopes.
+The first compound SDK assertion failure remains unresolved. Parser/bootstrap,
+cold-owner fixture and original initializer failures retain their own evidence;
+successful retries do not erase or explain them.
+
+Four fresh Workbench ownership/shutdown profiles pass 8,259 checks in 61.63
+seconds, preserving 1,977 selected inputs and 413 assets. Its refused first
+guard stays NOT_RUN; the passing cohort has one passive timestamp change with
+no human/cause attribution. The preceding 8,499-check/63.31-second packet and
+all older captures, frozen inputs and failures remain historical evidence.
+The final Linux public suite passes 670/670 in 164.89 seconds. Both Windows
+cohorts pass 679/681, in 350.24 and 317.34 seconds, retaining focus and final
+reload-decoder failures. All four Dye packet/native tests pass in each cohort;
+the metadata-only reload writer remains unresolved. [Build and tests](Build-and-tests#dye-checkpoint)
+keeps the exact qualification scopes and unchanged-input brackets.
+Loaded Grass/tree growth, Sheep coloring, broader single-player completion,
+original pixels/audio and FPS remain open.
+
 ## Torch World geometry and display particles
 
 Torch and both Redstone Torch registrations now enter their actual type 2
