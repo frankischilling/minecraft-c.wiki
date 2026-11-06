@@ -1,6 +1,22 @@
 # minecraft-c
 
-Current source [`4cfe4dc4`](https://github.com/frankischilling/minecraft-c/commit/4cfe4dc4964dc231b0dfac940a93bccb72aa79ba) passes [hosted validation](https://github.com/frankischilling/minecraft-c/actions/runs/42266346440): Windows 729/729, GCC and Clang 787/787, plus formatting. Full parity, natural night, original frames and whole restart remain unqualified.
+Development commit [61b29420](https://github.com/frankischilling/minecraft-c/commit/61b294201fa351adcbeebb58b0e7c2215fee40a2) passes the configured local Windows and headless Linux suites below. Hosted checks for this commit are running; full parity remains unfinished.
+
+Current configured suites pass Windows 721/721 and sanitized Linux headless
+578/578. These runs open no game windows. Earlier failed selections and exact
+configuration limits remain in the [test record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md#sleeping-player-damage-and-ambient-sampling).
+
+[Damage wakes a sleeping Player](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/player-damage-wake.md)
+before zero-damage rejection. Windows and sanitized Linux match 32 original component calls and
+4,748 shared scalar values. Native ownership controls include the actual
+World/fire/Player failure through client cleanup. Natural night and unrestricted
+combat remain unqualified.
+
+[Ambient sampling](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/performance/random-display.md)
+keeps all 1,000 samples and 6,000 World Random draws while avoiding an unused
+success diagnostic. Eight Windows processes measure 40.45% lower median CPU
+time for air and 22.82% for stone. These fixed workloads supply no gameplay FPS
+claim.
 
 [Sleeping Player NBT](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/player-nbt.md)
 now runs the actual wake at GS93 and continues through Spawn and Score.
