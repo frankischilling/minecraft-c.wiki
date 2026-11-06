@@ -1,6 +1,28 @@
 # Build and tests
 
-Latest hosted checkpoint: [`21effab7`](https://github.com/frankischilling/minecraft-c/commit/21effab740cd7471c01a304e4e72ce067fc5f0a1). All four jobs pass [run 42214978291](https://github.com/frankischilling/minecraft-c/actions/runs/42214978291): Windows 719/719 in 426.28 seconds, GCC 777/777 in 613.64 seconds and Clang 777/777 in 472.51 seconds, plus formatting of 2,180 files. Every preceding native test name remains, exactly seven are added per host, none is skipped, and all four actual checkout trees equal pushed tree `7e5f35d7189c86a4aed7535872f02640f303d4e8`. Earlier failed full/focus/compiler opportunities retain their own checkpoint and scope.
+Latest hosted checkpoint: [`0412cdf7`](https://github.com/frankischilling/minecraft-c/commit/0412cdf76ee294a831b71e0ee3ab04271e74b70b). All four jobs pass [run 42235183856](https://github.com/frankischilling/minecraft-c/actions/runs/42235183856): Windows 725/725 in 457.78 seconds, GCC 783/783 in 614.99 seconds and Clang 783/783 in 666.28 seconds, plus formatting of 2,183 files. Every preceding native test name remains, exactly six are added per host, none is skipped, and all four actual checkout trees equal pushed tree `c30effd62ceefc8b0f81ff3ca2b37b7e458e0a1f`. Earlier failed full/focus/compiler opportunities retain their own checkpoint and scope.
+
+The [Player tick parent comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/player-sleep-tick.md)
+adds six public cases: normal/optimized portable readers and native transport
+controls, native parent replay and client cleanup. Focused Windows and
+sanitized Linux cohorts pass 11/11 in 43.73/59.89 seconds, with all 5,522 public
+inputs unchanged. Readers reject 362 changed copies per mode and transport
+controls reject 2,859. Native replay matches 36 profiles and 1,625 scalars;
+client cleanup passes 219 checks without executing a Minecraft frame.
+Original parent returns, the 32-row differing App input and unselected native
+continuation effects retain their explicit comparison limits.
+
+Complete public selections pass Windows 776/776 in 349.20 seconds and
+sanitized Linux 762/762 in 994.85 seconds, without skips. All preceding
+names remain, exactly six are added per host, and all 5,523 guarded inputs
+stay unchanged. All 24 visible Windows test windows are placed on monitor 2.
+
+Preceding exact source `21effab7` passes
+[run 42214978291](https://github.com/frankischilling/minecraft-c/actions/runs/42214978291):
+Windows 719/719 in 426.28 seconds, GCC 777/777 in 613.64 seconds and Clang
+777/777 in 472.51 seconds, plus formatting of 2,180 files. All four checkout
+trees equal that pushed source; all preceding test names remain, with no skips.
+This checkpoint precedes the Player tick parent changes.
 
 The [Player sleep/wake qualification](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md#player-sleep-and-wake)
 adds seven registered cases without removing any preceding name. Complete

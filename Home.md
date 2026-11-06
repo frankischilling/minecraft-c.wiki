@@ -1,6 +1,19 @@
 # minecraft-c
 
-Current source [`21effab7`](https://github.com/frankischilling/minecraft-c/commit/21effab740cd7471c01a304e4e72ce067fc5f0a1) passes [hosted validation](https://github.com/frankischilling/minecraft-c/actions/runs/42214978291): Windows 719/719, GCC and Clang 777/777, plus formatting. Full parity, loaded-night acceptance and the recorded local full-suite failure retain their separate scopes.
+Current source [`0412cdf7`](https://github.com/frankischilling/minecraft-c/commit/0412cdf76ee294a831b71e0ee3ab04271e74b70b) passes [hosted validation](https://github.com/frankischilling/minecraft-c/actions/runs/42235183856): Windows 725/725, GCC and Clang 783/783, plus formatting. Full parity, original parent returns and loaded-night acceptance remain unqualified.
+
+[Player tick wake parents](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/player-sleep-tick.md)
+now reach retained wake at the missing-Bed and daytime sites, preserving failed
+children through World/client cleanup. Two original VMs supply 36 prepared
+prefix/fault profiles; Windows and sanitized Linux match 1,625 selected scalars.
+The whole native continuation uses a declared differing App input. Original
+parent returns and loaded-night gameplay remain unqualified. Native cleanup
+controls cover refusal, consumed child views and prevention of error overwrite.
+
+The [sleep/wake reader optimization](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/performance/reference-readers.md#player-sleepwake-comparison-diagnostics)
+preserves all 4,556 corruption cases and exact diagnostics. Three fresh Linux
+processes per mode and version measure lower normal/optimized Python CPU;
+these measurements establish no gameplay FPS or whole-CI percentage.
 
 [Player sleep and wake](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/player-sleep.md)
 now continue Bed activation through the original pose, bounds, timer, exit

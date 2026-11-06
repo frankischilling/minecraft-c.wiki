@@ -1,8 +1,33 @@
 # History
 
-## Hosted sleep/wake checkpoint
+## Hosted Player tick wake checkpoint
 
-Latest hosted checkpoint: [`21effab7`](https://github.com/frankischilling/minecraft-c/commit/21effab740cd7471c01a304e4e72ce067fc5f0a1). All four jobs pass [run 42214978291](https://github.com/frankischilling/minecraft-c/actions/runs/42214978291): Windows 719/719 in 426.28 seconds, GCC 777/777 in 613.64 seconds and Clang 777/777 in 472.51 seconds, plus formatting of 2,180 files. Every preceding native test name remains, exactly seven are added per host, none is skipped, and all four actual checkout trees equal pushed tree `7e5f35d7189c86a4aed7535872f02640f303d4e8`. Earlier failed full/focus/compiler opportunities retain their own checkpoint and scope.
+Latest hosted checkpoint: [`0412cdf7`](https://github.com/frankischilling/minecraft-c/commit/0412cdf76ee294a831b71e0ee3ab04271e74b70b). All four jobs pass [run 42235183856](https://github.com/frankischilling/minecraft-c/actions/runs/42235183856): Windows 725/725 in 457.78 seconds, GCC 783/783 in 614.99 seconds and Clang 783/783 in 666.28 seconds, plus formatting of 2,183 files. Every preceding native test name remains, exactly six are added per host, none is skipped, and all four actual checkout trees equal pushed tree `c30effd62ceefc8b0f81ff3ca2b37b7e458e0a1f`. Earlier failed full/focus/compiler opportunities retain their own checkpoint and scope.
+
+## Player tick wake parents and ownership
+
+The actual GS53/73 parents now call retained wake with their source flags.
+World dispatch preserves actual caller output availability, and client cleanup
+keeps failed child ownership until checked retirement. A consumed child ends
+its borrowed views even when the remaining Registry hold refuses cleanup.
+
+Two unchanged-original VMs retain 32 unresumed GS111 boundaries and four first
+null failures each. Native Windows and sanitized Linux pass 36 profiles and
+1,625 scalar comparisons, with a declared differing App input for the native
+continuations. The focused cohort passes 11/11 per host. Native counter/tail
+checks do not qualify original parent returns. Loaded-night, default-hostile,
+damage/NBT and original presentation remain separate work.
+
+Complete public selections pass Windows 776/776 in 349.20 seconds and
+sanitized Linux 762/762 in 994.85 seconds, without skips. All preceding
+names remain, exactly six are added per host, and all 5,523 guarded inputs
+stay unchanged. All 24 visible Windows test windows are placed on monitor 2.
+
+Four lazy diagnostic branches preserve all 4,556 ordered corruption cases and
+exact error messages. Normal Python median process CPU falls from 17.522261
+to 10.266599 seconds; optimized Python falls from 17.909595 to 11.303462,
+using three fresh Linux processes per mode/version. These are test-reader
+measurements, with no gameplay FPS or whole-CI percentage claim.
 
 ## Player sleep, wake and local rendering
 
