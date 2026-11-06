@@ -1,8 +1,33 @@
 # History
 
-## Hosted Player tick wake checkpoint
+## Hosted sleeping Player NBT checkpoint
 
-Latest hosted checkpoint: [`0412cdf7`](https://github.com/frankischilling/minecraft-c/commit/0412cdf76ee294a831b71e0ee3ab04271e74b70b). All four jobs pass [run 42235183856](https://github.com/frankischilling/minecraft-c/actions/runs/42235183856): Windows 725/725 in 457.78 seconds, GCC 783/783 in 614.99 seconds and Clang 783/783 in 666.28 seconds, plus formatting of 2,183 files. Every preceding native test name remains, exactly six are added per host, none is skipped, and all four actual checkout trees equal pushed tree `c30effd62ceefc8b0f81ff3ca2b37b7e458e0a1f`. Earlier failed full/focus/compiler opportunities retain their own checkpoint and scope.
+Latest hosted checkpoint: [`4cfe4dc4`](https://github.com/frankischilling/minecraft-c/commit/4cfe4dc4964dc231b0dfac940a93bccb72aa79ba). All four jobs pass [run 42266346440](https://github.com/frankischilling/minecraft-c/actions/runs/42266346440): Windows 729/729 in 338.67 seconds, GCC 787/787 in 673.68 seconds and Clang 787/787 in 673.97 seconds, plus formatting of 2,189 files. Every preceding native test name remains, exactly four are added per host, none is skipped, and all four actual checkout trees equal pushed tree `0758d8c4e10f37a1a39c2bcf79d205a37508aac0`. Earlier failed full, fixture-binding and output-contract attempts retain their own scope.
+
+## Sleeping Player NBT continuation
+
+The real GS93 wake now returns into fresh Spawn and DC Score reads. Failed
+wake work and the independent entry Registry survive through typed World,
+Load and Respawn errors until checked cleanup succeeds. The compact common
+payload stays 544 bytes; independent ownership/view cells make the total
+568 bytes without expanding each late-hook union arm.
+
+Two unchanged-original VMs each complete forty cases, including eleven first
+exceptions. Windows and sanitized Linux match 9,909 scalars and 58 active
+positions. Prepared Windows SDK profiles load sleeping metadata, save and
+reselect awake state, and check actual Load/Respawn failure ownership. The
+original null-bounds leaf remains explicitly source-only; replaced native
+array lifetimes and constructor entropy retain their bounded comparison scope.
+
+The existing 2,859-control Player tick setup reuses immutable row text while
+still parsing every complete payload. Twelve fresh serial Windows processes
+show 25.87%/26.52% lower normal/optimized median CPU intervals. No native,
+whole-CI or gameplay FPS speedup follows from that measurement. See the
+[method and limits](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/performance/reference-readers.md#player-tick-transport-control-setup).
+
+Complete public selections now pass Windows 780/780 in 577.15 seconds and sanitized Linux 766/766 in 1101.11 seconds, without skips. Every preceding public name remains and exactly four are added per host. All 5,552 guarded public inputs stay unchanged through both accepted cohorts; all 24 placed Windows game windows are on monitor 2.
+
+The earlier full runs with stale scene-admission pins retain their failed status. The correction changes only current input admission; the original plans, historical results, native behavior, comparison fields, sanitizer settings and deadlines remain unchanged.
 
 ## Player tick wake parents and ownership
 

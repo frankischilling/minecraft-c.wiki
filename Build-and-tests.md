@@ -1,6 +1,26 @@
 # Build and tests
 
-Latest hosted checkpoint: [`0412cdf7`](https://github.com/frankischilling/minecraft-c/commit/0412cdf76ee294a831b71e0ee3ab04271e74b70b). All four jobs pass [run 42235183856](https://github.com/frankischilling/minecraft-c/actions/runs/42235183856): Windows 725/725 in 457.78 seconds, GCC 783/783 in 614.99 seconds and Clang 783/783 in 666.28 seconds, plus formatting of 2,183 files. Every preceding native test name remains, exactly six are added per host, none is skipped, and all four actual checkout trees equal pushed tree `c30effd62ceefc8b0f81ff3ca2b37b7e458e0a1f`. Earlier failed full/focus/compiler opportunities retain their own checkpoint and scope.
+Latest hosted checkpoint: [`4cfe4dc4`](https://github.com/frankischilling/minecraft-c/commit/4cfe4dc4964dc231b0dfac940a93bccb72aa79ba). All four jobs pass [run 42266346440](https://github.com/frankischilling/minecraft-c/actions/runs/42266346440): Windows 729/729 in 338.67 seconds, GCC 787/787 in 673.68 seconds and Clang 787/787 in 673.97 seconds, plus formatting of 2,189 files. Every preceding native test name remains, exactly four are added per host, none is skipped, and all four actual checkout trees equal pushed tree `0758d8c4e10f37a1a39c2bcf79d205a37508aac0`. Earlier failed full, fixture-binding and output-contract attempts retain their own scope.
+
+The [sleeping Player reader](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/player-nbt.md)
+adds four public cases: normal/optimized portable packet controls, native
+ownership controls and the forty-row parent replay. Two fresh original VMs
+each record 29 parent returns and eleven first exceptions. Both native hosts
+match all forty rows, 9,909 typed scalars and 58 active source positions, with
+7,600 within-call preservation cells. Portable readers pass 93 controls per
+Python mode; optional private-sample transport controls pass 349 rejections
+and five scope checks without launching a native process.
+
+Two local Windows SDK profiles run on monitor 2. They check saved sleep,
+Pause/Save and Quit, reselection, independent awake NBT and retained
+Load/Respawn failures. Complete builds pass on Windows and sanitized Linux;
+strict GCC syntax passes twelve units and clang-format 18.1.3 checks 2,189
+files. The full selection history, stale scene-binding failures and exact
+follow-up scope are in the [testing record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md#player-sleeping-nbt-continuation).
+This is finite component and prepared SDK evidence, with natural night,
+original frames, whole restart and server gameplay still unqualified.
+
+Complete public selections now pass Windows 780/780 in 577.15 seconds and sanitized Linux 766/766 in 1101.11 seconds, without skips. Every preceding public name remains and exactly four are added per host. All 5,552 guarded public inputs stay unchanged through both accepted cohorts; all 24 placed Windows game windows are on monitor 2.
 
 The [Player tick parent comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/player-sleep-tick.md)
 adds six public cases: normal/optimized portable readers and native transport
