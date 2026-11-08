@@ -1,6 +1,8 @@
 # minecraft-c
 
-Development commit [8e2b9b3c](https://github.com/frankischilling/minecraft-c/commit/8e2b9b3c41a8246e67dd3c5b04966adcec0ab736) reduces World and Mob tick diagnostic allocation and copying. Complete configured local suites pass Windows 751/751 in 371.48 seconds and sanitized Linux headless 608/608 in 374.32 seconds, without registered skips. Hosted checks for this commit are pending.
+Development commit [c0d4589e](https://github.com/frankischilling/minecraft-c/commit/c0d4589ee727873e6cda0af0a6a656bbdf74940d) fixes a benchmark-readiness path alias on Windows. Its regression first reproduces the failure on both hosts, then all 31 pure tests pass normally and under optimized Python. Runtime and recorded CPU data are unchanged. [Hosted revalidation](https://github.com/frankischilling/minecraft-c/actions/runs/42460583281) is pending.
+
+The preceding [8e2b9b3c diagnostic increment](https://github.com/frankischilling/minecraft-c/commit/8e2b9b3c41a8246e67dd3c5b04966adcec0ab736) passes complete configured local suites: Windows 751/751 in 371.48 seconds and sanitized Linux headless 608/608 in 374.32 seconds, without registered skips. Its [hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/42457904291) passes formatting and 819 tests each on GCC and Clang. Windows passes 759/761, with both benchmark parser modes failing because canonical configuration keys and a retained lexical glob-stamp path differ. The current repair preserves the exact graph, tool, input and pending-work checks.
 
 Development focuses on a playable single-player C17 client matching Minecraft Beta 1.7.3. Full parity remains incomplete; multiplayer and the dedicated server follow the client work.
 
