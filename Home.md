@@ -6,25 +6,28 @@ and the dedicated server follow the client work. Account authentication is the
 only approved gameplay exception.
 
 The current published commit,
-[9578e261](https://github.com/frankischilling/minecraft-c/commit/9578e26137c391ee8c3fe5acc620a194c8a6a692),
-adds [Arrow collision-box methods](Arrow-collision) inside the actual World
-query. Genuine held READY Arrows return the inherited null shapes while nearby
-ordering, duplicate holds and the independent moving call stay intact.
+[3d16ff28](https://github.com/frankischilling/minecraft-c/commit/3d16ff283a033ac35fd8a449191ecfe49ecc27dc),
+adds [Arrow inherited base and lazy Math](Arrow-base). The existing base and
+material bodies preserve reached class activation and earlier failure order.
+Math has checked ownership; returned World/producer diagnostics still require
+the caller's graph to stay live.
 
-The same fixture fails the old callee, then passes **794 checks** on Windows
-and sanitized Linux. Current focused suites pass **Windows 51/51** and
-**Linux 49/49**, without skips. Both builds, formatting of 2,257 files and
-GCC syntax checks of both changed C units pass. Full flight, swept impacts,
-pickup and a natural Skeleton encounter remain unfinished.
+Both hosts pass **136 base fixture checks** and **32 Math ownership checks**.
+A genuine air call followed by fixture water completes one sound, eleven
+bubbles and eleven splashes with exact callback arguments and Random positions.
+Local focused suites pass **Windows 57/57** and **sanitized Linux 55/55**,
+without skips. Both builds, six-unit GCC syntax and exact formatting pass.
 
-[Hosted run 42497638621](https://github.com/frankischilling/minecraft-c/actions/runs/42497638621)
-passes all four jobs: **Windows 787/787**, **GCC 846/846**,
-**Clang 846/846**, and formatting. Every actual checkout used merge
-`ea44002f`, whose tree equals the published commit. The preceding
-[Skeleton checkpoint](Skeleton-firing) passes
-[all four hosted jobs](https://github.com/frankischilling/minecraft-c/actions/runs/42493606126):
-Windows 787/787, GCC 846/846, Clang 846/846 and formatting. That result and its
-complete local suites retain the earlier `0a191cd1` source scope.
+[Hosted run 42507840976](https://github.com/frankischilling/minecraft-c/actions/runs/42507840976)
+passes all four jobs: **Windows 791/791**, **GCC 850/850**, **Clang 850/850**
+and formatting of **2,261 files**. Every actual checkout uses merge 28f2cc06,
+whose tree equals the published commit. The earlier
+[collision](Arrow-collision) and [Skeleton firing](Skeleton-firing) checkpoints
+retain their separate finite source and full-suite results.
+
+Complete Arrow flight, impacts, pickup, owned World dispatch and a natural
+Skeleton encounter remain unfinished. No new original execution, visible game,
+returned game frame or FPS measurement accompanied this component increment.
 
 Arrow
 [construction](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/arrow-construction.md),
@@ -49,6 +52,7 @@ Earlier checkpoints and retained failures remain in [History](History) and the
 
 - [Skeleton firing](Skeleton-firing)
 - [Arrow collision boxes](Arrow-collision)
+- [Arrow inherited base and Math](Arrow-base)
 - [Monster melee behavior and ownership](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/monster-melee.md)
 - [Original Monster parent comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/monster-damage.md)
 - [Player ally-alert behavior and ownership](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/player-ally-alert.md)

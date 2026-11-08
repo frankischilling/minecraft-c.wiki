@@ -29,4 +29,5 @@
 - [Mob active ticks](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/mob-active-tick.md)
 - [Skeleton firing](Skeleton-firing)
 - [Arrow collision boxes](Arrow-collision)
+- [Arrow inherited base and Math](Arrow-base)
 - [Client pathfinding](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/pathfinding.md)
