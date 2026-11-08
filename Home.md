@@ -1,8 +1,14 @@
 # minecraft-c
 
-Development commit [2d9ea870](https://github.com/frankischilling/minecraft-c/commit/2d9ea870c8be4566d02328e46813cc020743f78e) passes [all four hosted jobs](https://github.com/frankischilling/minecraft-c/actions/runs/42450531488): Windows 756 tests, GCC and Clang 814 each, plus formatting. Its tested merge tree matches the published commit tree.
+Development commit [8e2b9b3c](https://github.com/frankischilling/minecraft-c/commit/8e2b9b3c41a8246e67dd3c5b04966adcec0ab736) reduces World and Mob tick diagnostic allocation and copying. Complete configured local suites pass Windows 751/751 in 371.48 seconds and sanitized Linux headless 608/608 in 374.32 seconds, without registered skips. Hosted checks for this commit are pending.
 
 Development focuses on a playable single-player C17 client matching Minecraft Beta 1.7.3. Full parity remains incomplete; multiplayer and the dedicated server follow the client work.
+
+World ticks use their own Mob working record and at most one optional child workspace per invocation. Environment and action storage reuse that reservation sequentially; nested calls remain independent and reserve refusal retains the existing fallback. Successful World returns initialize the actual output directly. Five production/counterfactual profiles each pass 943 ownership, failure and reentry checks on both hosts. An initial Linux full suite exposed a direct mount-fixture reservation leak; the fixture now frees its own allocation, and both fresh complete suites pass. The earlier failure remains retained.
+
+The [finite native CPU comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/performance/mob-tick-diagnostics.md) retains all 16 balanced serial processes, 2,352 measured intervals and 224 warmups, with matching state, Random, Chunk and ownership projections. Empty-call output finalization improves consistently, and Pig1 workspace timings improve in all four rounds. Larger busy-cell differences are small or mixed; an identical-path control exposes process/layout sensitivity. These measurements establish neither a uniform busy-world speedup nor FPS. The complete producer report is published as a lossless archive.
+
+The preceding [2d9ea870 melee tree](https://github.com/frankischilling/minecraft-c/commit/2d9ea870c8be4566d02328e46813cc020743f78e) passes [all four hosted jobs](https://github.com/frankischilling/minecraft-c/actions/runs/42450531488): Windows 756 tests, GCC and Clang 814 each, plus formatting. Its tested merge tree matches that published tree; those results retain their earlier source scope.
 
 Monster melee now invokes actual target hurt at GZ61, after cooldown20 and a fresh damage read. Either normal Boolean result is discarded before return65. Canonical Zombie damage5 produces Player20 to15 and damage statistic2021 increased5. Monster and Wolf share the entered damage adapter, including retained failed-wake ownership and checked cleanup retry.
 
@@ -14,7 +20,7 @@ Earlier shared Player ally alerts, independent watcher payload tags and genuine 
 
 Checked Wolf-query retirement uses bounded optional pointer counting, preserving duplicate holds and the original allocation-free fallback. A final-core Windows cohort retains all 2,520 measurements: at 1,024 entries, distinct/repeated medians fall from 4,559.8/4,723.45 microseconds to 16.2/9.3 microseconds. This measures CPU cleanup, with no gameplay FPS qualification. The overlay also avoids its successful-path full diagnostic clear while preserving failure details from one getter call.
 
-The next client work is diagnostic overhead in ordinary Mob ticks and Skeleton ranged attack/Arrow construction and ticking. The direct-Arrow damage branch has a separate scope from naturally fired Skeleton projectiles. Earlier nightmare components and prepared visible monitor-2 nighttime scenes retain their own source/product receipts; they do not qualify later source changes or unrestricted play.
+The next client work is Skeleton ranged attack/Arrow construction and ticking. The direct-Arrow damage branch has a separate scope from naturally fired Skeleton projectiles. Earlier nightmare components and prepared visible monitor-2 nighttime scenes retain their own source/product receipts; they do not qualify later source changes or unrestricted play.
 
 The preceding exact `7162b57d` tree passes [all four hosted jobs](https://github.com/frankischilling/minecraft-c/actions/runs/42447313464): Windows 750 tests, GCC and Clang 808 each, plus formatting. Its tested merge tree matches that published tree; those results qualify the preceding ally-alert increment.
 
