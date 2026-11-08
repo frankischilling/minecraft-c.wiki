@@ -6,28 +6,27 @@ and the dedicated server follow the client work. Account authentication is the
 only approved gameplay exception.
 
 The current published commit,
-[49972297](https://github.com/frankischilling/minecraft-c/commit/49972297b013b4c364b3ca9ad889d1e01f6fb8fb),
-adds [protected World callback ownership](World-callback-ownership). Failed
-callbacks transfer an existing active receiver right before dispatcher release.
-The single evaluated-World owner and actual sound/particle children preserve
-typed failures through diagnostics without a new failure-time allocation.
+[daa3158a](https://github.com/frankischilling/minecraft-c/commit/daa3158a20bf6f72712edef9ef18cd281bef33a8),
+adds [nested World ownership and entered Entity activation](World-execution).
+Stable slots keep independently evaluated Worlds and callback producers alive;
+alias Worlds own separate bindings. The existing activation/publication bodies
+preserve actual Chunk.d evaluation and callback order.
 
-Both hosts pass **326 handoff checks** and **148 child checks**. The same reentry
-fixture fails before the checked-release preflight fix and passes afterward.
-Frozen local regressions pass **Windows 78/78** and **sanitized Linux 76/76**,
-without skips. Linux's minimal client graph omits two CPU Arrow drawing cases;
-they receive no Linux credit. Both builds, six-unit GCC syntax and exact
-formatting of 2,267 files pass. The restored real Linux client graph also runs
-actual RenderGlobal baseline controls, matching 342 checks and eight finite
-sky-change rows on each host.
+Both native hosts pass **181 nested-owner checks**, **310 activation checks**,
+**76 real loader checks** and **47 source-load/cache checks**. Actual failure
+controls reproduce both missing guards, then pass the unchanged fixtures after
+the checked-state fix. Frozen regressions pass **Windows 88/88** and **sanitized
+Linux 86/86**, without skips. Both builds, nine-unit GCC syntax and exact
+formatting of 2,274 C/header/fragment files pass. Linux's two unavailable CPU
+Arrow drawing cases receive no credit.
 
-Published head [`49972297`](https://github.com/frankischilling/minecraft-c/commit/49972297b013b4c364b3ca9ad889d1e01f6fb8fb) passes [hosted run 42516824462](https://github.com/frankischilling/minecraft-c/actions/runs/42516824462), attempt 1: **Windows 795/795**, **GCC 854/854**, **Clang 854/854**, and formatting of **2,267 files**. Actual Passed names are unique, contain no skipped or unrun tests, and preserve every preceding hosted test name. All four actual checkouts use merge `c28993f35cdc3b2671d4a97ebeded1d7dcef0972`; its tree `7ee4e22a084586890d969995ce06e60c4b7e9b65` equals the published head.
+Published head [`daa3158a`](https://github.com/frankischilling/minecraft-c/commit/daa3158a20bf6f72712edef9ef18cd281bef33a8) passes [hosted run 42525664377](https://github.com/frankischilling/minecraft-c/actions/runs/42525664377), attempt 1: **Windows 801/801**, **GCC 860/860**, **Clang 860/860**, and formatting of **2,274 files**. Actual Passed names are unique, contain no skipped or unrun tests, and preserve every preceding hosted test name. All four actual checkouts use merge `5fafbd505179d912f94fd4098223ad942f86e9eb`; its tree `5693b5c248d2877b4f21843b90a1e617565db15c` equals the published head.
 
-Earlier [Math/base](Arrow-base), [collision](Arrow-collision) and
-[Skeleton firing](Skeleton-firing) checkpoints retain their separate evidence.
-Complete Arrow flight, impacts, pickup, nested World acquisition and a natural
-Skeleton encounter remain unfinished. No new original execution, visible game,
-returned game frame or FPS measurement accompanied this component increment.
+Earlier [callback ownership](World-callback-ownership), [Math/base](Arrow-base),
+[collision](Arrow-collision) and [Skeleton firing](Skeleton-firing) checkpoints
+retain their separate evidence. Complete acquiring/TileEntity caller composition,
+Arrow flight, pickup and natural encounters remain unfinished. These component
+checks add no original JVM, visible game, returned-frame or FPS qualification.
 
 Arrow
 [construction](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/arrow-construction.md),
@@ -54,6 +53,7 @@ Earlier checkpoints and retained failures remain in [History](History) and the
 - [Arrow collision boxes](Arrow-collision)
 - [Arrow inherited base and Math](Arrow-base)
 - [Protected World callback ownership](World-callback-ownership)
+- [Nested World ownership and Entity activation](World-execution)
 - [Monster melee behavior and ownership](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/monster-melee.md)
 - [Original Monster parent comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/monster-damage.md)
 - [Player ally-alert behavior and ownership](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/player-ally-alert.md)
