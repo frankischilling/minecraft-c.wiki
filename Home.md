@@ -1,6 +1,6 @@
 # minecraft-c
 
-Development commit [7162b57d](https://github.com/frankischilling/minecraft-c/commit/7162b57d3de9fbf1fc644234c8804abde69cea17) is pushed. Hosted checks for this commit are pending.
+Development commit [7162b57d](https://github.com/frankischilling/minecraft-c/commit/7162b57d3de9fbf1fc644234c8804abde69cea17) passes [all four hosted jobs](https://github.com/frankischilling/minecraft-c/actions/runs/42447313464): Windows 750 tests, GCC and Clang 808 each, plus formatting. The tested merge tree matches the published commit tree.
 
 Development focuses on a playable single-player C17 client matching Minecraft Beta 1.7.3. Full parity remains incomplete; multiplayer and the dedicated server follow the client work.
 
