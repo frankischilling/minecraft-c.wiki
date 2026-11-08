@@ -6,35 +6,31 @@ and the dedicated server follow the client work. Account authentication is the
 only approved gameplay exception.
 
 The current published commit,
-[daa3158a](https://github.com/frankischilling/minecraft-c/commit/daa3158a20bf6f72712edef9ef18cd281bef33a8),
-adds [nested World ownership and entered Entity activation](World-execution).
-Stable slots keep independently evaluated Worlds and callback producers alive;
-alias Worlds own separate bindings. The existing activation/publication bodies
-preserve actual Chunk.d evaluation and callback order.
+[a97b7501](https://github.com/frankischilling/minecraft-c/commit/a97b750142857d21948a113e17cf80253c39fb2f),
+adds [owned World acquisition and TileEntity calls](World-acquisition-execution).
+Shared query/activation bodies preserve evaluated receivers, actual pending
+outcomes and the first native ownership error without changing public error
+layouts or replaying source work.
 
-Both native hosts pass **181 nested-owner checks**, **310 activation checks**,
-**76 real loader checks** and **47 source-load/cache checks**. Actual failure
-controls reproduce both missing guards, then pass the unchanged fixtures after
-the checked-state fix. Frozen regressions pass **Windows 88/88** and **sanitized
-Linux 86/86**, without skips. Both builds, nine-unit GCC syntax and exact
-formatting of 2,274 C/header/fragment files pass. Linux's two unavailable CPU
-Arrow drawing cases receive no credit.
+Both native hosts pass **193 kernel checks** in four fresh processes. Frozen
+regressions pass **Windows 94/94** and **sanitized Linux 92/92**, without skips.
+Both builds, thirteen actual GCC syntax recipes and exact formatting of 2,281
+files pass. Real input/source/product/capture guards remain unchanged through
+each opportunity. Linux's two unavailable CPU Arrow drawing cases receive no
+credit.
 
-Published head [`daa3158a`](https://github.com/frankischilling/minecraft-c/commit/daa3158a20bf6f72712edef9ef18cd281bef33a8) passes [hosted run 42525664377](https://github.com/frankischilling/minecraft-c/actions/runs/42525664377), attempt 1: **Windows 801/801**, **GCC 860/860**, **Clang 860/860**, and formatting of **2,274 files**. Actual Passed names are unique, contain no skipped or unrun tests, and preserve every preceding hosted test name. All four actual checkouts use merge `5fafbd505179d912f94fd4098223ad942f86e9eb`; its tree `5693b5c248d2877b4f21843b90a1e617565db15c` equals the published head.
+Published head [`a97b7501`](https://github.com/frankischilling/minecraft-c/commit/a97b750142857d21948a113e17cf80253c39fb2f) passes [hosted run 42531098757](https://github.com/frankischilling/minecraft-c/actions/runs/42531098757), attempt 1: **Windows 807/807**, **GCC 866/866**, **Clang 866/866**, and formatting of **2,281 files**. Actual Passed names are unique, contain no skipped or unrun tests, and preserve every preceding hosted test name. All four actual checkouts use merge `eae2cf29be6072ccf14acb097d8ce5f4d5a3d7d9`; its tree `66bb82a6e641f750ca9855d517617d6dd5033005` equals the published head.
 
-Earlier [callback ownership](World-callback-ownership), [Math/base](Arrow-base),
+These finite controls enter Tile Map registration. Cold owned Tile lookup/lazy
+construction, new-entry malformed loading, general caller lifetimes and foreign
+World/joint Store teardown remain open. Complete Arrow flight, pickup and actual
+World-tick dispatch are unfinished. This work adds no original JVM, visible game,
+returned-frame or FPS qualification. Test timings are not game performance data.
+
+Earlier [nested World ownership](World-execution),
+[callback ownership](World-callback-ownership), [Math/base](Arrow-base),
 [collision](Arrow-collision) and [Skeleton firing](Skeleton-firing) checkpoints
-retain their separate evidence. Complete acquiring/TileEntity caller composition,
-Arrow flight, pickup and natural encounters remain unfinished. These component
-checks add no original JVM, visible game, returned-frame or FPS qualification.
-
-Arrow
-[construction](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/arrow-construction.md),
-[persistence](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/arrow-nbt.md),
-[rendering](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/arrow-rendering.md)
-and direct-Arrow Player damage retain their separate finite evidence.
-Concurrent validation times provide no performance or FPS comparison.
-Earlier checkpoints and retained failures remain in [History](History) and the
+retain their separate evidence in [History](History) and the
 [testing record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md).
 
 ## Start here

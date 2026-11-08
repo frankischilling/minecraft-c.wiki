@@ -32,4 +32,5 @@
 - [Arrow inherited base and Math](Arrow-base)
 - [Protected World callback ownership](World-callback-ownership)
 - [Nested World ownership and Entity activation](World-execution)
+- [Owned World acquisition and TileEntity calls](World-acquisition-execution)
 - [Client pathfinding](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/pathfinding.md)
