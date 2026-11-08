@@ -1,58 +1,64 @@
 # minecraft-c
 
-Development commit [3079a3d2](https://github.com/frankischilling/minecraft-c/commit/3079a3d2791c93a37bbdda6780eb8a975a866bf0) repairs the pure Player NBT diagnostics fixture's temporary-path comparison. A valid alternate path spelling first reproduces the zero-process-call failure on both hosts. Canonicalizing the fixture root then passes all nine controls normally and under optimized Python, with focused Windows 9/9 and sanitized Linux 7/7 cohorts including the actual forty-row parent. Game runtime, native wrapper and original producer bytes are unchanged. [Hosted repair run 42478186878](https://github.com/frankischilling/minecraft-c/actions/runs/42478186878) passes all four jobs: formatting, Windows 781/781 and GCC/Clang 840/840 each. All actual checkout logs name merge 6ce8c961, whose tree a7c88ff6 equals the published 3079a3d2 tree. The hosted download-failure fallback remains unexecuted; both hosted cache selections succeed. The prior hosted failure and complete artifact remain retained.
+A C17 client matching Minecraft Beta 1.7.3, with current development focused on
+a playable single-player session. Full parity remains incomplete; multiplayer
+and the dedicated server follow the client work. Account authentication is the
+only approved gameplay exception.
 
-The preceding development commit [9401be4b](https://github.com/frankischilling/minecraft-c/commit/9401be4b8c02fec9724d2e334071f0eaf434509b) adds complete Arrow NBT/storage joins, the MC renderer with retained Tessellator allocation ownership, and direct-Arrow Player damage shooter resolution. Windows and sanitized Linux each match 7,659 selected Arrow NBT scalars and pass 166 focused persistence plus 77 direct-damage checks. Fifteen authored Windows renderer processes pass 3,087 checks; a separate sanitized Linux client passes the 53-check CPU path. Original draw execution, pixel equality and FPS remain unqualified.
+The current published commit,
+[0a191cd1](https://github.com/frankischilling/minecraft-c/commit/0a191cd192fe705d80312131d1d4c3c59926f486),
+adds complete [Skeleton firing](Skeleton-firing) through the actual Creature
+dispatch. The main-repository increment changes 65 files, with 20,260 insertions
+and 270 deletions. Arrow
+[construction](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/arrow-construction.md),
+[persistence](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/arrow-nbt.md),
+[rendering](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/arrow-rendering.md)
+and direct-Arrow Player damage retain their separate finite evidence.
 
-Complete configured suites pass Windows 771/771 in 580.30 seconds and sanitized Linux headless 626/626 in 578.32 seconds, without registered skips. Both complete builds, formatting of 2,254 files and strict GCC syntax checks of 15 units pass. The exact execution delta and six admission tables remain frozen through both terminal results. The earlier Windows failure identifies a fixture World-constructor overload mismatch; its independent source-paired regression goes red before the one-enum correction. The corrected Player parent matches 9,949 source scalars across all 40 rows. Every failed build, native run and diagnostic opportunity remains retained.
+Windows and sanitized Linux each execute 23 firing profiles: 21 complete
+outcomes match 7,929 source scalars, two callback-failure prefixes match 816,
+and six passive-local Arrow observations match another 252. Firing controls
+pass 704 checks and the native comparison emitter passes 4,768. Profile 21 is
+explicitly unexecuted pending cross-World terminal ownership. Arrow ticking,
+collision, pickup and a natural Skeleton encounter remain unfinished.
 
-A fresh saved-Zombie scene passes 509 native checks on physical monitor 2: ordinary creature behavior deals 5 damage, Player health changes from 20 to 15, statistic2021 increases by 5, and actual terrain/HUD returns before SDK pause, save and checked cleanup. Independent NBT/statistics and hit/pause/title screenshots pass; both windows close. The preceding controller failure remains retained with its raw World and a separate processing-only revalidation. Source-backed regressions distinguish authored empty Inventory type 10 from serialized type 1 and require exactly one matching saved Zombie while retaining every ambient Entity and saved Chunk. This is a prepared native saved encounter, without unrestricted combat, original audiovisual or FPS qualification.
+The frozen Source3 local cohort passes both full builds and both twelve-test
+focused selections. Complete configured suites pass Windows **777/777** in
+**1,414.89 seconds** and sanitized Linux **632/632** in **1,482.27 seconds**,
+without skips. Formatting covers 2,257 files. GCC 15.2 syntax checks pass
+16 changed headless C units; the client-only renderer bridge has no recipe
+in that restored Linux build. These concurrent validation runs provide no
+performance or FPS comparison.
 
-[Hosted run 42476294517](https://github.com/frankischilling/minecraft-c/actions/runs/42476294517) passes formatting and all 840 tests each on GCC and Clang. Windows passes 779/781, failing only the two pure failure-diagnostics modes before their mocked process call; the actual forty-row parent passes. The actual checked-out merge tree matches the published tree. The failure-only upload executes, and the retained ZIP digest is verified with no copied Worlds, resources or binaries. Windows successfully downloads and selects sccache; its failure-fallback branch remains unexecuted on hosted runners.
+[Hosted run 42493606126](https://github.com/frankischilling/minecraft-c/actions/runs/42493606126)
+passes all four jobs: Windows **787/787**, GCC **846/846**, Clang
+**846/846**, and formatting. Every job checked out merge `ee5d45f8`, whose
+tree equals the published commit. The preceding
+[3079a3d2 hosted checkpoint](https://github.com/frankischilling/minecraft-c/actions/runs/42478186878)
+passed all four jobs; that result retains its historical scope. Earlier checkpoints
+and retained failures are available through [History](History) and the
+[testing record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md).
 
-The preceding development commit [ffccceb9](https://github.com/frankischilling/minecraft-c/commit/ffccceb91850ed9e462b1f7a34d4c29ea3d378a2) implements genuine Arrow construction, heading and counted Living-shooter ownership, with complete World terminal graph/publication admission. Local configured suites pass Windows 760/760 in 379.36 seconds and sanitized Linux headless 617/617 in 397.26 seconds, without registered skips. Both complete builds, formatting of 2,246 files and strict GCC syntax checks of nine changed C units pass. [Hosted checks](https://github.com/frankischilling/minecraft-c/actions/runs/42464978099) pass formatting and all 828 tests each on GCC and Clang. The actual tested merge tree matches the published tree. Windows stops before build or tests on an HTTP 504 compiler-cache download in both the first attempt and one targeted retry; both complete logs remain retained. This head is not all green.
+## Start here
 
-The [Arrow comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/tests/reference/entity/arrow_construction/README.md) retains four original VMs with 40 calls each, including three actual null-reference exceptions per VM. Both native hosts match 4,396 selected source scalars and pass 215 constructor/heading plus 1,067 terminal checks. Independent entropy, raw exclusions and source-only JDI order evidence retain their explicit scope. The workflow configures failure-only retention of CTest logs and sleep-NBT parent process files; that branch has not executed. Bounded failure diagnostics preserve the existing comparisons and guards. The earlier hosted native failure below remains unclassified.
-
-The earlier development commit [c0d4589e](https://github.com/frankischilling/minecraft-c/commit/c0d4589ee727873e6cda0af0a6a656bbdf74940d) fixes a benchmark-readiness path alias on Windows. Its regression first reproduces the failure on both hosts, then all 31 pure tests pass normally and under optimized Python. Runtime and recorded CPU data are unchanged. Its [hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/42460583281) passes formatting, Windows 761/761 and GCC 819/819. Clang passes 818/819, failing the existing Player sleep-NBT parent's generic native-completion guard. The retained job log does not expose the native cause; that failure remains unclassified.
-
-The preceding [8e2b9b3c diagnostic increment](https://github.com/frankischilling/minecraft-c/commit/8e2b9b3c41a8246e67dd3c5b04966adcec0ab736) passes complete configured local suites: Windows 751/751 in 371.48 seconds and sanitized Linux headless 608/608 in 374.32 seconds, without registered skips. Its [hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/42457904291) passes formatting and 819 tests each on GCC and Clang. Windows passes 759/761, with both benchmark parser modes failing because canonical configuration keys and a retained lexical glob-stamp path differ. The current repair preserves the exact graph, tool, input and pending-work checks.
-
-Development focuses on a playable single-player C17 client matching Minecraft Beta 1.7.3. Full parity remains incomplete; multiplayer and the dedicated server follow the client work.
-
-World ticks use their own Mob working record and at most one optional child workspace per invocation. Environment and action storage reuse that reservation sequentially; nested calls remain independent and reserve refusal retains the existing fallback. Successful World returns initialize the actual output directly. Five production/counterfactual profiles each pass 943 ownership, failure and reentry checks on both hosts. An initial Linux full suite exposed a direct mount-fixture reservation leak; the fixture now frees its own allocation, and both fresh complete suites pass. The earlier failure remains retained.
-
-The [finite native CPU comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/performance/mob-tick-diagnostics.md) retains all 16 balanced serial processes, 2,352 measured intervals and 224 warmups, with matching state, Random, Chunk and ownership projections. Empty-call output finalization improves consistently, and Pig1 workspace timings improve in all four rounds. Larger busy-cell differences are small or mixed; an identical-path control exposes process/layout sensitivity. These measurements establish neither a uniform busy-world speedup nor FPS. The complete producer report is published as a lossless archive.
-
-The preceding [2d9ea870 melee tree](https://github.com/frankischilling/minecraft-c/commit/2d9ea870c8be4566d02328e46813cc020743f78e) passes [all four hosted jobs](https://github.com/frankischilling/minecraft-c/actions/runs/42450531488): Windows 756 tests, GCC and Clang 814 each, plus formatting. Its tested merge tree matches that published tree; those results retain their earlier source scope.
-
-Monster melee now invokes actual target hurt at GZ61, after cooldown20 and a fresh damage read. Either normal Boolean result is discarded before return65. Canonical Zombie damage5 produces Player20 to15 and damage statistic2021 increased5. Monster and Wolf share the entered damage adapter, including retained failed-wake ownership and checked cleanup retry.
-
-Four original VMs each complete 32 Monster parent calls: 19 normal returns and 13 exceptions. Windows and sanitized Linux each match 46,828 shared scalar positions, with 75 message/stack positions unpaired. Nine direct and two actual World controls pass 916 checks. Complete configured local suites pass Windows 742/742 in 373.84 seconds and sanitized Linux headless 599/599 in 368.16 seconds, without registered skips. The publication-only wrapper newline change preserves its full AST and compiled code and passes the controls again.
-
-Small passive World/client receipts preserve the actual health/stat completion before diagnostic reuse. The saved-Zombie scene requires ordinary scheduled creature behavior, returned terrain/HUD, SDK pause/save and independent NBT/statistics. Its first visible opportunity opens both windows on monitor 2 but stops before World selection on external Remote Desktop focus. Loaded combat, original audiovisual equality and sustained FPS remain unqualified.
-
-Earlier shared Player ally alerts, independent watcher payload tags and genuine Ghast construction retain their separate finite comparisons: 57,580 shared scalars across 40 calls on each host, with 111 message/stack positions unpaired. Hidden hand profiles retain their own 1,547 outer and 194 arm checks and 64 original matrix comparisons.
-
-Checked Wolf-query retirement uses bounded optional pointer counting, preserving duplicate holds and the original allocation-free fallback. A final-core Windows cohort retains all 2,520 measurements: at 1,024 entries, distinct/repeated medians fall from 4,559.8/4,723.45 microseconds to 16.2/9.3 microseconds. This measures CPU cleanup, with no gameplay FPS qualification. The overlay also avoids its successful-path full diagnostic clear while preserving failure details from one getter call.
-
-The next client work includes Skeleton firing and Arrow flight/collision/pickup; constructors, persistence and rendering now have their separately bounded evidence above. The direct-Arrow damage branch has a separate scope from naturally fired Skeleton projectiles. Earlier nightmare components and prepared visible monitor-2 nighttime scenes retain their own source/product receipts; they do not qualify later source changes or unrestricted play.
-
-The preceding exact `7162b57d` tree passes [all four hosted jobs](https://github.com/frankischilling/minecraft-c/actions/runs/42447313464): Windows 750 tests, GCC and Clang 808 each, plus formatting. Its tested merge tree matches that published tree; those results qualify the preceding ally-alert increment.
-
-- [Current status and remaining dependencies](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/status.md)
-- [Monster melee behavior and ownership](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/monster-melee.md)
-- [Original Monster parent comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/monster-damage.md)
-- [Player ally-alert behavior and ownership](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/player-ally-alert.md)
-- [Original source and finite comparisons](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/player-ally-alert.md)
-- [Cleanup measurements and complete raw receipts](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/performance/player-ally-retire.md)
-- [Test scope and reproduction](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md)
-- [Parity matrix](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/parity.md)
 - [Client startup and controls](Startup)
 - [Build and resource import](Build-and-tests)
 - [World simulation](World-simulation)
 - [Storage and reference evidence](Storage-and-reference)
 - [Architecture](Architecture)
-- [Earlier checkpoints](History)
+- [Current status and remaining dependencies](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/status.md)
+- [Parity matrix](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/parity.md)
 
-Import original resources locally. The normal C runtime then needs no JVM or original archive. Account authentication is the only approved gameplay exception.
+## Behavior and evidence
+
+- [Skeleton firing](Skeleton-firing)
+- [Monster melee behavior and ownership](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/monster-melee.md)
+- [Original Monster parent comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/monster-damage.md)
+- [Player ally-alert behavior and ownership](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/player-ally-alert.md)
+- [Original ally-alert comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/player-ally-alert.md)
+- [Cleanup measurements and raw receipts](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/performance/player-ally-retire.md)
+- [Mob diagnostic CPU comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/performance/mob-tick-diagnostics.md)
+
+Import original resources locally. The normal C runtime then needs no JVM or
+original archive. Original audio/pixel equality, unrestricted play and
+sustained FPS remain unqualified.
