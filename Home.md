@@ -6,37 +6,33 @@ and the dedicated server follow the client work. Account authentication is the
 only approved gameplay exception.
 
 The current published commit,
-[0a191cd1](https://github.com/frankischilling/minecraft-c/commit/0a191cd192fe705d80312131d1d4c3c59926f486),
-adds complete [Skeleton firing](Skeleton-firing) through the actual Creature
-dispatch. The main-repository increment changes 65 files, with 20,260 insertions
-and 270 deletions. Arrow
+[9578e261](https://github.com/frankischilling/minecraft-c/commit/9578e26137c391ee8c3fe5acc620a194c8a6a692),
+adds [Arrow collision-box methods](Arrow-collision) inside the actual World
+query. Genuine held READY Arrows return the inherited null shapes while nearby
+ordering, duplicate holds and the independent moving call stay intact.
+
+The same fixture fails the old callee, then passes **794 checks** on Windows
+and sanitized Linux. Current focused suites pass **Windows 51/51** and
+**Linux 49/49**, without skips. Both builds, formatting of 2,257 files and
+GCC syntax checks of both changed C units pass. Full flight, swept impacts,
+pickup and a natural Skeleton encounter remain unfinished.
+
+[Hosted run 42497638621](https://github.com/frankischilling/minecraft-c/actions/runs/42497638621)
+passes all four jobs: **Windows 787/787**, **GCC 846/846**,
+**Clang 846/846**, and formatting. Every actual checkout used merge
+`ea44002f`, whose tree equals the published commit. The preceding
+[Skeleton checkpoint](Skeleton-firing) passes
+[all four hosted jobs](https://github.com/frankischilling/minecraft-c/actions/runs/42493606126):
+Windows 787/787, GCC 846/846, Clang 846/846 and formatting. That result and its
+complete local suites retain the earlier `0a191cd1` source scope.
+
+Arrow
 [construction](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/arrow-construction.md),
 [persistence](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/arrow-nbt.md),
 [rendering](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/arrow-rendering.md)
 and direct-Arrow Player damage retain their separate finite evidence.
-
-Windows and sanitized Linux each execute 23 firing profiles: 21 complete
-outcomes match 7,929 source scalars, two callback-failure prefixes match 816,
-and six passive-local Arrow observations match another 252. Firing controls
-pass 704 checks and the native comparison emitter passes 4,768. Profile 21 is
-explicitly unexecuted pending cross-World terminal ownership. Arrow ticking,
-collision, pickup and a natural Skeleton encounter remain unfinished.
-
-The frozen Source3 local cohort passes both full builds and both twelve-test
-focused selections. Complete configured suites pass Windows **777/777** in
-**1,414.89 seconds** and sanitized Linux **632/632** in **1,482.27 seconds**,
-without skips. Formatting covers 2,257 files. GCC 15.2 syntax checks pass
-16 changed headless C units; the client-only renderer bridge has no recipe
-in that restored Linux build. These concurrent validation runs provide no
-performance or FPS comparison.
-
-[Hosted run 42493606126](https://github.com/frankischilling/minecraft-c/actions/runs/42493606126)
-passes all four jobs: Windows **787/787**, GCC **846/846**, Clang
-**846/846**, and formatting. Every job checked out merge `ee5d45f8`, whose
-tree equals the published commit. The preceding
-[3079a3d2 hosted checkpoint](https://github.com/frankischilling/minecraft-c/actions/runs/42478186878)
-passed all four jobs; that result retains its historical scope. Earlier checkpoints
-and retained failures are available through [History](History) and the
+Concurrent validation times provide no performance or FPS comparison.
+Earlier checkpoints and retained failures remain in [History](History) and the
 [testing record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md).
 
 ## Start here
@@ -52,6 +48,7 @@ and retained failures are available through [History](History) and the
 ## Behavior and evidence
 
 - [Skeleton firing](Skeleton-firing)
+- [Arrow collision boxes](Arrow-collision)
 - [Monster melee behavior and ownership](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/monster-melee.md)
 - [Original Monster parent comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/monster-damage.md)
 - [Player ally-alert behavior and ownership](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/player-ally-alert.md)

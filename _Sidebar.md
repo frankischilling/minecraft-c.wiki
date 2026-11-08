@@ -28,4 +28,5 @@
 - [Mob construction](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/mob-construction.md)
 - [Mob active ticks](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/mob-active-tick.md)
 - [Skeleton firing](Skeleton-firing)
+- [Arrow collision boxes](Arrow-collision)
 - [Client pathfinding](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/pathfinding.md)
