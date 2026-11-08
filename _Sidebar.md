@@ -30,4 +30,5 @@
 - [Skeleton firing](Skeleton-firing)
 - [Arrow collision boxes](Arrow-collision)
 - [Arrow inherited base and Math](Arrow-base)
+- [Protected World callback ownership](World-callback-ownership)
 - [Client pathfinding](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/pathfinding.md)

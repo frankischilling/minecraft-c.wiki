@@ -6,26 +6,26 @@ and the dedicated server follow the client work. Account authentication is the
 only approved gameplay exception.
 
 The current published commit,
-[3d16ff28](https://github.com/frankischilling/minecraft-c/commit/3d16ff283a033ac35fd8a449191ecfe49ecc27dc),
-adds [Arrow inherited base and lazy Math](Arrow-base). The existing base and
-material bodies preserve reached class activation and earlier failure order.
-Math has checked ownership; returned World/producer diagnostics still require
-the caller's graph to stay live.
+[49972297](https://github.com/frankischilling/minecraft-c/commit/49972297b013b4c364b3ca9ad889d1e01f6fb8fb),
+adds [protected World callback ownership](World-callback-ownership). Failed
+callbacks transfer an existing active receiver right before dispatcher release.
+The single evaluated-World owner and actual sound/particle children preserve
+typed failures through diagnostics without a new failure-time allocation.
 
-Both hosts pass **136 base fixture checks** and **32 Math ownership checks**.
-A genuine air call followed by fixture water completes one sound, eleven
-bubbles and eleven splashes with exact callback arguments and Random positions.
-Local focused suites pass **Windows 57/57** and **sanitized Linux 55/55**,
-without skips. Both builds, six-unit GCC syntax and exact formatting pass.
+Both hosts pass **326 handoff checks** and **148 child checks**. The same reentry
+fixture fails before the checked-release preflight fix and passes afterward.
+Frozen local regressions pass **Windows 78/78** and **sanitized Linux 76/76**,
+without skips. Linux's minimal client graph omits two CPU Arrow drawing cases;
+they receive no Linux credit. Both builds, six-unit GCC syntax and exact
+formatting of 2,267 files pass. The restored real Linux client graph also runs
+actual RenderGlobal baseline controls, matching 342 checks and eight finite
+sky-change rows on each host.
 
-[Hosted run 42507840976](https://github.com/frankischilling/minecraft-c/actions/runs/42507840976)
-passes all four jobs: **Windows 791/791**, **GCC 850/850**, **Clang 850/850**
-and formatting of **2,261 files**. Every actual checkout uses merge 28f2cc06,
-whose tree equals the published commit. The earlier
-[collision](Arrow-collision) and [Skeleton firing](Skeleton-firing) checkpoints
-retain their separate finite source and full-suite results.
+Published head [`49972297`](https://github.com/frankischilling/minecraft-c/commit/49972297b013b4c364b3ca9ad889d1e01f6fb8fb) passes [hosted run 42516824462](https://github.com/frankischilling/minecraft-c/actions/runs/42516824462), attempt 1: **Windows 795/795**, **GCC 854/854**, **Clang 854/854**, and formatting of **2,267 files**. Actual Passed names are unique, contain no skipped or unrun tests, and preserve every preceding hosted test name. All four actual checkouts use merge `c28993f35cdc3b2671d4a97ebeded1d7dcef0972`; its tree `7ee4e22a084586890d969995ce06e60c4b7e9b65` equals the published head.
 
-Complete Arrow flight, impacts, pickup, owned World dispatch and a natural
+Earlier [Math/base](Arrow-base), [collision](Arrow-collision) and
+[Skeleton firing](Skeleton-firing) checkpoints retain their separate evidence.
+Complete Arrow flight, impacts, pickup, nested World acquisition and a natural
 Skeleton encounter remain unfinished. No new original execution, visible game,
 returned game frame or FPS measurement accompanied this component increment.
 
@@ -53,6 +53,7 @@ Earlier checkpoints and retained failures remain in [History](History) and the
 - [Skeleton firing](Skeleton-firing)
 - [Arrow collision boxes](Arrow-collision)
 - [Arrow inherited base and Math](Arrow-base)
+- [Protected World callback ownership](World-callback-ownership)
 - [Monster melee behavior and ownership](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/monster-melee.md)
 - [Original Monster parent comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/monster-damage.md)
 - [Player ally-alert behavior and ownership](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/player-ally-alert.md)
