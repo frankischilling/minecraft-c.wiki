@@ -1,20 +1,23 @@
 # minecraft-c
 
-Development commit [372230b4](https://github.com/frankischilling/minecraft-c/commit/372230b47e34770dc84a2999d950297726b06a62) passes [all four hosted jobs](https://github.com/frankischilling/minecraft-c/actions/runs/42438935164): Windows 743 tests, GCC and Clang 801 each, plus formatting. The tested merge tree matches this development commit exactly.
+Development commit [7162b57d](https://github.com/frankischilling/minecraft-c/commit/7162b57d3de9fbf1fc644234c8804abde69cea17) is pushed. Hosted checks for this commit are pending.
 
 Development focuses on a playable single-player C17 client matching Minecraft Beta 1.7.3. Full parity remains incomplete; multiplayer and the dedicated server follow the client work.
 
-The default-hostile nightmare spawner now runs real Mob construction, one reused direct-World pathfinder, Bed exits, publication, postspawn, Player wake and ambient sound. Four original VMs each execute 28 prepared calls. Windows and sanitized Linux match 39,908 selected scalars; two caught-printer cases remain explicit native prefixes.
+Player incoming Living damage and outgoing attack now share the actual ally-alert body. Damage alerts eligible sitting Wolves; attack preserves its distinct sitting check. Watcher records retain declared metadata independently of actual Byte, Integer, String or null payloads. Genuine Ghast construction supports its early-return inputs, and failed alerts remain owned through cleanup refusal and retry.
 
-Two prepared Windows nighttime scenes pass on monitor 2. Ordinary mouse taps place and activate the Bed; natural sleep progresses through CQfalse, dawn, copied spawn, fade, source save/readback and checked cleanup. The later scene passes 2,072 checks after the ownership fixes. Four earlier failed opportunities remain retained. This does not establish unrestricted night, original pixels/audio or sustained FPS.
+Four original VMs each complete 40 prepared calls. Windows and sanitized Linux each match 57,580 shared scalar values; 111 original message/stack positions remain unpaired. Complete configured local suites pass Windows 736/736 in 331.75 seconds and sanitized Linux headless 593/593 in 290.07 seconds, without registered skips. Separate hidden GPU hand profiles pass 1,547 outer and 194 arm checks, including 64 original matrix comparisons.
 
-The pathfinder reuses its diagnostic journal without discarding source heap/map/Point state. Native ownership controls cover eligibility callbacks, loader failures, receipt capture, literal limits and cleanup retry. Complete configured local suites pass Windows 729/729 in 485.57 seconds and sanitized Linux headless 586/586 in 450.24 seconds, without registered skips. These cohorts open no game windows; the SDK scenes have their separate scope.
+Checked Wolf-query retirement uses bounded optional pointer counting, preserving duplicate holds and the original allocation-free fallback. A final-core Windows cohort retains all 2,520 measurements: at 1,024 entries, distinct/repeated medians fall from 4,559.8/4,723.45 microseconds to 16.2/9.3 microseconds. This measures CPU cleanup, with no gameplay FPS qualification. The overlay also avoids its successful-path full diagnostic clear while preserving failure details from one getter call.
 
-Earlier [ambient CPU measurements](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/performance/random-display.md) retain their own frozen source/product scope: fixed air and stone workloads have 40.45% and 22.82% lower median CPU time, with all 1,000 samples and 6,000 World Random draws preserved. They supply no gameplay FPS claim.
+Natural Monster attack still stops at GZ61 before target hurt. Connecting that caller and qualifying an actual loaded Zombie encounter are next. Earlier nightmare components and two prepared visible monitor-2 nighttime scenes retain their own source/product receipts; they do not qualify later source changes or unrestricted play.
+
+The preceding exact `372230b4` tree passes [all four hosted jobs](https://github.com/frankischilling/minecraft-c/actions/runs/42438935164): Windows 743 tests, GCC and Clang 801 each, plus formatting. Those results qualify the preceding nightmare-spawning tree.
 
 - [Current status and remaining dependencies](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/status.md)
-- [Nightmare source behavior and comparison](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/nightmare.md)
-- [Loaded nighttime scene and retained attempts](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/bed-sleep.md)
+- [Player ally-alert behavior and ownership](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/player-ally-alert.md)
+- [Original source and finite comparisons](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/player-ally-alert.md)
+- [Cleanup measurements and complete raw receipts](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/performance/player-ally-retire.md)
 - [Test scope and reproduction](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md)
 - [Parity matrix](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/parity.md)
 - [Client startup and controls](Startup)
