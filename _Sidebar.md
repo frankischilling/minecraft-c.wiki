@@ -34,4 +34,5 @@
 - [Nested World ownership and Entity activation](World-execution)
 - [Owned World acquisition and TileEntity calls](World-acquisition-execution)
 - [Owned World block values](World-block-values)
+- [Activation close continuations](Activation-close)
 - [Client pathfinding](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/pathfinding.md)
