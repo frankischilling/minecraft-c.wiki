@@ -8,7 +8,11 @@ Independent retained-data replay and source/product guards verify. Eighteen
 affected regressions pass in 26.42 seconds. The eight-Arrow process medians
 range 8.0175–8.2700 ms per eight-call interval. This is a local baseline,
 without allocator attribution, an optimized comparison or FPS/Linux-workload
-qualification. [Hosted validation for this new head](https://github.com/frankischilling/minecraft-c/actions/runs/42691268404) is pending.
+qualification. [Hosted run 42691268404](https://github.com/frankischilling/minecraft-c/actions/runs/42691268404)
+passes Windows 883, GCC 942, Clang 942 and formatting 2316. No tests are
+skipped or unrun; every prior test name remains, and the actual checkout
+tree equals this head. Hosted Debug jobs do not enable the optional
+benchmark, so this adds no Linux benchmark runtime qualification.
 
 
 Optional [Arrow World tick workload](https://github.com/frankischilling/minecraft-c/blob/446fc86af727cb99278d727e01d3f5069f561b14/docs/performance/arrow-world-tick-baseline.md), [`446fc86a`](https://github.com/frankischilling/minecraft-c/commit/446fc86af727cb99278d727e01d3f5069f561b14):
