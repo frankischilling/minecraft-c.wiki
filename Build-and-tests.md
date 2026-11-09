@@ -12,7 +12,13 @@ positives and 205 refusals. The [testing record](https://github.com/frankischill
 retains the exact scope. These are targeted tests, not a full-suite or FPS result.
 
 [Hosted run 42714384900](https://github.com/frankischilling/minecraft-c/actions/runs/42714384900)
-is pending for this exact head; the counts above are local targeted results.
+passes this exact head: Windows 891 tests in 670.71 seconds, GCC 950 in
+582.16 seconds, Clang 950 in 477.32 seconds, and formatting of 2,317 files.
+There are no skipped or unrun tests. Every prior name remains, with exactly
+eight additions per platform; the tested checkout tree equals the published
+head. All three jobs compile and link the new fixture. The optional Arrow
+workload is not compiled by these Debug jobs; its local Release comparison
+retains its separate scope.
 
 Repeated [Arrow World intervals](https://github.com/frankischilling/minecraft-c/blob/67a8dfe8cf6c5f1bd4980551fb2e03fa34445ad5/docs/performance/arrow-world-tick-baseline.md), [`67a8dfe8`](https://github.com/frankischilling/minecraft-c/commit/67a8dfe8cf6c5f1bd4980551fb2e03fa34445ad5):
 twelve strict Windows Release processes pass 276 fresh intervals, 2,208 World
