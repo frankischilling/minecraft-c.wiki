@@ -1,5 +1,10 @@
 # Owned World material lookup
 
+[Default Arrow flight at 309f4d86](Arrow-flight) now calls these shared material,
+Base, collision, nearby and raytrace bodies through the retained parent. Both
+native hosts pass fifteen selected checks; the material component's earlier
+evidence below keeps its own revision and scope.
+
 **Runtime revision: [3ea96305](https://github.com/frankischilling/minecraft-c/commit/3ea96305302614a5efbc297386c4cd8b34735f26). [Hosted checks](https://github.com/frankischilling/minecraft-c/actions/runs/42620910071) failed eight stale controller-binding checks on each platform. [Repair checks for 1a1ce139](https://github.com/frankischilling/minecraft-c/actions/runs/42625153592) pass: Windows 867, GCC 926, Clang 926 and formatting of 2,306 files. All twelve affected local Windows checks also pass, including 807 native assertions.**
 
 The owned material entry shares the ordinary material lookup body: one actual

@@ -3,7 +3,22 @@
 [Published commit daa3158a](https://github.com/frankischilling/minecraft-c/commit/daa3158a20bf6f72712edef9ef18cd281bef33a8)
 adds this component.
 
-## Current entered operations
+## Default Arrow flight
+
+[309f4d86](https://github.com/frankischilling/minecraft-c/commit/309f4d86ab932747d4f49f9eb346cb4134e68e23)
+enters the retained Arrow parent from default World ticking. Air, Stone impact
+and embedded paths use the actual shared children and checked retirement.
+Victim call 741 remains unentered. Windows and sanitized Linux each pass fifteen
+selected tests, including six native modes with 1,170 checks and 21 World C entries.
+
+Separate original/native observations retain seventeen paired snapshots and all
+126 fields. The observed Arrow, Entity and bounds primitives agree; World
+clock/entropy, Random and representation differences remain explicit. This is
+finite evidence, with whole-method equality, full App/frame and FPS unqualified.
+See [Arrow flight](Arrow-flight) and the
+[current contract](https://github.com/frankischilling/minecraft-c/blob/309f4d86ab932747d4f49f9eb346cb4134e68e23/docs/entity/arrow-flight.md).
+
+## Prior entered-operation checkpoint
 
 [3ea96305](https://github.com/frankischilling/minecraft-c/commit/3ea96305302614a5efbc297386c4cd8b34735f26)
 joins the existing Base, collision shape, nearby/Class query, raytrace and
@@ -22,9 +37,10 @@ nested/activation/kernel preflight checks on each platform. The selected
 supplier repair at [1a1ce139](https://github.com/frankischilling/minecraft-c/commit/1a1ce139fd851c8c8404a20b3a504a8c8a1a9453)
 passes all twelve affected local Windows checks, including 807 native assertions;
 its [hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/42625153592)
-passes Windows 867, GCC 926, Clang 926 and formatting of 2,306 files. Default Arrow dispatch, full victim damage, foreign owner graphs,
-original full-method comparisons and FPS remain unfinished or unqualified.
-The [current contract](https://github.com/frankischilling/minecraft-c/blob/3ea96305302614a5efbc297386c4cd8b34735f26/docs/world/world-execution.md#entered-arrow-operations-and-direct-query-controls)
+passes Windows 867, GCC 926, Clang 926 and formatting of 2,306 files. At that
+checkpoint, default Arrow dispatch, full victim damage, foreign owner graphs,
+original full-method comparisons and FPS remained unfinished or unqualified.
+The [component contract](https://github.com/frankischilling/minecraft-c/blob/3ea96305302614a5efbc297386c4cd8b34735f26/docs/world/world-execution.md#entered-arrow-operations-and-direct-query-controls)
 records exact selections and remaining scope. The activation evidence below
 retains its earlier source revision.
 

@@ -1,6 +1,21 @@
 # Build and tests
 
-Current source: [`1a1ce139`](https://github.com/frankischilling/minecraft-c/commit/1a1ce139fd851c8c8404a20b3a504a8c8a1a9453).
+Current source: [`309f4d86`](https://github.com/frankischilling/minecraft-c/commit/309f4d86ab932747d4f49f9eb346cb4134e68e23).
+Windows MSVC Release and Linux Clang 18 Debug with ASan, UBSan and leak detection
+each pass fifteen selected flight/SDK/protocol/regression tests in 42.31 and
+21.32 seconds. Each host executes six new native modes with 1,170 checks and
+21 World C entries, without failures or skips. Source, actual runtime products,
+complete captures and applicable input guards pass. Only final documentation
+and its global admission record change after native execution.
+
+The [finite original/native observations](Arrow-flight) retain all 126 fields at
+seventeen paired snapshots, plus six unpaired original stages. Exactly 1,615 of
+1,666 primitive cells match; constructor clock/entropy, Random, representation
+and input differences remain visible. No whole-method or FPS claim follows.
+The [new-head hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/42657228869)
+is in progress. The prior green run below qualifies its own head only.
+
+Preceding repair: [`1a1ce139`](https://github.com/frankischilling/minecraft-c/commit/1a1ce139fd851c8c8404a20b3a504a8c8a1a9453).
 [Repair run 42625153592](https://github.com/frankischilling/minecraft-c/actions/runs/42625153592)
 passes Windows 867/867 in 673.85 seconds, GCC 926/926 in 603.63 seconds,
 Clang 926/926 in 714.28 seconds and formatting of 2,306 files. It updates
