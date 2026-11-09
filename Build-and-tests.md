@@ -1,5 +1,14 @@
 # Build and tests
 
+Optional [Arrow World tick workload](https://github.com/frankischilling/minecraft-c/blob/446fc86af727cb99278d727e01d3f5069f561b14/docs/performance/arrow-world-tick-baseline.md), [`446fc86a`](https://github.com/frankischilling/minecraft-c/commit/446fc86af727cb99278d727e01d3f5069f561b14):
+three fresh Windows Release cells qualify empty/one/eight Arrows with thirty
+loaded Chunks and eight real World calls each. All 4,752 checks and checked
+cleanup pass; eighteen affected regressions pass in 27.81 seconds. Raw clocks
+and complete observations are retained. These are single cold intervals,
+without allocator attribution, repeated-cohort, Linux benchmark or FPS
+qualification. Hosted validation for this head is pending.
+
+
 Recorded Native close: [`c72316cb`](https://github.com/frankischilling/minecraft-c/commit/c72316cb3c02b16f1cb1f8e79f289f09badaceb7).
 Windows MSVC Release and Linux Clang18 Debug ASan/UBSan with leak detection
 each pass eighteen selected tests in 25.74 and 19.20 seconds, with no skips
