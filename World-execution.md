@@ -22,7 +22,7 @@ nested/activation/kernel preflight checks on each platform. The selected
 supplier repair at [1a1ce139](https://github.com/frankischilling/minecraft-c/commit/1a1ce139fd851c8c8404a20b3a504a8c8a1a9453)
 passes all twelve affected local Windows checks, including 807 native assertions;
 its [hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/42625153592)
-is in progress. Default Arrow dispatch, full victim damage, foreign owner graphs,
+passes Windows 867, GCC 926, Clang 926 and formatting of 2,306 files. Default Arrow dispatch, full victim damage, foreign owner graphs,
 original full-method comparisons and FPS remain unfinished or unqualified.
 The [current contract](https://github.com/frankischilling/minecraft-c/blob/3ea96305302614a5efbc297386c4cd8b34735f26/docs/world/world-execution.md#entered-arrow-operations-and-direct-query-controls)
 records exact selections and remaining scope. The activation evidence below

@@ -2,7 +2,9 @@
 
 Current source: [`1a1ce139`](https://github.com/frankischilling/minecraft-c/commit/1a1ce139fd851c8c8404a20b3a504a8c8a1a9453).
 [Repair run 42625153592](https://github.com/frankischilling/minecraft-c/actions/runs/42625153592)
-is in progress. It updates stale selected controller/helper/source pins and
+passes Windows 867/867 in 673.85 seconds, GCC 926/926 in 603.63 seconds,
+Clang 926/926 in 714.28 seconds and formatting of 2,306 files. It updates
+stale selected controller/helper/source pins and
 retains the omitted failure reports. A coherent five-target Windows MSVC rebuild
 passes all twelve affected CTests in 39.56 seconds, with 807 native assertions,
 complete captures and unchanged source/literal-input guards.
