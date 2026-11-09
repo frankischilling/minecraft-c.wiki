@@ -1,5 +1,21 @@
 # Build and tests
 
+Recorded Native close: [`c72316cb`](https://github.com/frankischilling/minecraft-c/commit/c72316cb3c02b16f1cb1f8e79f289f09badaceb7).
+Windows MSVC Release and Linux Clang18 Debug ASan/UBSan with leak detection
+each pass eighteen selected tests in 25.74 and 19.20 seconds, with no skips
+or failures. Four real direct modes perform 175 checks; two existing SDK
+modes add 390 checks and six World C entries. All seven target products,
+complete captures, current Source and dependency/ownership guards verify.
+The final eighteen-test logs are retained. The initial fixture compiler
+failure and earlier missing-summary-log limitations remain documented.
+
+[Hosted run 42677382059](https://github.com/frankischilling/minecraft-c/actions/runs/42677382059) is running for this head.
+The [Living sound contract](https://github.com/frankischilling/minecraft-c/blob/c72316cb3c02b16f1cb1f8e79f289f09badaceb7/docs/entity/living-damage.md#recorded-native-close)
+and [Player ally contract](https://github.com/frankischilling/minecraft-c/blob/c72316cb3c02b16f1cb1f8e79f289f09badaceb7/docs/entity/player-ally-alert.md#recorded-native-close)
+describe the exact token and saved operand. Canonical ally fault branches,
+consumed-nonOK, full victim741, unrestricted play and FPS remain open.
+
+
 Arrow flight checkpoint: [`309f4d86`](https://github.com/frankischilling/minecraft-c/commit/309f4d86ab932747d4f49f9eb346cb4134e68e23).
 Windows MSVC Release and Linux Clang 18 Debug with ASan, UBSan and leak detection
 each pass fifteen selected flight/SDK/protocol/regression tests in 42.31 and
