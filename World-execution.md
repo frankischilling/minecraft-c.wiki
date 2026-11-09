@@ -17,8 +17,12 @@ Current Windows and Linux selections each cover 73 unique names and all 56
 query modes with 3,173 native query checks. The direct Base/collision, nearby,
 insertion, Ray and presentation groups pass 488/265/237/454/200 checks per host.
 Source inputs, complete captures and checked cleanup remain intact. Linux uses
-Clang Debug ASan/UBSan and leaks; hosted checks for this new head are still in
-progress. Default Arrow dispatch, full victim damage, foreign owner graphs,
+Clang Debug ASan/UBSan and leaks. Hosted checks for this head failed eight
+nested/activation/kernel preflight checks on each platform. The selected
+supplier repair at [1a1ce139](https://github.com/frankischilling/minecraft-c/commit/1a1ce139fd851c8c8404a20b3a504a8c8a1a9453)
+passes all twelve affected local Windows checks, including 807 native assertions;
+its [hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/42625153592)
+is in progress. Default Arrow dispatch, full victim damage, foreign owner graphs,
 original full-method comparisons and FPS remain unfinished or unqualified.
 The [current contract](https://github.com/frankischilling/minecraft-c/blob/3ea96305302614a5efbc297386c4cd8b34735f26/docs/world/world-execution.md#entered-arrow-operations-and-direct-query-controls)
 records exact selections and remaining scope. The activation evidence below

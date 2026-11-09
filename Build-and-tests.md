@@ -1,8 +1,16 @@
 # Build and tests
 
-Current source: [`3ea96305`](https://github.com/frankischilling/minecraft-c/commit/3ea96305302614a5efbc297386c4cd8b34735f26).
+Current source: [`1a1ce139`](https://github.com/frankischilling/minecraft-c/commit/1a1ce139fd851c8c8404a20b3a504a8c8a1a9453).
+[Repair run 42625153592](https://github.com/frankischilling/minecraft-c/actions/runs/42625153592)
+is in progress. It updates stale selected controller/helper/source pins and
+retains the omitted failure reports. A coherent five-target Windows MSVC rebuild
+passes all twelve affected CTests in 39.56 seconds, with 807 native assertions,
+complete captures and unchanged source/literal-input guards.
+
 [Run 42620910071](https://github.com/frankischilling/minecraft-c/actions/runs/42620910071)
-is in progress for this head. Local Windows passes 56 tests in 222.28 seconds,
+for `3ea96305` failed eight nested/activation/kernel preflight checks per platform:
+Windows ran 867 tests, GCC and Clang 926 each; formatting passed.
+Local Windows passes 56 tests in 222.28 seconds,
 then nineteen new/shared checks in 93.86 seconds, covering 73 unique names.
 Linux Clang Debug ASan/UBSan passes all 73 together in 142.60 seconds. The 56
 query modes pass 3,173 native checks per host, without failures or skips. Both
