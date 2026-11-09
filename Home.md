@@ -6,41 +6,40 @@ and the dedicated server follow the client work. Account authentication is the
 only approved gameplay exception.
 
 The current published commit,
-[e6abac40](https://github.com/frankischilling/minecraft-c/commit/e6abac400ffbac817cd9d74a46c27fe1d3f62006),
-verifies [direct owned loader diagnostics and cold Tile lookup](World-acquisition-execution#direct-loader-errors-and-cold-tile-lookup).
-The shared runtime remains unchanged. Real loader errors preserve their selected
-copy after caller diagnostics disappear; real lazy construction and callback
-admission use the existing entered bodies.
+[ef52247d](https://github.com/frankischilling/minecraft-c/commit/ef52247dbaa7cda063079b9cebf675097b75e8a0),
+adds [owned World block values](World-block-values). Block ID/metadata reads keep
+the complete existing concrete body while preserving evaluated receivers, actual
+selected loader outcomes and first native ownership errors through projection.
 
-Both native hosts pass **424 checks** in seven fresh query processes. Frozen
-regressions pass **Windows 103/103** and **sanitized Linux 101/101**, without skips.
-Both builds, both new GCC syntax recipes and exact formatting of 2,283 files pass.
-Each final test preserves its literal inputs, raw captures and full
-source/product/helper/six-table guards. Linux's two unavailable CPU Arrow drawing
-cases receive no credit.
+Both native hosts pass **375 new collision checks** and **799 native query checks**
+in fourteen fresh processes. The common 16-test selection and disjoint broader
+runs pass **110 unique Windows tests** and **108 sanitized Linux tests**, without
+skips or unrun cases. Every preceding selected name remains covered. Both builds,
+formatting of **2,285 files** and two actual GCC recipes pass. Query literal inputs,
+raw captures and full source/product/helper/six-table guards remain unchanged.
 
-Published head [`e6abac40`](https://github.com/frankischilling/minecraft-c/commit/e6abac400ffbac817cd9d74a46c27fe1d3f62006) passes [hosted run 42536442509](https://github.com/frankischilling/minecraft-c/actions/runs/42536442509), attempt 1: **Windows 816/816**, **GCC 875/875**, **Clang 875/875**, and formatting of **2,283 files**. Actual Passed names are unique, contain no skipped or unrun tests, and preserve every preceding hosted test name. All four actual checkouts use merge `3eb0f618439d0b965bfdb5a0e644ed7cf5b85306`; its tree `700e8d3b7954fbfdbeb0be6ada85a12604572996` equals the published head.
+Published head [`ef52247d`](https://github.com/frankischilling/minecraft-c/commit/ef52247dbaa7cda063079b9cebf675097b75e8a0) passes [hosted run 42539827610](https://github.com/frankischilling/minecraft-c/actions/runs/42539827610), attempt 1: **Windows 823/823**, **GCC 882/882**, **Clang 882/882**, and formatting of **2,285 files**. Actual Passed names are unique, contain no skipped or unrun tests, and preserve every preceding hosted test name. All four actual checkouts use merge `633f56c702233e86d5483cd9d3788da7612ef7e0`; its tree `57045a790c5f4500f267631756e2e0b0f5ed5b1e` equals the published head.
 
-The source Chest distinction remains exact: construction keeps 36 physical slots;
-NBT import uses 27. The initial fixture failure is retained and its corrected
-expectation leaves every other ownership check intact. A separate WSL configure
-probe removes only imported Windows drive search paths from its child process,
-reducing configure time while preserving all cached values; see
-[build guidance](https://github.com/frankischilling/minecraft-c/blob/e6abac400ffbac817cd9d74a46c27fe1d3f62006/docs/building.md#wsl-configure-search-paths).
-This is build-maintenance evidence, not game FPS data.
+The real cold/cache ID and Nibble values, six true domain guards, one-query
+malformed-source errors and genuine current ARMED/HELD admission now have native
+controls. The actual positive-Z guard distinction is retained; the permitted
+far boundary and Blank remain unqualified. The existing
+[loader and Tile controls](World-acquisition-execution) retain their separate
+source order, capacity and lifetime evidence.
 
-Foreign World/joint Store, canonical NULL Chunk.d construction and general
-caller/descendant lifetime composition remain open. Complete Arrow flight,
-pickup and World-tick dispatch are unfinished. No original JVM, visible game,
-whole-frame/audiovisual equality or sustained FPS qualification accompanies
-these component controls.
+Arrow parent result storage, typed source classification and checked structural
+unwind remain unfinished. Foreign World/joint Store and general descendant
+ownership remain open. Complete flight, pickup, World-tick dispatch, unrestricted
+play, original audiovisual equality and sustained FPS remain unqualified. These
+component runs add no original JVM or visible game observation.
 
-Earlier [owned acquisition](World-acquisition-execution),
-[nested World ownership](World-execution), [callback ownership](World-callback-ownership),
-[Math/base](Arrow-base), [collision](Arrow-collision) and
-[Skeleton firing](Skeleton-firing) checkpoints retain their separate evidence
-in [History](History) and the
-[testing record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md).
+Earlier [nested World ownership](World-execution),
+[callback ownership](World-callback-ownership), [Math/base](Arrow-base),
+[collision boxes](Arrow-collision) and [Skeleton firing](Skeleton-firing) checkpoints
+retain their own evidence in [History](History) and the
+[testing record](https://github.com/frankischilling/minecraft-c/blob/ef52247dbaa7cda063079b9cebf675097b75e8a0/docs/testing.md).
+Optional [WSL configure guidance](https://github.com/frankischilling/minecraft-c/blob/ef52247dbaa7cda063079b9cebf675097b75e8a0/docs/building.md#wsl-configure-search-paths)
+retains the measured build-maintenance probe; it is not game FPS evidence.
 
 ## Start here
 
@@ -56,6 +55,7 @@ in [History](History) and the
 
 - [Skeleton firing](Skeleton-firing)
 - [Arrow collision boxes](Arrow-collision)
+- [Owned World block values](World-block-values)
 - [Arrow inherited base and Math](Arrow-base)
 - [Protected World callback ownership](World-callback-ownership)
 - [Nested World ownership and Entity activation](World-execution)

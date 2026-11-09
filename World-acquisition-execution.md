@@ -1,6 +1,6 @@
 # Owned World acquisition and TileEntity calls
 
-[Published commit e6abac40](https://github.com/frankischilling/minecraft-c/commit/e6abac400ffbac817cd9d74a46c27fe1d3f62006) adds the direct loader/Tile query controls. Earlier component results remain separately scoped below.
+[Published commit ef52247d](https://github.com/frankischilling/minecraft-c/commit/ef52247dbaa7cda063079b9cebf675097b75e8a0) records owned acquisition and collision query results. Earlier component results keep their separately stated scopes.
 
 The owned acquisition entries share the existing World get/acquire body, cache
 and activation coordinator. Their caller holds the evaluated World before later
@@ -25,9 +25,9 @@ error. The native result preserves that first ownership error while the existing
 public error preserves the source cause. NULL diagnostic output does not discard
 the required ownership result.
 
-The implementation is in the shared [kernel](https://github.com/frankischilling/minecraft-c/blob/e6abac400ffbac817cd9d74a46c27fe1d3f62006/src/world/runtime/runtime.c),
-[result bookkeeping](https://github.com/frankischilling/minecraft-c/blob/e6abac400ffbac817cd9d74a46c27fe1d3f62006/src/world/runtime/runtime_execution.c) and
-[private interface](https://github.com/frankischilling/minecraft-c/blob/e6abac400ffbac817cd9d74a46c27fe1d3f62006/src/world/runtime/runtime_execution_internal.h).
+The implementation is in the shared [kernel](https://github.com/frankischilling/minecraft-c/blob/ef52247dbaa7cda063079b9cebf675097b75e8a0/src/world/runtime/runtime.c),
+[result bookkeeping](https://github.com/frankischilling/minecraft-c/blob/ef52247dbaa7cda063079b9cebf675097b75e8a0/src/world/runtime/runtime_execution.c) and
+[private interface](https://github.com/frankischilling/minecraft-c/blob/ef52247dbaa7cda063079b9cebf675097b75e8a0/src/world/runtime/runtime_execution_internal.h).
 
 ## TileEntity source order
 
@@ -46,12 +46,12 @@ static fields and constructors use those owners at their original positions.
 Lazy Chunk.d is captured before coordinate arithmetic and Block invocation,
 including a constructor before a nullable World.set invocation. No source pointer
 is rebound or repaired. These joins are in the shared
-[activation](https://github.com/frankischilling/minecraft-c/blob/e6abac400ffbac817cd9d74a46c27fe1d3f62006/src/world/runtime/activation.c) and
-[TileEntity](https://github.com/frankischilling/minecraft-c/blob/e6abac400ffbac817cd9d74a46c27fe1d3f62006/src/world/runtime/tile_entities/tile_entities.c) bodies.
+[activation](https://github.com/frankischilling/minecraft-c/blob/ef52247dbaa7cda063079b9cebf675097b75e8a0/src/world/runtime/activation.c) and
+[TileEntity](https://github.com/frankischilling/minecraft-c/blob/ef52247dbaa7cda063079b9cebf675097b75e8a0/src/world/runtime/tile_entities/tile_entities.c) bodies.
 
 ## Executed controls
 
-The [native fixture](https://github.com/frankischilling/minecraft-c/blob/e6abac400ffbac817cd9d74a46c27fe1d3f62006/tests/world/runtime/world_access/test_kernel_execution.c)
+The [native fixture](https://github.com/frankischilling/minecraft-c/blob/ef52247dbaa7cda063079b9cebf675097b75e8a0/tests/world/runtime/world_access/test_kernel_execution.c)
 passes 193 checks per host in four fresh processes: 48 empty cold/cache checks,
 48 source callback checks, 48 native callback checks and 49 first-owner checks.
 Its genuine SourceSaving inputs contain either an empty Chunk or actual Item
@@ -69,8 +69,8 @@ document, record and PC remain unchanged across the cache hit. This fixture's
 existing provider-field inspection exports the raw cache, so it does not qualify
 the optional hash-index fast path or measure query speed.
 
-The [bounded runner](https://github.com/frankischilling/minecraft-c/blob/e6abac400ffbac817cd9d74a46c27fe1d3f62006/tests/tools/world/test_kernel_execution.py) requires
-the [explicit source bundle](https://github.com/frankischilling/minecraft-c/blob/e6abac400ffbac817cd9d74a46c27fe1d3f62006/tests/tools/world/kernel_execution_bundle.json),
+The [bounded runner](https://github.com/frankischilling/minecraft-c/blob/ef52247dbaa7cda063079b9cebf675097b75e8a0/tests/tools/world/test_kernel_execution.py) requires
+the [explicit source bundle](https://github.com/frankischilling/minecraft-c/blob/ef52247dbaa7cda063079b9cebf675097b75e8a0/tests/tools/world/kernel_execution_bundle.json),
 fresh controlled ASCII roots, complete stdout/stderr/capture JSON and unchanged
 source/product/helper/six-table guards. It independently hashes all three authored
 files before and after every process; only the genuine eight-byte session.lock
@@ -103,7 +103,7 @@ For Linux Debug, omit the Windows configuration argument.
 
 ## Direct loader errors and cold Tile lookup
 
-Two [loader controls](https://github.com/frankischilling/minecraft-c/blob/e6abac400ffbac817cd9d74a46c27fe1d3f62006/tests/world/runtime/world_access/test_kernel_loader_execution.c)
+Two [loader controls](https://github.com/frankischilling/minecraft-c/blob/ef52247dbaa7cda063079b9cebf675097b75e8a0/tests/world/runtime/world_access/test_kernel_loader_execution.c)
 perform one actual owned get each over a complete authored MCR with non-Compound
 NBT. The ordinary error-output case passes 49 checks; the NULL-output case passes
 48. Each selects the kernel's actual protected loader copy before inspecting the
@@ -114,7 +114,7 @@ copy until checked execution retirement. There is no manually reserved attempt,
 extra getter or outcome supplied after failure. No Chunk was published, so cleanup
 uses the actual empty descriptor/World path and normal source-region flush.
 
-Five [Tile lookup controls](https://github.com/frankischilling/minecraft-c/blob/e6abac400ffbac817cd9d74a46c27fe1d3f62006/tests/world/runtime/world_access/test_tile_lookup_execution.c)
+Five [Tile lookup controls](https://github.com/frankischilling/minecraft-c/blob/ef52247dbaa7cda063079b9cebf675097b75e8a0/tests/world/runtime/world_access/test_tile_lookup_execution.c)
 pass 327 checks: 62 for cold imported-Map lookup, 97 for real lazy construction,
 and 56 each for ARMED refusal, HELD refusal and a fresh nested alias occurrence.
 The lazy input authors one Chest Block byte before bootstrap while leaving its
@@ -122,7 +122,7 @@ TileEntities list empty. The actual supported factory, constructor, World.set
 and Map reread produce the returned Chest. Existing-Map cache calls with NULL
 unused defining borrows do not invoke a factory or preheat another namespace.
 
-The source's [Chest capacity distinction](https://github.com/frankischilling/minecraft-c/blob/e6abac400ffbac817cd9d74a46c27fe1d3f62006/docs/world/tile-entities.md#objects-and-shared-classes)
+The source's [Chest capacity distinction](https://github.com/frankischilling/minecraft-c/blob/ef52247dbaa7cda063079b9cebf675097b75e8a0/docs/world/tile-entities.md#objects-and-shared-classes)
 is preserved: lazy construction has 36 physical slots; NBT import replaces that
 array with 27. The first fixture incorrectly required 36 in both cases and failed
 the common imported prefix on both hosts. Original client/server Code and the
@@ -138,9 +138,9 @@ pushes a distinct alias B occurrence beneath ARMED A, performs its real cached
 lookup, consumes the returned hold and closes B without disturbing A. It does not
 pretend to test foreign World/Store ownership.
 
-The [common runner](https://github.com/frankischilling/minecraft-c/blob/e6abac400ffbac817cd9d74a46c27fe1d3f62006/tests/tools/world/test_world_query_controls.py) uses an
-[explicit source bundle](https://github.com/frankischilling/minecraft-c/blob/e6abac400ffbac817cd9d74a46c27fe1d3f62006/tests/tools/world/world_query_controls_bundle.json)
-and [deferred input recipes](https://github.com/frankischilling/minecraft-c/blob/e6abac400ffbac817cd9d74a46c27fe1d3f62006/tests/tools/world/world_query_inputs.py).
+The [common runner](https://github.com/frankischilling/minecraft-c/blob/ef52247dbaa7cda063079b9cebf675097b75e8a0/tests/tools/world/test_world_query_controls.py) uses an
+[explicit source bundle](https://github.com/frankischilling/minecraft-c/blob/ef52247dbaa7cda063079b9cebf675097b75e8a0/tests/tools/world/world_query_controls_bundle.json)
+and [deferred input recipes](https://github.com/frankischilling/minecraft-c/blob/ef52247dbaa7cda063079b9cebf675097b75e8a0/tests/tools/world/world_query_inputs.py).
 All seven processes have fresh controlled ASCII roots and retained exact stdout,
 stderr and typed capture JSON. Full source/product/helper/six-table guards and
 all authored files remain unchanged; only the genuine eight-byte session.lock
@@ -154,21 +154,41 @@ seconds, with 424 native checks per host. Broader frozen regressions pass Window
 103/103 in 206.96 seconds and Linux 101/101 in 127.93 seconds, without skipped or
 unrun tests. Both builds, exact formatting of 2,283 files and GCC syntax for both
 new C units pass; the sole changed lookup fixture passes its recipe again.
-Production runtime bodies remain byte-identical to the earlier component.
+At that query-control checkpoint, production runtime bodies remained byte-identical
+to the earlier component.
 
 ```text
 ctest --test-dir <build> -C Release --output-on-failure -R "^(world\.(kernel_loader_execution_(error|null-error)|tile_lookup_execution_(map|lazy|armed|held|nested))|tools\.world_query_controls_(normal|optimized))$"
 ```
 
+## Collision ID and metadata reads
+
+The [owned collision reader](World-block-values) now shares its existing
+complete scalar body with the held entry. It carries the actual selected loader
+outcome and pending native continuations before diagnostic projection, preserves
+the source cause separately from native ownership errors, and stops before
+scalar payload work when native completion refuses. The caller still owns its
+exact evaluated World and defining code/resources.
+
+Seven new native modes pass 375 checks per host over real cold/cache reads,
+outside-domain guards, one-query malformed loading and genuine ARMED/HELD
+admission. With the earlier loader/Tile controls, the 16-test selection passes 799
+native checks per host. Disjoint broader runs preserve all preceding coverage:
+110 unique Windows and 108 sanitized Linux tests pass, without skips or unrun
+names. Both builds, formatting of 2,285 files and two actual GCC recipes pass.
+Parent Arrow result/classifier/checked-unwind composition, structural native
+completion refusal and whole gameplay remain open; this is no frame/FPS result.
+
 ## Hosted qualification
 
-Published head [`e6abac40`](https://github.com/frankischilling/minecraft-c/commit/e6abac400ffbac817cd9d74a46c27fe1d3f62006) passes [hosted run 42536442509](https://github.com/frankischilling/minecraft-c/actions/runs/42536442509), attempt 1: **Windows 816/816**, **GCC 875/875**, **Clang 875/875**, and formatting of **2,283 files**. Actual Passed names are unique, contain no skipped or unrun tests, and preserve every preceding hosted test name. All four actual checkouts use merge `3eb0f618439d0b965bfdb5a0e644ed7cf5b85306`; its tree `700e8d3b7954fbfdbeb0be6ada85a12604572996` equals the published head.
+Published head [`ef52247d`](https://github.com/frankischilling/minecraft-c/commit/ef52247dbaa7cda063079b9cebf675097b75e8a0) passes [hosted run 42539827610](https://github.com/frankischilling/minecraft-c/actions/runs/42539827610), attempt 1: **Windows 823/823**, **GCC 882/882**, **Clang 882/882**, and formatting of **2,285 files**. Actual Passed names are unique, contain no skipped or unrun tests, and preserve every preceding hosted test name. All four actual checkouts use merge `633f56c702233e86d5483cd9d3788da7612ef7e0`; its tree `57045a790c5f4500f267631756e2e0b0f5ed5b1e` equals the published head.
 
 ## Remaining composition
 
-The finite query controls cover direct malformed loading and cold owned Tile
-lookup/lazy construction through their actual entered bodies. Loading/import,
-generation/population and captured-provider descendants still retain an explicit
+The finite query controls cover direct malformed loading, cold owned Tile
+lookup/lazy construction and owned collision ID/metadata through their actual
+entered bodies. Loading/import, generation/population and captured-provider
+descendants still retain an explicit
 external caller graph lifetime contract. General caller unwind propagation,
 foreign A-query/Chunk.d B joint Store teardown, complete Arrow flight, pickup and
 World-tick dispatch remain unfinished. No new original JVM, visible game,
