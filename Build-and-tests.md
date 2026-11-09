@@ -1,6 +1,19 @@
 # Build and tests
 
-Latest hosted checkpoint: [`4cfe4dc4`](https://github.com/frankischilling/minecraft-c/commit/4cfe4dc4964dc231b0dfac940a93bccb72aa79ba). All four jobs pass [run 42266346440](https://github.com/frankischilling/minecraft-c/actions/runs/42266346440): Windows 729/729 in 338.67 seconds, GCC 787/787 in 673.68 seconds and Clang 787/787 in 673.97 seconds, plus formatting of 2,189 files. Every preceding native test name remains, exactly four are added per host, none is skipped, and all four actual checkout trees equal pushed tree `0758d8c4e10f37a1a39c2bcf79d205a37508aac0`. Earlier failed full, fixture-binding and output-contract attempts retain their own scope.
+Current source: [`3ea96305`](https://github.com/frankischilling/minecraft-c/commit/3ea96305302614a5efbc297386c4cd8b34735f26).
+[Run 42620910071](https://github.com/frankischilling/minecraft-c/actions/runs/42620910071)
+is in progress for this head. Local Windows passes 56 tests in 222.28 seconds,
+then nineteen new/shared checks in 93.86 seconds, covering 73 unique names.
+Linux Clang Debug ASan/UBSan passes all 73 together in 142.60 seconds. The 56
+query modes pass 3,173 native checks per host, without failures or skips. Both
+selected builds pass; this is targeted coverage. The file guard's measured local
+mean falls from 4.6294 to 2.5890 seconds with identical maps, without a hosted
+duration or gameplay FPS claim.
+
+The preceding [f732094f hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/42587387204)
+passed Windows 830, GCC 889, Clang 889 and formatting 2,290 on attempt 1.
+
+Earlier hosted checkpoint: [`4cfe4dc4`](https://github.com/frankischilling/minecraft-c/commit/4cfe4dc4964dc231b0dfac940a93bccb72aa79ba). All four jobs pass [run 42266346440](https://github.com/frankischilling/minecraft-c/actions/runs/42266346440): Windows 729/729 in 338.67 seconds, GCC 787/787 in 673.68 seconds and Clang 787/787 in 673.97 seconds, plus formatting of 2,189 files. Every preceding native test name remains, exactly four are added per host, none is skipped, and all four actual checkout trees equal pushed tree `0758d8c4e10f37a1a39c2bcf79d205a37508aac0`. Earlier failed full, fixture-binding and output-contract attempts retain their own scope.
 
 The [sleeping Player reader](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/player-nbt.md)
 adds four public cases: normal/optimized portable packet controls, native

@@ -3,6 +3,27 @@
 [Published commit daa3158a](https://github.com/frankischilling/minecraft-c/commit/daa3158a20bf6f72712edef9ef18cd281bef33a8)
 adds this component.
 
+## Current entered operations
+
+[3ea96305](https://github.com/frankischilling/minecraft-c/commit/3ea96305302614a5efbc297386c4cd8b34735f26)
+joins the existing Base, collision shape, nearby/Class query, raytrace and
+single-Entity insertion bodies to explicit execution owners. Source status,
+continuation, runtime ownership and reached Math failure remain separate.
+Detailed sound/particle calls preserve the immediate native capture result
+before ordinary reference release, even when capture admission refuses without
+setting `capture_pending`.
+
+Current Windows and Linux selections each cover 73 unique names and all 56
+query modes with 3,173 native query checks. The direct Base/collision, nearby,
+insertion, Ray and presentation groups pass 488/265/237/454/200 checks per host.
+Source inputs, complete captures and checked cleanup remain intact. Linux uses
+Clang Debug ASan/UBSan and leaks; hosted checks for this new head are still in
+progress. Default Arrow dispatch, full victim damage, foreign owner graphs,
+original full-method comparisons and FPS remain unfinished or unqualified.
+The [current contract](https://github.com/frankischilling/minecraft-c/blob/3ea96305302614a5efbc297386c4cd8b34735f26/docs/world/world-execution.md#entered-arrow-operations-and-direct-query-controls)
+records exact selections and remaining scope. The activation evidence below
+retains its earlier source revision.
+
 The native execution owner now keeps up to eight independently evaluated World
 occurrences in stable slots. Each slot has its own precharged WorldAccess lease;
 closing an unused outer slot cannot hide or move a failed inner slot. Alias
