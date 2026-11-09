@@ -1,5 +1,17 @@
 # World simulation
 
+## Arrow frame initialization measurement
+
+A 24-process Windows comparison tested a private `malloc` plus partial-clear
+strategy against the existing `calloc` frame allocation. All 36 semantic and
+cleanup controls passed 7,092 checks before timing. The complete timing cohort
+passed 874,368 checks, but the candidate was slower in three of four pairs for
+both one and eight Arrows. Adoption was rejected; production keeps `calloc`.
+The [full process table and method](https://github.com/frankischilling/minecraft-c/blob/df9538d0bc0d32126b1ccec1699b3a4bbe0ada0e/docs/performance/arrow-world-tick-baseline.md#rejected-frame-initialization-experiment)
+retains all samples and empty-control variation. This establishes no isolated
+allocation cost or application FPS improvement. Six useful early-failure cases
+are now local Windows/Linux regressions; full victim damage remains unfinished.
+
 ## Redstone Torch lifecycle
 
 [Client Torches 75/76](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/redstone-torch.md) now run addition, removal, neighbor scheduling, directional power and burnout through the actual World services. The defining class owns one shared, reclaimable burnout List across Worlds. Windows and sanitized Linux match all 203 finite cases against two original repeats, including age100/101, wrapped time, callback failures and shared history.

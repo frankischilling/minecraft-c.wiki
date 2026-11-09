@@ -1,5 +1,19 @@
 # Build and tests
 
+## Arrow early-failure regressions
+
+Six retained-parent modes now cover nullable World/code/Math, failed and cold
+Math, and admission/FP refusal with real construction, typed inspection and
+checked retirement. Local Windows MSVC Release and Linux Clang18 Debug with
+ASan, UBSan and leak detection each pass the same 32 selected tests without
+skips, in 55.24 and 34.04 seconds. The six new native modes pass 1,194 checks
+per host; each normal/optimized Python protocol control passes twelve synthetic
+positives and 205 refusals. The [testing record](https://github.com/frankischilling/minecraft-c/blob/df9538d0bc0d32126b1ccec1699b3a4bbe0ada0e/docs/testing.md#arrow-early-failure-controls)
+retains the exact scope. These are targeted tests, not a full-suite or FPS result.
+
+[Hosted run 42714384900](https://github.com/frankischilling/minecraft-c/actions/runs/42714384900)
+is pending for this exact head; the counts above are local targeted results.
+
 Repeated [Arrow World intervals](https://github.com/frankischilling/minecraft-c/blob/67a8dfe8cf6c5f1bd4980551fb2e03fa34445ad5/docs/performance/arrow-world-tick-baseline.md), [`67a8dfe8`](https://github.com/frankischilling/minecraft-c/commit/67a8dfe8cf6c5f1bd4980551fb2e03fa34445ad5):
 twelve strict Windows Release processes pass 276 fresh intervals, 2,208 World
 returns and 437,184 checks. Each process retains two warmups, 21 measurements
