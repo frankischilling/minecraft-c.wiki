@@ -1,5 +1,43 @@
 # History
 
+## Activation close continuations: previous Home checkpoint
+
+The current published commit,
+[af6b08b0](https://github.com/frankischilling/minecraft-c/commit/af6b08b00506ad3a57674bf8deabe24a009af2f2),
+adds [activation close continuations](Activation-close). An actual failed scope
+close returns its exact callee-created token and drained phase, even when that
+child made no get. Native recovery closes that one recorded scope and completes
+the actual parent query without replaying source work.
+
+Both native hosts pass **114 new recovery checks** and **913 native query/close
+checks** in sixteen fresh processes. The common 18-test selection and disjoint
+broader runs pass **112 unique Windows tests** and **110 sanitized Linux tests**,
+preserving every preceding name without skips or unrun cases. Both builds,
+formatting of **2,286 files** and three actual GCC recipes pass. Exact returned
+captures, literal inputs and source/product/helper/six-table guards remain intact.
+
+Published head [`af6b08b0`](https://github.com/frankischilling/minecraft-c/commit/af6b08b00506ad3a57674bf8deabe24a009af2f2) passes [hosted run 42545472462](https://github.com/frankischilling/minecraft-c/actions/runs/42545472462), attempt 1: **Windows 825/825**, **GCC 884/884**, **Clang 884/884**, and formatting of **2,286 files**. Actual Passed names are unique, contain no skipped or unrun tests, and preserve every preceding hosted test name. All four actual checkouts use merge `7ad293abc602e8101b8aea7cb71b2488a2ebf1b7`; its tree `a8377468f7ea7cff5571561ce0622d3cde80364c` equals the published head.
+
+The first broader run retained eight setup refusals from an older kernel bundle
+that still pinned the preceding source. An explicit five-file source projection
+and approved bundle/selection literals restore those controls without changing
+native fixtures, recipes, assertions or guards. All four old programs then run
+and pass on both hosts. The initial refusals receive no native execution credit.
+
+Tile refused-close, consumed-nonOK, direct close wrong-current/matching-child-get
+and unrecorded descendants remain unqualified where no genuine case was reached.
+Arrow parent/result/classifier/unwind, foreign World/joint Store, full flight,
+pickup and World-tick dispatch remain unfinished. Unrestricted play, original
+audiovisual equality and sustained FPS remain unqualified. These controls add no
+original JVM or visible game observation.
+
+Earlier [owned block values](World-block-values),
+[acquisition and Tile calls](World-acquisition-execution),
+[nested ownership](World-execution), [callback ownership](World-callback-ownership),
+[Math/base](Arrow-base), [collision boxes](Arrow-collision) and
+[Skeleton firing](Skeleton-firing) retain separate evidence in [History](History)
+and the [testing record](https://github.com/frankischilling/minecraft-c/blob/af6b08b00506ad3a57674bf8deabe24a009af2f2/docs/testing.md).
+
 ## Hosted sleeping Player NBT checkpoint
 
 Latest hosted checkpoint: [`4cfe4dc4`](https://github.com/frankischilling/minecraft-c/commit/4cfe4dc4964dc231b0dfac940a93bccb72aa79ba). All four jobs pass [run 42266346440](https://github.com/frankischilling/minecraft-c/actions/runs/42266346440): Windows 729/729 in 338.67 seconds, GCC 787/787 in 673.68 seconds and Clang 787/787 in 673.97 seconds, plus formatting of 2,189 files. Every preceding native test name remains, exactly four are added per host, none is skipped, and all four actual checkout trees equal pushed tree `0758d8c4e10f37a1a39c2bcf79d205a37508aac0`. Earlier failed full, fixture-binding and output-contract attempts retain their own scope.

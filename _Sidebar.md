@@ -36,3 +36,5 @@
 - [Owned World block values](World-block-values)
 - [Activation close continuations](Activation-close)
 - [Client pathfinding](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/pathfinding.md)
+- [Random constructor recording](Random-recording)
+- [Owned World material lookup](World-material)
