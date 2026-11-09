@@ -13,7 +13,10 @@ Stone impact plus two embedded ticks, the genuine Pig frontier and two productio
 SDK cleanup/failure cases: 1,170 checks and 21 World C entries per host. Four
 protocol controls and five affected regressions also pass. Times are 42.31 and
 21.32 seconds, with no failures or skips. The SDK pair does not run the full App
-or window/frame loop.
+or window/frame loop. Hosted
+[run 42657228869](https://github.com/frankischilling/minecraft-c/actions/runs/42657228869)
+also passes this exact head: Windows 877, GCC 936, Clang 936 and formatting of
+2,314 files; no test is skipped or unrun.
 
 Unchanged-original and native processes separately execute fourteen World calls.
 Seventeen inserted/returned snapshot pairs retain all 126 fields: 1,615 of 1,666

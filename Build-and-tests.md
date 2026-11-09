@@ -13,7 +13,10 @@ seventeen paired snapshots, plus six unpaired original stages. Exactly 1,615 of
 1,666 primitive cells match; constructor clock/entropy, Random, representation
 and input differences remain visible. No whole-method or FPS claim follows.
 The [new-head hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/42657228869)
-is in progress. The prior green run below qualifies its own head only.
+passes this exact head: Windows 877/877 in 486.90 seconds, GCC 936/936 in
+778.15 seconds, Clang 936/936 in 443.02 seconds and formatting of 2,314 files.
+Complete retained logs confirm unique passed names and no skipped or unrun
+tests. The prior green run below qualifies its own head only.
 
 Preceding repair: [`1a1ce139`](https://github.com/frankischilling/minecraft-c/commit/1a1ce139fd851c8c8404a20b3a504a8c8a1a9453).
 [Repair run 42625153592](https://github.com/frankischilling/minecraft-c/actions/runs/42625153592)
