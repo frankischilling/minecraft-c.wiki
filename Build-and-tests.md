@@ -18,9 +18,12 @@ passes this exact head: Windows 877/877 in 486.90 seconds, GCC 936/936 in
 Complete retained logs confirm unique passed names and no skipped or unrun
 tests. The prior green run below qualifies its own head only.
 
-Saved-encounter reader: [`809b9637`](https://github.com/frankischilling/minecraft-c/commit/809b9637a99a1d7d8fc917060f4ac7b29cef0307). Hosted validation for this head is
-[running](https://github.com/frankischilling/minecraft-c/actions/runs/42667830526);
-the completed hosted results above qualify `309f4d86`.
+Saved-encounter reader: [`809b9637`](https://github.com/frankischilling/minecraft-c/commit/809b9637a99a1d7d8fc917060f4ac7b29cef0307).
+[Hosted run 42667830526](https://github.com/frankischilling/minecraft-c/actions/runs/42667830526)
+passes this head: Windows 877/877 in 557.14 seconds, GCC 936/936 in
+792.64 seconds, Clang 936/936 in 796.74 seconds and formatting of 2,314 files.
+Complete retained logs confirm unique passed names and no skipped or unrun
+tests. The completed flight results above qualify `309f4d86`.
 
 A fresh visible saved-Zombie encounter passes 435 native checks on physical
 monitor 2, with genuine focus, health 20 to 15, statistic2021 plus 5, returned
