@@ -1,12 +1,26 @@
 # Build and tests
 
+Repeated [Arrow World intervals](https://github.com/frankischilling/minecraft-c/blob/67a8dfe8cf6c5f1bd4980551fb2e03fa34445ad5/docs/performance/arrow-world-tick-baseline.md), [`67a8dfe8`](https://github.com/frankischilling/minecraft-c/commit/67a8dfe8cf6c5f1bd4980551fb2e03fa34445ad5):
+twelve strict Windows Release processes pass 276 fresh intervals, 2,208 World
+returns and 437,184 checks. Each process retains two warmups, 21 measurements
+and 64 separate raw clock pairs; complete observations and checked cleanup pass.
+Independent retained-data replay and source/product guards verify. Eighteen
+affected regressions pass in 26.42 seconds. The eight-Arrow process medians
+range 8.0175–8.2700 ms per eight-call interval. This is a local baseline,
+without allocator attribution, an optimized comparison or FPS/Linux-workload
+qualification. [Hosted validation for this new head](https://github.com/frankischilling/minecraft-c/actions/runs/42691268404) is pending.
+
+
 Optional [Arrow World tick workload](https://github.com/frankischilling/minecraft-c/blob/446fc86af727cb99278d727e01d3f5069f561b14/docs/performance/arrow-world-tick-baseline.md), [`446fc86a`](https://github.com/frankischilling/minecraft-c/commit/446fc86af727cb99278d727e01d3f5069f561b14):
 three fresh Windows Release cells qualify empty/one/eight Arrows with thirty
 loaded Chunks and eight real World calls each. All 4,752 checks and checked
 cleanup pass; eighteen affected regressions pass in 27.81 seconds. Raw clocks
 and complete observations are retained. These are single cold intervals,
 without allocator attribution, repeated-cohort, Linux benchmark or FPS
-qualification. Hosted validation for this head is pending.
+qualification. [Hosted run 42686436401](https://github.com/frankischilling/minecraft-c/actions/runs/42686436401)
+passes Windows 883, GCC 942, Clang 942 and formatting 2316 with no skipped
+or unrun tests and the same prior test names. Its Debug jobs did not
+compile the optional benchmark; local Release qualification stays separate.
 
 
 Recorded Native close: [`c72316cb`](https://github.com/frankischilling/minecraft-c/commit/c72316cb3c02b16f1cb1f8e79f289f09badaceb7).
