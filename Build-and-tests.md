@@ -9,7 +9,12 @@ complete captures, current Source and dependency/ownership guards verify.
 The final eighteen-test logs are retained. The initial fixture compiler
 failure and earlier missing-summary-log limitations remain documented.
 
-[Hosted run 42677382059](https://github.com/frankischilling/minecraft-c/actions/runs/42677382059) is running for this head.
+[Hosted run 42677382059](https://github.com/frankischilling/minecraft-c/actions/runs/42677382059) passes this head:
+Windows 883/883 in 666.00 seconds, GCC 942/942 in 603.70 seconds,
+Clang 942/942 in 752.11 seconds and formatting of 2,315 files. Complete
+logs show no skipped or unrun tests. All preceding names remain; exactly
+six damage-close tests are added per platform. The checkout merge tree
+equals the pushed head tree.
 The [Living sound contract](https://github.com/frankischilling/minecraft-c/blob/c72316cb3c02b16f1cb1f8e79f289f09badaceb7/docs/entity/living-damage.md#recorded-native-close)
 and [Player ally contract](https://github.com/frankischilling/minecraft-c/blob/c72316cb3c02b16f1cb1f8e79f289f09badaceb7/docs/entity/player-ally-alert.md#recorded-native-close)
 describe the exact token and saved operand. Canonical ally fault branches,
