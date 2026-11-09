@@ -1,6 +1,6 @@
 # Build and tests
 
-Current source: [`309f4d86`](https://github.com/frankischilling/minecraft-c/commit/309f4d86ab932747d4f49f9eb346cb4134e68e23).
+Arrow flight checkpoint: [`309f4d86`](https://github.com/frankischilling/minecraft-c/commit/309f4d86ab932747d4f49f9eb346cb4134e68e23).
 Windows MSVC Release and Linux Clang 18 Debug with ASan, UBSan and leak detection
 each pass fifteen selected flight/SDK/protocol/regression tests in 42.31 and
 21.32 seconds. Each host executes six new native modes with 1,170 checks and
@@ -17,6 +17,26 @@ passes this exact head: Windows 877/877 in 486.90 seconds, GCC 936/936 in
 778.15 seconds, Clang 936/936 in 443.02 seconds and formatting of 2,314 files.
 Complete retained logs confirm unique passed names and no skipped or unrun
 tests. The prior green run below qualifies its own head only.
+
+Saved-encounter reader: [`809b9637`](https://github.com/frankischilling/minecraft-c/commit/809b9637a99a1d7d8fc917060f4ac7b29cef0307). Hosted validation for this head is
+[running](https://github.com/frankischilling/minecraft-c/actions/runs/42667830526);
+the completed hosted results above qualify `309f4d86`.
+
+A fresh visible saved-Zombie encounter passes 435 native checks on physical
+monitor 2, with genuine focus, health 20 to 15, statistic2021 plus 5, returned
+terrain/HUD, SDK pause/save/title, independent NBT/statistics, screenshots and
+checked shutdown. All 384 saved Chunks remain inventoried: the target Zombie
+and an additional Creeper in Chunk (4,-9) are retained. Source5890, assets413
+and native products stay unchanged.
+
+The preceding native child passes 430 checks, but its controller fails an
+incorrect assumption that the save contains only one Zombie: it has the target
+in Chunk (0,0) and another Zombie in (6,-9). Matching every paused tag and value
+with exact types now requires one target match while retaining all extras.
+Normal and optimized Python controls pass. Corrected processing of those old
+files is separate from the later fresh whole-scene PASS; the original FAIL
+remains retained. This supplies no FPS, unrestricted combat or original
+audiovisual qualification.
 
 Preceding repair: [`1a1ce139`](https://github.com/frankischilling/minecraft-c/commit/1a1ce139fd851c8c8404a20b3a504a8c8a1a9453).
 [Repair run 42625153592](https://github.com/frankischilling/minecraft-c/actions/runs/42625153592)
