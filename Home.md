@@ -5,11 +5,12 @@ Development focuses on the single-player client. Full parity and unrestricted
 playability remain incomplete; multiplayer and the dedicated server follow
 the client work. Account authentication is the only approved gameplay exception.
 
-The latest [combat work](Combat-and-projectiles) joins shared-execution drops,
-Mob death and damage descendants while preserving actual failed work through
-checked cleanup. Quiet metadata writes now follow the current Chunk NibbleArray,
-with fifteen finite unchanged-original comparisons. Complete Arrow damage and
-Player wake remain unfinished.
+The latest [combat work](Combat-and-projectiles) connects actual Arrow hits to
+Living, Monster, Wolf and Player damage through the existing bodies. Player
+Inventory scatter and fatal drops preserve their actual published effects
+through checked cleanup. The [World work](World-simulation) adds the Ladder's
+metadata-selected support and drop-before-removal behavior. Complete sleeping
+Player wake still needs its recursive mutation descendants.
 
 Earlier work adds Wolf, Slime, Squid and
 Ghast hurt/sound/drop paths, including Wolf pack/owner decisions and counted

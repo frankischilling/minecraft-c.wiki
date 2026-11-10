@@ -1,5 +1,57 @@
 # Build and tests
 
+## Arrow damage and Ladder qualification
+
+The complete strict Windows MSVC Release client build passes all 1,099
+configured tests in 475.42 seconds. Linux Clang18 Debug with ASan, UBSan and leak
+detection passes all 251 selected tests in 85.93 seconds. Neither run has failed,
+skipped or unrun tests; full Linux-suite qualification remains separate.
+
+Twenty fresh unchanged-original Ladder records match each native host. Both
+original runs use Windows JDK17. Native fixtures pass 434 checks each, including
+ordinary drops and failures; the original remote-World fixture excludes Item
+construction and keeps notification counts separate.
+
+Two rebuilt monitor-2 scenes pass: Arrow/Pig with 462 checks and Zombie with
+466 checks. Pig health changes from ten to six with no surviving Arrow. Zombie damage changes Player
+health from twenty to fifteen and statistic 2021 by five. SDK pause/save,
+independent committed-state readback and absent windows pass. All six captures
+were inspected. The first hit frames qualify terrain/HUD and state; actors are
+visible in the paused frames, without an individual actor-draw receipt. The
+Arrow scene is causal evidence, not a direct receipt for bytecode 741.
+
+The 6,025-file public inventory stays frozen through builds, tests, original
+comparisons and gameplay. Six current maps cover 14,641 entries and 6,024 files;
+five bundles retain 224 source/helper pins and five exact digests. All 2,362 C
+files pass the pinned formatter. Each scene preserves 2,374 source/product
+inputs and 413 assets during execution. After those frozen runs, two
+presentation inputs are normalized from CRLF to their exact staged LF bytes.
+Python AST and exact Windows/Linux test inventories remain identical; all forty
+affected tests pass again on Windows and sanitized Linux. Runtime/native C
+sources and scene executables keep their qualified bytes. Three result documents
+and four current maps record that successor without a retrospective byte claim.
+Two admitted old-fixture failures and the strict-Clang conversion failures remain recorded; final thirteen protected
+compatibility tests pass in 29.21 seconds.
+
+The [current test record](https://github.com/frankischilling/minecraft-c/blob/0eefdcf476d3630cf5566b9fac56cce3a3cc201b/docs/testing.md#arrow-victim-damage-player-drops-and-presentation-ownership)
+keeps finite native modes, historical comparisons and the remaining GS35 wake,
+cold/foreign graph, delayed Slime, audiovisual and FPS limits separate.
+Historical results below retain their original scopes.
+
+The first exact-head hosted run passes formatting and both full Linux jobs
+(1,170 tests each), but Windows Debug exposes three Math fixture comparisons
+that assume pooled string addresses. The corrected fixture preserves exact
+copied-proof and owner checks while comparing independent labels by text.
+All three unpooled modes and five ordinary checks per host pass locally.
+Bounded console diagnostics and retained CI Math captures now expose future
+failures directly. [Follow-up run 42895038271](https://github.com/frankischilling/minecraft-c/actions/runs/42895038271)
+passes exact head [`0eefdcf4`](https://github.com/frankischilling/minecraft-c/commit/0eefdcf476d3630cf5566b9fac56cce3a3cc201b):
+all four jobs succeed. Windows passes 1,111 tests in 688.43 seconds, GCC passes
+1,170 in 872.82 seconds and Clang passes 1,170 in 593.62 seconds. Formatting
+checks all 2,362 C files. There are no skipped or unrun tests. The actual checkout
+merge tree equals the published head tree. This includes the corrected Math
+controls under Windows Debug; the earlier failure keeps its original scope.
+
 ## Arrow early-failure regressions
 
 Six retained-parent modes now cover nullable World/code/Math, failed and cold
@@ -94,7 +146,7 @@ Complete retained logs confirm unique passed names and no skipped or unrun
 tests. The completed flight results above qualify `309f4d86`.
 
 A fresh visible saved-Zombie encounter passes 435 native checks on physical
-monitor 2, with genuine focus, health 20 to 15, statistic2021 plus 5, returned
+monitor 2, with genuine focus, health 20 to 15, statistic 2021 plus 5, returned
 terrain/HUD, SDK pause/save/title, independent NBT/statistics, screenshots and
 checked shutdown. All 384 saved Chunks remain inventoried: the target Zombie
 and an additional Creeper in Chunk (4,-9) are retained. Source5890, assets413
