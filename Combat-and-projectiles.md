@@ -1,5 +1,28 @@
 # Combat and projectiles
 
+## Slime removal and splitting
+
+The same removal body serves direct effects and the normal Mob caller. It
+reads the signed size through DataWatcher, checks the current World's remote
+flag, and splits only when size exceeds one and health is exactly zero. Each
+child runs the real constructor and setter, reads the parent's current pose
+and Random, and enters ordinary World publication. The parent's dead flag is
+stored after all four publications. World removes the parent later.
+
+The explicit execution entry shares that body. Refused publication or cleanup
+leaves the actual pending work available for checked retirement. Cleanup keeps
+already published children and never repeats the loop. A rejected call grants
+no right to retire earlier work.
+
+The original client supplies 25 direct calls across 24 profiles. Eleven
+ordered records on each native host match the unchanged original. A separate
+Mob fixture advances 21 real ticks after fatal damage and observes twenty
+death particles after the split. Both loaded Windows scenes find four surviving
+children at tick 26, then pass pause, save and independent NBT readback. The [removal contract](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/slime-removal.md)
+describes the source order and qualification limits.
+
+## Arrow damage and earlier work
+
 Actual Arrow impact now passes its current nullable Living shooter and damage
 four to the shared damage entry. Living, Monster, Wolf and Player keep their
 existing production bodies. Accepted hits use the original `random.drr` sound
@@ -13,7 +36,7 @@ actual failed require call; null listener-List faults retain their actual origin
 The [damage contract](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/damage-execution.md)
 records canonical ownership and the remaining limits. Complete Player wake
 still reaches its explicit GS35 dependency; recursive Bed mutation, arbitrary
-cold and foreign graphs and delayed Slime splitting remain open.
+cold and foreign graphs and full owned Mob environment and particles remain open.
 
 The rebuilt monitor-2 Arrow/Pig scene passes 462 checks through ordinary World
 ticks: the loaded Pig changes from health ten to six and the Arrow disappears.

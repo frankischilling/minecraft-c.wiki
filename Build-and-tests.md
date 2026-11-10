@@ -1,5 +1,27 @@
 # Build and tests
 
+## Slime removal validation
+
+The focused native tests cover signed size, exact-zero health, callback
+mutation, publication order, Math refusal and checked cleanup. They also prove
+that retiring a rejected call leaves the older work alive. Eleven ordered
+records per native host match an unchanged client capture made with Windows
+JDK17. Child constructor entropy is separate.
+
+The final Windows MSVC Release client suite passes all 1,130 tests in 571.08
+seconds. The final Linux Clang 18.1.8 Debug headless suite passes all 976 tests
+in 592.10 seconds with ASan, UBSan and leak detection.
+
+The two monitor-2 scenes pass 863 and 712 checks with ordinary Timer and World
+ticks. Each returns terrain and HUD, pauses and saves through the SDK, and
+independently reads four living size-one Slimes from committed NBT. Both
+windows are gone after cleanup. The split, pause and title images were
+inspected. Direct call receipts and original comparisons come from separate
+tests.
+
+The [test record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md#slime-removal-and-splitting)
+keeps the focused runs, broader runs and earlier setup refusals separate.
+
 ## Arrow damage and Ladder qualification
 
 The complete strict Windows MSVC Release client build passes all 1,099

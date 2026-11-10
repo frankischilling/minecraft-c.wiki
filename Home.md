@@ -5,19 +5,17 @@ Development focuses on the single-player client. Full parity and unrestricted
 playability remain incomplete; multiplayer and the dedicated server follow
 the client work. Account authentication is the only approved gameplay exception.
 
-The latest [combat work](Combat-and-projectiles) connects actual Arrow hits to
-Living, Monster, Wolf and Player damage through the existing bodies. Player
-Inventory scatter and fatal drops preserve their actual published effects
-through checked cleanup. The [World work](World-simulation) adds the Ladder's
-metadata-selected support and drop-before-removal behavior. Complete sleeping
-Player wake still needs its recursive mutation descendants.
+[Slime removal](Combat-and-projectiles#slime-removal-and-splitting) now runs
+through ordinary Mob ticks. A loaded Arrow reduces a Slime from four health to
+zero, then four children replace it at World tick 26. Both Windows scenes
+pause and save through the usual controls. Independent readback finds four
+living Slimes and no parent or Arrow.
 
-Earlier work adds Wolf, Slime, Squid and
-Ghast hurt/sound/drop paths, including Wolf pack/owner decisions and counted
-UTF16 comparison. Ten finite records match unchanged original calls. Earlier
-Monster death, Skeleton Arrow/Bone loops, Creeper's record and Player kill
-callbacks keep their separate comparison. Constructor and Item entropy remain
-independent; no original audiovisual equality or FPS improvement is established.
+Earlier [combat work](Combat-and-projectiles) connects Arrow impact to the
+shared damage and drop bodies. [World simulation](World-simulation) covers
+Ladder support and drop order. Full owned Mob environment and particle work,
+complete Player wake, original audiovisual equality and measured FPS remain
+open.
 
 ## Start here
 
