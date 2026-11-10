@@ -1,3 +1,4 @@
+- [Combat and projectiles](Combat-and-projectiles)
 - [Home](Home)
 - [Client startup](Startup)
 - [RenderGlobal Entity pass](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/render-global-entities.md)
