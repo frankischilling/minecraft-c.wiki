@@ -5,17 +5,19 @@ Development focuses on the single-player client. Full parity and unrestricted
 playability remain incomplete; multiplayer and the dedicated server follow
 the client work. Account authentication is the only approved gameplay exception.
 
-[Slime removal](Combat-and-projectiles#slime-removal-and-splitting) now runs
-through ordinary Mob ticks. A loaded Arrow reduces a Slime from four health to
-zero, then four children replace it at World tick 26. Both Windows scenes
-pause and save through the usual controls. Independent readback finds four
-living Slimes and no parent or Arrow.
+[Player wake during damage](Combat-and-projectiles#recursive-bed-notification-during-wake)
+now reaches the original Bed update through the same wake body as direct Player
+damage. A nearby orphan head removes itself through the recursive neighbor
+call. An interrupted observer leaves both completed block changes in place.
 
-Earlier [combat work](Combat-and-projectiles) connects Arrow impact to the
-shared damage and drop bodies. [World simulation](World-simulation) covers
-Ladder support and drop order. Full owned Mob environment and particle work,
-complete Player wake, original audiovisual equality and measured FPS remain
-open.
+[Slime removal](Combat-and-projectiles#slime-removal-and-splitting) runs through
+ordinary Mob ticks. Two Windows scenes use the usual controls to pause and
+save after four children replace the parent. Independent readback finds the
+four living Slimes.
+
+Graphical wake from damage, other neighbor hooks, the Bed foot drop, full Mob
+environment and particles, original audiovisual equality, and measured FPS
+remain open.
 
 ## Start here
 

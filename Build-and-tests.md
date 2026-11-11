@@ -1,5 +1,32 @@
 # Build and tests
 
+## Recursive wake validation
+
+Two unchanged original client runs agree on 405 values across three prepared
+wake cases. Native tests compare 34 values per case, including both callback
+snapshots, final Bed cells, raw pose and size words, the sleeping flags and
+the return or exception. Native controls also check height changes, a failed
+range observer, and cleanup of the actual retained wake during an Arrow hit.
+
+The complete Windows MSVC Release client suite passes all 1,139 tests in
+526.20 seconds. All earlier names remain and nine tests are added. The first
+full sweep catches a redundant legacy producer retain during owned wake
+cleanup. The final control saturates the receipt count and requires successful
+retirement without changing that count or replaying a callback.
+
+Linux Clang 18.1.8 Debug passes all 985 headless tests in 585.73 seconds with
+ASan, UBSan and leak detection. Neither final suite skips or leaves tests
+unrun. Each host matches all 102 selected original wake values and finishes
+checked cleanup with empty native stderr. The earlier failed sweeps remain
+separate in the detailed test record.
+
+Two fresh monitor-2 scenes pass 1,949 Bed placement/sleep/dawn/save checks and
+463 Arrow/Pig impact/pause/save checks. Independent state readback, window
+cleanup and inspection of all six images pass. These scenes exercise ordinary
+World wake and damage to an awake Pig; graphical sleeping-Player damage remains
+unqualified. Formatting checks all 2,376 source/header/fragment files.
+[Testing details](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md#recursive-bed-notification-during-player-wake)
+
 ## Slime removal validation
 
 The focused native tests cover signed size, exact-zero health, callback

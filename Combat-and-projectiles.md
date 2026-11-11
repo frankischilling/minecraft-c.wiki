@@ -1,5 +1,24 @@
 # Combat and projectiles
 
+## Recursive Bed notification during wake
+
+Actual Player damage wakes a sleeping Player before processing the hit. The
+wake clears Bed occupancy, visits the neighboring orphan head, and removes
+it through the actual World ID setter. The first observer sees the occupancy
+change. The second sees the orphan already removed, with the Player still
+asleep. A normally returned wake finds the exit and clears the timer.
+
+The original client and native tests cover the return, an observer exception,
+and a callback that clears Player.World before exit search. The native
+tests also cover height changes, independent World scopes and the Player List
+exception reached during an actual Arrow hit. Checked retirement keeps both
+block writes and does not replay the callbacks. [Wake contract](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/entity/player-damage-wake.md#wake-during-an-arrow-hit)
+
+The execution retains the callback owner through native retirement. Owned Bed
+diagnostics no longer request an extra legacy producer hold during cleanup.
+Other neighbor hooks and the Bed foot drop still need their owned descendants;
+these finite controls do not establish unrestricted combat or an FPS gain.
+
 ## Slime removal and splitting
 
 The same removal body serves direct effects and the normal Mob caller. It
