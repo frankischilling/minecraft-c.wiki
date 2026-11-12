@@ -1,32 +1,21 @@
 # World simulation
 
-## Ladder support and removal
+## Sapling and Tall Grass wake neighbors
 
-The client Ladder neighbor body reads its full metadata and checks only the
-matching wall for orientations two through five. Every other metadata value
-is unsupported. Support loss performs the inherited drop before the notifying
-air setter; an ordinary false setter result is discarded as in the original.
-Completed effects survive later failure.
+[Retained plant neighbors](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/plants.md#owned-sapling-and-tall-grass-neighbors-during-player-wake)
+share the Flower survival body while keeping actual virtual drops. Saplings
+preserve metadata; Tall Grass selects Seeds or removes itself without an Item.
+The no-Item branch needs no Math owner. Publication and removal exceptions
+preserve their committed prefixes through checked native cleanup.
 
-Twenty fresh unchanged-original cached-World observations match each native
-host for all metadata values and each missing matching wall. Both original
-captures use Windows JDK17; native fixtures pass 434 checks each. Their remote-World flag excludes Item drops;
-ordinary publication and failure ordering have separate native controls.
-The [Ladder contract](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/ladder.md)
-keeps those finite scopes separate from complete recursive mutation ownership.
-
-## Arrow frame initialization measurement
-
-A 24-process Windows comparison tested a private `malloc` plus partial-clear
-strategy against the existing `calloc` frame allocation. All 36 semantic and
-cleanup controls passed 7,092 checks before timing. The complete timing cohort
-passed 874,368 checks, but the candidate was slower in three of four pairs for
-both one and eight Arrows. Adoption was rejected; production keeps `calloc`.
-The [full process table and method](https://github.com/frankischilling/minecraft-c/blob/df9538d0bc0d32126b1ccec1699b3a4bbe0ada0e/docs/performance/arrow-world-tick-baseline.md#rejected-frame-initialization-experiment)
-retains all samples and empty-control variation. This establishes no isolated
-allocation cost or application FPS improvement. Six useful early-failure cases
-are now local Windows/Linux regressions. At that checkpoint victim damage was
-still unentered; the later join has its separate combat qualification.
+Two unchanged-original VMs agree on eight prepared cases. Windows and sanitized
+Linux each match 379 selected values. Fifteen direct native modes cover both
+plant families, support and failure branches. Seven actual Arrow cases also
+preserve completed effects and all three Random streams through native cleanup.
+Growth, unrestricted plant
+graphs, graphical sleeping-Player damage, original pixels/audio and measured
+FPS retain separate scopes. See the [test record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md#sapling-and-tall-grass-during-player-wake)
+for full validation.
 
 ## Redstone Torch lifecycle
 
@@ -812,3 +801,15 @@ for current validation. Detailed past counts and source checkpoints are retained
 in the [population and runtime history](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/history/population.md).
 The [architecture](Architecture), [build](Build-and-tests) and
 [storage/reference](Storage-and-reference) wiki pages provide further navigation.
+
+## Arrow frame initialization measurement
+
+A 24-process Windows comparison tested a private `malloc` plus partial-clear
+strategy against the existing `calloc` frame allocation. All 36 semantic and
+cleanup controls passed 7,092 checks before timing. The complete timing cohort
+passed 874,368 checks, but the candidate was slower in three of four pairs for
+both one and eight Arrows. Adoption was rejected; production keeps `calloc`.
+The [full process table and method](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/performance/arrow-world-tick-baseline.md#rejected-frame-initialization-experiment)
+retains all samples and empty-control variation. This establishes no isolated
+allocation cost or application FPS improvement. Six useful early-failure cases
+are now local Windows/Linux regressions; full victim damage remains unfinished.
