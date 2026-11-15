@@ -2313,3 +2313,10 @@ Ten fresh setter/failure-prefix controls and eight normal observations pass. Bot
 Windows passes 1,270/1,270 in 525.01 seconds with no skips or duplicate names; its 441-step build passes in 110.54 seconds. Focused Linux ASan/UBSan/leak passes 3/3 in 19.16 seconds after a 506-step build; one strict GCC13 unit passes. Both hosts preserve all 6,238 frozen inputs. [Exact-head hosted validation](https://github.com/frankischilling/minecraft-c/actions/runs/43727259540): in progress at publication, final hosted counts pending.
 
 The failed V1 compile, V2 baseline smoke and original path-confounded qualification remain recorded. Existing wiki validation above retains its original checkpoint and scope. See [Quiet setter acquisition](Quiet-setter-acquisition) for the new controls and reproduction limits.
+
+
+## Completed quiet-setter hosted qualification
+
+Published head [`607c5ad1`](https://github.com/frankischilling/minecraft-c/commit/607c5ad1e66e60317f164ce6923253b1ee4fcc35) passes [run 43727259540](https://github.com/frankischilling/minecraft-c/actions/runs/43727259540): **Windows 1,288/1,288** in 462.70 seconds, **Clang 1,347/1,347** in 562.59 seconds, **GCC 1,347/1,347** in 582.46 seconds, and formatting of **2,410 files**. Every Passed name/ordinal is unique and complete; there are no skips or unrun names. All three actual test checkouts use merge `baa3623d0a602ee50ebf2f049c142e9d8dde574d`, whose tree `0e89d5c767c5fc570ee5ce327f5d278310cdfff5` equals the published head. The in-progress status above records publication time; this is its terminal result.
+
+Additional local Linux checks compile both optional public benchmark sources with strict Clang18 and GCC13 C17 syntax checks. All fifteen public reader methods pass normally and with Python optimization there. These checks preserve their source pins and execute no native benchmark; they supply no Linux timing or gameplay FPS claim. The complete earlier Linux runtime archive is preserved, and a later read-only check finds its temporary root absent.
