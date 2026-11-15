@@ -78,3 +78,11 @@ now connects ordinary client mining, walking, held Item continuation and
 scheduled/random World ticks. Sixty-seven prepared original profiles qualify
 the component scope. Full single-player parity, sustained play and measured
 FPS remain unfinished.
+
+## Flint and Steel use
+
+[Flint and Steel](World-simulation#flint-and-steel-use) now connects ordinary
+right use to Fire addition and Portal creation. One hundred four prepared
+original profiles qualify the component scope. A separate finite native frame
+baseline records current timing without claiming an optimization or original
+whole-scene equality. Full single-player parity and sustained play remain open.

@@ -2231,3 +2231,29 @@ These checks qualify the prepared component and focused platform scopes.
 Fresh graphical input/focus, unrestricted play, original audiovisual equality
 and measured FPS retain their own limits in the
 [test guide](https://github.com/frankischilling/minecraft-c/blob/0991f664c68d9b053ebc31eb00d29afdbf6d9e36/docs/testing.md#redstone-ore-activation-and-decay).
+
+## Flint and Steel component evidence
+
+The complete Windows MSVC Release build and all 1,266 tests pass in 529.65
+seconds with four jobs, no skips and all 6,226 source inputs unchanged. All
+13 selected Linux Clang Debug tests pass in 116.65 seconds with ASan, UBSan and
+leak detection; strict GCC13 compilation covers six changed C units. Pinned
+formatting checks 2,407 C files and fragments. Detailed Linux captures and
+source/product receipts are archived before removing the isolated 908.6 MB
+temporary build. This is a focused Linux qualification.
+
+The selective predecessor restores the authentic old Item dispatcher while
+retaining current common code and the new direct entry. All 104 native
+processes complete with exact original preparation: 39 actual old YE0 cases
+reject comparison, and 65 retained positives still match. Candidate captures
+and the exact executable snapshot are independently revalidated. Invalid
+processes never count as negative evidence. Original and native corruption
+readers also pass normally and with Python optimization.
+
+The separate [native frame baseline](https://github.com/frankischilling/minecraft-c/blob/ff81d0eaa9508e8f7e4c83253622794d86db9c0c/docs/performance/client-frame-baseline.md)
+records 374 complete frames and 194 World ticks in 10.0085 seconds: 37.37 FPS,
+frame-time p50 20.83 ms and p95 63.34 ms. Foreground, pose, source and asset
+guards pass. This is one authored Tiny interval, with explicit source/product,
+clock and placement-evidence scope. It establishes no optimization result or
+original-game FPS comparison. Intermittent input/focus and extended frame-time
+qualification remain open.

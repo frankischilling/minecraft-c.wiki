@@ -906,3 +906,27 @@ writes. Direct walking/display and general mining destruction retain their
 separate borrowed-error limits. See the
 [runtime contract](https://github.com/frankischilling/minecraft-c/blob/0991f664c68d9b053ebc31eb00d29afdbf6d9e36/docs/world/redstone-ore.md) and
 [test record](https://github.com/frankischilling/minecraft-c/blob/0991f664c68d9b053ebc31eb00d29afdbf6d9e36/docs/testing.md#redstone-ore-activation-and-decay).
+
+## Flint and Steel use
+
+Ordinary client Flint and Steel runs the actual YE body through both the Stack
+wrapper and the real OB right-use caller. It preserves six wrapped face
+offsets, double sound centers, one shared Item Random float, sound before the
+live Fire static, and the discarded notifying-setter Boolean. Occupied targets
+still wear the Stack and return true. Later durability and used-statistic reads
+use the actual live fields.
+
+Real sound callbacks test field changes and a nested Stone setter after the
+captured air result. Fire addition and both Portal orientations execute their
+reached bodies. Callback failures preserve completed writes and ordered
+effects. Typed provider-null, WorldAccess, Fire and lower Registry witnesses
+remain inspectable through checked caller retirement.
+
+Two fresh original VMs agree on 104 profiles. Windows and sanitized Linux each
+match 34,159 selected original values and seven receipt-lifetime controls.
+Direct YE, IZ and OB retain separate nullable-read and statistic prefixes.
+Native construction/persistence, Throwable text/stacks and the single null-IZ
+invocation-boundary PC keep explicit limits in the
+[contract](https://github.com/frankischilling/minecraft-c/blob/ff81d0eaa9508e8f7e4c83253622794d86db9c0c/docs/item/flint-and-steel.md) and
+[test record](https://github.com/frankischilling/minecraft-c/blob/ff81d0eaa9508e8f7e4c83253622794d86db9c0c/docs/testing.md#flint-and-steel-use). Delayed TNT/explosions,
+Portal travel and unrestricted encounters remain separate work.

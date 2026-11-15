@@ -382,3 +382,27 @@ receipt identity, BUSY retirement, hold counts and final consumption are
 separate native ownership checks. The
 [runtime contract](https://github.com/frankischilling/minecraft-c/blob/0991f664c68d9b053ebc31eb00d29afdbf6d9e36/docs/world/redstone-ore.md) states remaining server,
 general mining destruction and null interface-element limits.
+
+## Flint and Steel observations and ownership
+
+The [Flint and Steel packet](https://github.com/frankischilling/minecraft-c/blob/ff81d0eaa9508e8f7e4c83253622794d86db9c0c/tests/reference/item/flint_and_steel/README.md)
+binds 64 original classes and 13 unchanged authored helper products to two
+identical complete VM streams. The independent model checks double centers,
+float pitch, Random aliasing, durability overflow and strict break threshold,
+late live fields and the first failed prefix. Compared state includes complete
+loaded Chunk planes, callbacks, queues, full Stack fields, selected caller
+state and sorted total/unsent statistic maps.
+
+The original App uses its genuine headless constructor under the existing
+native-link guard. Native App references are prepared method inputs. The
+comparison does not qualify App/statistics construction or statistic files,
+Java Map iteration, inactive Entity constructor entropy or Throwable text and
+stacks. A null IZ receiver fails before entering any original IZ frame; only
+that native facade boundary PC is unpaired. Direct YE null Stack reaches its
+actual late durability invocation after prior effects.
+
+Seven native controls retain exact callback producer identity and class,
+check BUSY retirement with two holds, then consume the occurrence once after
+the enclosing caller retires. The [test guide](https://github.com/frankischilling/minecraft-c/blob/ff81d0eaa9508e8f7e4c83253622794d86db9c0c/docs/testing.md#flint-and-steel-use)
+keeps these native lifetime checks separate from original gameplay projection.
+Original classes, archives, private worlds and raw research products stay local.
