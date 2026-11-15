@@ -70,3 +70,11 @@ ordinary client scheduled and Player-centered random ticks. Seventy-one prepared
 unchanged-original profiles cover Fire, reached Portal/Stairs calls and immediate
 TNT priming. Full single-player play, original presentation and measured FPS
 remain unfinished.
+
+## Redstone Ore activation and decay
+
+[Ore activation and decay](World-simulation#redstone-ore-activation-and-decay)
+now connects ordinary client mining, walking, held Item continuation and
+scheduled/random World ticks. Sixty-seven prepared original profiles qualify
+the component scope. Full single-player parity, sustained play and measured
+FPS remain unfinished.

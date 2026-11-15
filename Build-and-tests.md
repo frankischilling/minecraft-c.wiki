@@ -2208,3 +2208,26 @@ Fresh monitor-2 graphical qualification remains incomplete. Failed Bed and
 Arrow/Pig opportunities and a separate private diagnostic Bed route retain
 their own evidence; acceptance predicates were kept intact. The test guide
 records the unresolved input/focus and frame-predicate limits.
+
+## Redstone Ore component evidence
+
+Two fresh unchanged-original VMs agree on all 67 declared profiles. Windows
+and sanitized Linux each match 19,187 selected original scalars and pass 15
+separate retained-receipt controls. The complete Windows MSVC Release build
+and all 1,261 tests pass without skips or source changes. All 15 selected
+Linux Clang Debug tests pass with ASan, UBSan and leak detection; strict GCC13
+compilation covers 12 changed C units. Pinned formatting checks 2,404 C files
+and fragments. Linux captures and source/product receipts are archived before
+the isolated temporary build is removed.
+
+The selective predecessor control retains current common helpers while
+restoring old mining/tick dispatch and right activation. All 67 processes
+complete with exact preparation: 32 eligible dispatch cases reject the original
+comparison, seven retained walking/display controls still match, and 28 new
+direct-left cases remain excluded from predecessor claims. Original and
+native corruption readers also pass normally and with Python optimization.
+
+These checks qualify the prepared component and focused platform scopes.
+Fresh graphical input/focus, unrestricted play, original audiovisual equality
+and measured FPS retain their own limits in the
+[test guide](https://github.com/frankischilling/minecraft-c/blob/0991f664c68d9b053ebc31eb00d29afdbf6d9e36/docs/testing.md#redstone-ore-activation-and-decay).

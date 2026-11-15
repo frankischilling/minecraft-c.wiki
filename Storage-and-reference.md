@@ -365,3 +365,20 @@ controls check identity, BUSY retirement, hold counts and final consumption;
 these lifetime controls are distinct from original gameplay projection. The
 [runtime contract](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/fire.md) states remaining owned execution,
 TNT deferred behavior and presentation limits.
+
+## Redstone Ore observations and ownership
+
+The [Ore packet](https://github.com/frankischilling/minecraft-c/blob/0991f664c68d9b053ebc31eb00d29afdbf6d9e36/tests/reference/world/redstone_ore/README.md) binds 63
+original class pins and 13 unchanged helper products to two identical complete
+VM streams. Compared fields include complete loaded Chunk planes, ordered
+callbacks, light/scheduled queues, both Random owners, selected Player and
+controller fields, the held Stack and its selected use statistic. Original
+classes, helper binaries, raw disassembly and private worlds stay local.
+
+The original App uses its genuine headless constructor under the existing
+native-link guard. Native pairing explicitly prepares the App method inputs;
+it does not qualify construction, GUI or statistics persistence. Callback
+receipt identity, BUSY retirement, hold counts and final consumption are
+separate native ownership checks. The
+[runtime contract](https://github.com/frankischilling/minecraft-c/blob/0991f664c68d9b053ebc31eb00d29afdbf6d9e36/docs/world/redstone-ore.md) states remaining server,
+general mining destruction and null interface-element limits.

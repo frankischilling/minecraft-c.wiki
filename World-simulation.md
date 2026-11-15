@@ -882,3 +882,27 @@ work, Portal travel, Flint and Steel, unrestricted encounters, original
 audiovisual equality and FPS remain separate work. See the
 [runtime contract](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/fire.md) and
 [test record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md#fire-source-bodies).
+
+## Redstone Ore activation and decay
+
+Client Ore shares its actual particle-first activation across left click,
+walking and right click. Right activation returns false, allowing the real
+OB caller to continue into held Cobblestone placement, sound, stack consumption
+and the selected use statistic. OS mining preserves its cached old ID while
+reloading the live Block array after activation changes the cell. Native
+hardness and actual mutable-array replacement controls distinguish both reads.
+
+The decay tick reads the live lit and unlit statics in source order, does not
+read its Random argument and discards the notifying setter Boolean. Activation
+does not enqueue a 30-tick deadline. Existing scheduled and Player-centered
+random World calls reach the tick, including a complete 361-Chunk random-work
+case. The particle helper retains float arithmetic, three draws before each
+opacity query and the original Y-versus-zero bounds quirk.
+
+Placement owns the reached Step diagnostic and retains actual failed callback
+producers until checked retirement. Positive nullable-read and null-list
+witnesses survive the enclosing caller; failure does not undo completed
+writes. Direct walking/display and general mining destruction retain their
+separate borrowed-error limits. See the
+[runtime contract](https://github.com/frankischilling/minecraft-c/blob/0991f664c68d9b053ebc31eb00d29afdbf6d9e36/docs/world/redstone-ore.md) and
+[test record](https://github.com/frankischilling/minecraft-c/blob/0991f664c68d9b053ebc31eb00d29afdbf6d9e36/docs/testing.md#redstone-ore-activation-and-decay).
