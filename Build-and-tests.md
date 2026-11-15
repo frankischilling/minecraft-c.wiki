@@ -2300,3 +2300,16 @@ existing parser and corruption check. All 67 old/new fixture transports are
 byte-identical; all ten test methods pass normally and under `-O`. The parser,
 independent model, assertions and 180-second watchdog remain unchanged. Hosted results for this exact commit are recorded in the
 [build-and-test run](https://github.com/frankischilling/minecraft-c/actions/runs/43707938484).
+
+
+
+
+## Quiet-setter acquisition validation
+
+The [quiet-setter increment](https://github.com/frankischilling/minecraft-c/blob/607c5ad1e66e60317f164ce6923253b1ee4fcc35/docs/performance/quiet-setter-acquisition.md) retains two separate smokes and all 64 processes/448 timings. Eight resident AIR no-op scene medians are 4.635% to 10.086% lower, with all three paired regressions and both order strata included. The clocks cover full setters plus loop work; they establish no population or FPS gain.
+
+Ten fresh setter/failure-prefix controls and eight normal observations pass. Both optional MSVC targets build in five strict steps, two public semantic smokes pass, and the reader's fifteen methods pass normally and with Python optimization. Formatting passes 2,410 files/fragments. The one-process public runner cannot establish a revision speedup.
+
+Windows passes 1,270/1,270 in 525.01 seconds with no skips or duplicate names; its 441-step build passes in 110.54 seconds. Focused Linux ASan/UBSan/leak passes 3/3 in 19.16 seconds after a 506-step build; one strict GCC13 unit passes. Both hosts preserve all 6,238 frozen inputs. [Exact-head hosted validation](https://github.com/frankischilling/minecraft-c/actions/runs/43727259540): in progress at publication, final hosted counts pending.
+
+The failed V1 compile, V2 baseline smoke and original path-confounded qualification remain recorded. Existing wiki validation above retains its original checkpoint and scope. See [Quiet setter acquisition](Quiet-setter-acquisition) for the new controls and reproduction limits.

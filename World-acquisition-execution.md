@@ -211,3 +211,16 @@ external caller graph lifetime contract. General caller unwind propagation,
 foreign A-query/Chunk.d B joint Store teardown, complete Arrow flight, pickup and
 World-tick dispatch remain unfinished. No new original JVM, visible game,
 whole-frame/audiovisual equality or sustained FPS result accompanies these checks.
+
+
+
+
+## Ordinary setter success diagnostics
+
+At [607c5ad1e66e60317f164ce6923253b1ee4fcc35](https://github.com/frankischilling/minecraft-c/commit/607c5ad1e66e60317f164ce6923253b1ee4fcc35), the ordinary setter helper calls `mc_world_runtime_get_failure` in place of `get_detailed`. Both use the same acquisition coordinator. The caller returns immediately on success and reads the local diagnostic only on failure; failure initialization, actual provider dispatch, callbacks and ownership balancing remain shared. The existing retained-execution branch is unchanged.
+
+The [record](https://github.com/frankischilling/minecraft-c/blob/607c5ad1e66e60317f164ce6923253b1ee4fcc35/docs/performance/quiet-setter-acquisition.md) covers eight AIR no-op scenes and all 64 processes/448 timings, including three paired regressions and order effects. Actual-write, population, original-program parity and FPS gains remain outside this result.
+
+Five fresh scenarios run on both variants: three cold no-ops, NULL provider and one actual registered entity-added observer failure. Paired ordinary output and cleanup match, including the unchanged Boolean on failure, actual activation/publication/observer positions and native error. These controls do not expose every private child field or broaden the earlier owned-caller graph contract. The initial retirement failure remains recorded alongside the four-case path discriminator.
+
+The public runner retains a finite diagnostic layout guard and complete captures. Earlier source/native error and checked-close descriptions above retain their own checkpoints. See [Quiet setter acquisition](Quiet-setter-acquisition).

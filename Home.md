@@ -95,3 +95,6 @@ Source provider changes. Fixed-work measurements show lower elapsed time for
 larger resident maps; eight-Chunk results are mixed. Four finite native frame
 intervals retain different work counts and establish no isolated attribution
 or original-game FPS result. Full single-player parity remains unfinished.
+
+
+[Quiet setter acquisition](Quiet-setter-acquisition) records the ordinary setter optimization, complete finite measurement history, functional controls and reproduction guide.
