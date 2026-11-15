@@ -39,3 +39,5 @@
 - [Client pathfinding](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/pathfinding.md)
 - [Random constructor recording](Random-recording)
 - [Owned World material lookup](World-material)
+
+- [World setter success diagnostics](World-setter-diagnostics)

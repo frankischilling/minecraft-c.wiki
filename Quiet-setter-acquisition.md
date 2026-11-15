@@ -5,3 +5,5 @@ The [guide and record](https://github.com/frankischilling/minecraft-c/blob/607c5
 The failed compile, first baseline smoke and path-confounded qualification stay recorded. A separate initializer unit found 55 and 212 padding-only differences; it cannot classify the earlier smoke's unrecorded bytes. The reviewed layout excludes exactly 1,650 proven-padding bytes while retaining all unknown bytes. Eight normal observations and ten setter/failure controls pass. Both optional MSVC builds, two public semantic smokes and 15 reader methods in each Python mode pass.
 
 Use `mc_benchmark_quiet_setter_noop` with `MC_BUILD_BENCHMARKS=ON` and the guide's one-process runner at a short writable root. Its ABI/layout guard is explicit; one invocation cannot compare revisions. Current validation and open scope are on [Build and tests](Build-and-tests) and [World acquisition](World-acquisition-execution).
+
+The later [success-diagnostic projection](World-setter-diagnostics) is a separate change measured against the acquisition-enabled baseline. Its percentages are not additive with this result.

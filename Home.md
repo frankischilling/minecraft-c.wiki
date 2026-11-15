@@ -98,3 +98,5 @@ or original-game FPS result. Full single-player parity remains unfinished.
 
 
 [Quiet setter acquisition](Quiet-setter-acquisition) records the ordinary setter optimization, complete finite measurement history, functional controls and reproduction guide.
+
+[World setter success diagnostics](World-setter-diagnostics) avoids redundant successful diagnostic copies. The complete finite quiet-setter measurement and portable 51-case regression have separate performance and semantic scopes.
