@@ -2257,3 +2257,46 @@ guards pass. This is one authored Tiny interval, with explicit source/product,
 clock and placement-evidence scope. It establishes no optimization result or
 original-game FPS comparison. Intermittent input/focus and extended frame-time
 qualification remain open.
+
+## Provider cache scope validation
+
+Windows validation: all 1,268 MSVC Release tests pass in 460.51 seconds, with no failures or skips and all 6,232 frozen inputs unchanged.
+
+The [cache scope increment](https://github.com/frankischilling/minecraft-c/blob/986ca4f2719a597f7010c9e769656f0814890449/docs/performance/provider-cache-scopes.md)
+has sixteen actual source-World modes. A final shared test object produces
+byte-identical old/new stdout for thirteen retained modes. The three old owner
+modes fail their intended semantic assertions without a timeout or crash;
+every candidate mode passes. These controls keep Source dispatch distinct
+from native descriptor ownership and leave malformed payloads live through
+the outer failure proof before restoring them for cleanup.
+
+Linux Clang 18 Debug passes twelve focused tests in 16.92 seconds with ASan,
+UBSan and leak detection. Strict GCC13 compilation covers the two changed
+runtime units, the native ownership fixture and the benchmark: four units in
+total. The public benchmark runner's four unit methods pass normally and with
+Python optimization on Windows and Linux; a native eight-resident depth-two
+smoke also passes its guards. This focused evidence does not replace the full
+Windows result above.
+
+The [public runner](https://github.com/frankischilling/minecraft-c/blob/986ca4f2719a597f7010c9e769656f0814890449/scripts/benchmarks/provider_cache_scope.py) creates
+fresh asset-independent authored World files and retains native output plus
+checked semantic and file-continuity receipts. Build
+`mc_benchmark_provider_cache_scope` with `MC_BUILD_BENCHMARKS=ON`; the
+[reproduction guide](https://github.com/frankischilling/minecraft-c/blob/986ca4f2719a597f7010c9e769656f0814890449/docs/performance/provider-cache-scopes.md#reproduce-one-resident-scene)
+gives the command. One executable run cannot establish a revision speedup.
+The normal and optimized runner controls also check all 256 sparse Chunk
+records. Focused CTests can be selected with:
+
+```sh
+ctest --test-dir build --output-on-failure -R 'source_owned_cache|provider_cache_scope'
+```
+
+The preceding `ff81d0ea` hosted GCC job passed 1,341 of 1,343 tests; the Ore
+native reader's normal and optimized cases alone timed out at 180 seconds
+alongside the Fire controls. Windows, Clang and formatting passed. The
+[Ore fixture change](https://github.com/frankischilling/minecraft-c/blob/986ca4f2719a597f7010c9e769656f0814890449/docs/performance/reference-readers.md#redstone-ore-fixture-construction)
+builds each pristine profile once, then supplies fresh deep copies to every
+existing parser and corruption check. All 67 old/new fixture transports are
+byte-identical; all ten test methods pass normally and under `-O`. The parser,
+independent model, assertions and 180-second watchdog remain unchanged. Hosted results for this exact commit are recorded in the
+[build-and-test run](https://github.com/frankischilling/minecraft-c/actions/runs/43707938484).

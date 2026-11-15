@@ -406,3 +406,41 @@ check BUSY retirement with two holds, then consume the occurrence once after
 the enclosing caller retires. The [test guide](https://github.com/frankischilling/minecraft-c/blob/ff81d0eaa9508e8f7e4c83253622794d86db9c0c/docs/testing.md#flint-and-steel-use)
 keeps these native lifetime checks separate from original gameplay projection.
 Original classes, archives, private worlds and raw research products stay local.
+
+## Provider cache ownership and finite performance records
+
+The [provider scope contract](https://github.com/frankischilling/minecraft-c/blob/986ca4f2719a597f7010c9e769656f0814890449/docs/performance/provider-cache-scopes.md)
+keeps the actual source-owned map authoritative during nested reads. Index
+hints prove only a current matching live entry; stale or empty hints retain
+linear lookup, and full validation precedes the outer canonical rebuild.
+Construction-bound acquisition, lifecycle and saving descriptors retain
+their actual cache owner across Source `World.v` replacement. Raw mutable
+exports permanently retire the corresponding optional index. Source provider
+dispatch and the earlier finite original-game packets retain their own scope.
+
+Sixteen native modes qualify this ownership contract. One final test object
+preserves thirteen positive old/new outputs exactly; the three preceding owner
+modes fail at checked semantic guards, and all candidate modes pass. Live-map
+and callback-corruption controls check the committed map and active-Chunk
+prefix before cleanup, with no callback replay or index recreation after an
+invalid payload causes outer validation to fail. This is not a fresh original
+comparison of arbitrary malformed provider graphs.
+
+The [fixed-work record](https://github.com/frankischilling/minecraft-c/blob/986ca4f2719a597f7010c9e769656f0814890449/tests/benchmarks/provider_cache_scope_windows.json)
+retains sixty fresh processes with one unchanged workload object, including
+336 balanced timing samples. Complete planes, identities, Random state,
+diagnostics, map/list/pending storage, scopes, authored files and checked
+cleanup accompany the elapsed times. Larger resident maps improve in this
+cohort; eight-Chunk results are mixed. A separate
+[monitor-2 frame record](https://github.com/frankischilling/minecraft-c/blob/986ca4f2719a597f7010c9e769656f0814890449/tests/benchmarks/provider_cache_scope_frames_windows.json)
+retains four ABBA native intervals, source/product guards and different work
+ledgers. Its 36.85-to-38.00 FPS median observation has no isolated attribution,
+statistical-significance or original-game performance claim.
+
+The [public reproduction runner](https://github.com/frankischilling/minecraft-c/blob/986ca4f2719a597f7010c9e769656f0814890449/scripts/benchmarks/provider_cache_scope.py)
+uses project-authored World inputs. The separate
+[Ore reader optimization](https://github.com/frankischilling/minecraft-c/blob/986ca4f2719a597f7010c9e769656f0814890449/docs/performance/reference-readers.md#redstone-ore-fixture-construction)
+retains all 67 byte-identical fixture transports and every one of the ten
+normal/optimized test methods without changing the original packet, model or
+watchdog. Original classes, archives, assets, private worlds and raw research
+products remain outside the distributed evidence.

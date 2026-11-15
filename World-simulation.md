@@ -930,3 +930,43 @@ invocation-boundary PC keep explicit limits in the
 [contract](https://github.com/frankischilling/minecraft-c/blob/ff81d0eaa9508e8f7e4c83253622794d86db9c0c/docs/item/flint-and-steel.md) and
 [test record](https://github.com/frankischilling/minecraft-c/blob/ff81d0eaa9508e8f7e4c83253622794d86db9c0c/docs/testing.md#flint-and-steel-use). Delayed TNT/explosions,
 Portal travel and unrestricted encounters remain separate work.
+
+## Provider cache reads during callbacks
+
+The owned provider now uses its index as positive hints while a mutation scope
+is open. A hint must match the current live map ordinal and packed key, and
+the selected Chunk still needs a valid payload. At most sixteen table words
+are probed. An empty or stale hint falls back to the existing live linear
+lookup. Completed writes retain unique packed keys; the outermost scope still
+fully validates and rebuilds the canonical index before it can prove absence.
+Acquisition, pending edits, callbacks and committed failure effects retain
+their existing order.
+
+Native acquisition and lifecycle scopes capture the actual owner of their
+construction-bound descriptor and close that same owner after callbacks.
+Mutable exports invalidate that owner as well as the current Source `World.v`
+receiver when it differs. Export remains irreversible. GAME ownership checks
+do not reinterpret arbitrary composition callback owners or replace actual
+Source provider dispatch, generation, population or presence checks. The
+[contract and measurements](https://github.com/frankischilling/minecraft-c/blob/986ca4f2719a597f7010c9e769656f0814890449/docs/performance/provider-cache-scopes.md)
+describe these separate lookup and ownership changes.
+
+Sixteen native modes cover live-map publication, compaction, replacement,
+packed aliases, capacity failure, nested scopes, raw exports and a nonselected
+invalid payload surviving until the outer validator rejects it. One final
+compiled test object runs against both versions: thirteen retained positive
+modes have byte-identical stdout, three preceding owner modes fail their
+expected checked guards, and all sixteen candidate modes pass. These are
+native ownership controls, with no new original-game comparison of arbitrary
+replaceable-provider graphs.
+
+The same compiled workload object supports sixty fresh fixed-work processes,
+including forty-eight balanced processes with 336 samples. The 64- and
+256-resident scenes have lower elapsed time; eight-resident results are mixed.
+These warmed GET measurements include coordinate selection and checksum work.
+A separate four-interval monitor-2 ABBA cohort has native FPS medians of
+36.85 and 38.00. Its frame, tick and acquisition work differs between versions;
+the finite observation does not isolate this lookup change's contribution or
+establish sustained play, statistical significance or original-game FPS parity.
+See the [fixed-work record](https://github.com/frankischilling/minecraft-c/blob/986ca4f2719a597f7010c9e769656f0814890449/tests/benchmarks/provider_cache_scope_windows.json)
+and [native frame record](https://github.com/frankischilling/minecraft-c/blob/986ca4f2719a597f7010c9e769656f0814890449/tests/benchmarks/provider_cache_scope_frames_windows.json).

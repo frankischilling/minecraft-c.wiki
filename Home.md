@@ -86,3 +86,12 @@ right use to Fire addition and Portal creation. One hundred four prepared
 original profiles qualify the component scope. A separate finite native frame
 baseline records current timing without claiming an optimization or original
 whole-scene equality. Full single-player parity and sustained play remain open.
+
+## Provider cache reads during callbacks
+
+[Resident provider reads](World-simulation#provider-cache-reads-during-callbacks)
+now use live-checked positive hints and retain the actual cache owner across
+Source provider changes. Fixed-work measurements show lower elapsed time for
+larger resident maps; eight-Chunk results are mixed. Four finite native frame
+intervals retain different work counts and establish no isolated attribution
+or original-game FPS result. Full single-player parity remains unfinished.
