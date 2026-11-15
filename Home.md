@@ -62,3 +62,11 @@ broader platform, graphical and natural-play qualification remains separate.
 retained Player wake execution. Twenty-nine prepared original profiles cover
 replacement, light/height effects, two fizz passes and interrupted callbacks;
 natural encounters and whole-game parity remain separate.
+
+## Ordinary Fire simulation
+
+[Fire source bodies](World-simulation#ordinary-fire-source-bodies) now run through
+ordinary client scheduled and Player-centered random ticks. Seventy-one prepared
+unchanged-original profiles cover Fire, reached Portal/Stairs calls and immediate
+TNT priming. Full single-player play, original presentation and measured FPS
+remain unfinished.

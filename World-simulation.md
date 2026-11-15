@@ -855,3 +855,30 @@ sound/particle owns its evaluated World before later String/Random arguments.
 Callback exceptions and open child scopes preserve the reached effects rather
 than retrying the game operation during cleanup. Queued ticks, light
 propagation and unrestricted play remain separate qualification work.
+
+## Ordinary Fire source bodies
+
+Ordinary client Fire placement, survival, age, rain, burning and spread execute
+their actual source bodies. The cached old age, quiet metadata write, six burn
+draws and X/Z/Y spread traversal retain their original order. Reached Portal
+creation/collapse, wrapped Stairs hooks and genuine PrimedTNT construction,
+publication and Entity sound also execute.
+
+Two fresh unchanged-original VMs agree on 71 prepared profiles. The actual
+Player-centered random case visits 361 Chunks and completes 28,880 samples,
+reaching one Fire tick. Native comparison includes complete Chunk planes,
+Random streams, light/scheduled queues, callback order and TNT constructor
+fields. Three native World-tick controls retain failed callback receipts until
+the caller retires.
+
+The scheduled membership owner now appends linked-bin insertions and preserves
+relative order when growing. Independent JDK17 collection histories and actual
+Fire queues exercise that correction. Player-chunk Set traversal already
+matched its observations and required no runtime change. Collision-tree
+identity order remains unqualified.
+
+Retained owned Fire, server counterparts, delayed TNT fuse/explosion/NBT/render
+work, Portal travel, Flint and Steel, unrestricted encounters, original
+audiovisual equality and FPS remain separate work. See the
+[runtime contract](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/fire.md) and
+[test record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md#fire-source-bodies).

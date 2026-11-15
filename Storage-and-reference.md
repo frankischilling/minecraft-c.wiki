@@ -350,3 +350,18 @@ preserves the historical [storage foundation](https://github.com/frankischilling
 [Overworld generation](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/history/wiki-storage-reference.md#normal-generation-checkpoint)
 and [cache/region](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/history/wiki-storage-reference.md#cache-and-region-checks)
 checkpoints, together with their technical details and evidence limits.
+
+## Fire observations and ownership
+
+The [Fire packet](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/tests/reference/world/fire/README.md) binds unchanged
+client classes and Code identities to 71 literal prepared inputs and two fresh
+complete VM streams. An independent Java-free model checks complete selected
+planes, scheduled/light queues, Random checkpoints and ordered callbacks. The
+original JAR, raw disassembly, helper products and private worlds remain local.
+
+TNT publication and sound interruptions now preserve the actual failed
+WorldAccess receipt through the enclosing scheduled World tick. Separate native
+controls check identity, BUSY retirement, hold counts and final consumption;
+these lifetime controls are distinct from original gameplay projection. The
+[runtime contract](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/fire.md) states remaining owned execution,
+TNT deferred behavior and presentation limits.

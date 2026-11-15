@@ -2183,3 +2183,28 @@ fails all 29 Lava regressions in isolation; restoring the candidate passes.
 Fresh monitor-2 Bed and Arrow/Pig scenes pass independent save readback, six
 inspected captures and complete window cleanup. These results qualify neither
 unrestricted play nor a measured FPS gain.
+
+## Fire component evidence
+
+The [Fire test record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/testing.md#fire-source-bodies) separates the
+71-profile unchanged-original capture, native replay, callback receipt lifetime
+controls and regression suites. It also records two independent JDK17 collection
+observations: scheduled membership and Player-chunk Set traversal. Prepared
+class counters and Random inputs remain explicit; native replay does not claim
+Java stack objects, unused constructor entropy, cold MathHelper initialization
+or original graphics/FPS.
+
+
+The current Windows MSVC Release run passes all 1,256 tests in 364.40 seconds.
+Selected Linux Clang ASan/UBSan/leak checks pass 80 cases plus the revised plant
+lifecycle regression; strict GCC compilation covers 25 changed C units. The
+component replay matches 88,077 selected original scalars per host. Releasing
+an unnecessary shared lock lets 56 isolated query controls pass with eight jobs
+in 52.54 seconds; the
+[timing record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/performance/query-controls.md) separates these
+observations from broader suite timings and gameplay/FPS work.
+
+Fresh monitor-2 graphical qualification remains incomplete. Failed Bed and
+Arrow/Pig opportunities and a separate private diagnostic Bed route retain
+their own evidence; acceptance predicates were kept intact. The test guide
+records the unresolved input/focus and frame-predicate limits.
