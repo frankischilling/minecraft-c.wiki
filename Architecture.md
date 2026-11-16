@@ -514,3 +514,22 @@ from earlier full matrices and isolated module comparisons.
 The [former architecture page](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/history/wiki-architecture.md) retains earlier
 technical checkpoints, including [save, unload and retirement](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/history/wiki-architecture.md#save-unload-and-retirement)
 and the [Overworld generator](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/history/wiki-architecture.md#normal-generator).
+
+
+## MobSpawner tick continuation
+
+The [Spawner tick](Spawner-ticks) obtains its defining Entity/Registry context
+from the actual Tile classes independently of mutable World fields. It creates
+fresh named candidates, uses the candidate's actual Class for the pooled-bounds
+population query, then enters existing pose, eligibility and publication methods.
+Normal false insertion still reaches effects; later failure retains earlier
+publication. Four attempts can publish, and each performs a new population query.
+
+The separate Living `ls.V()` method uses own Gaussian/float draws and the
+velocity-times-ten offsets. It does not substitute death particles or natural
+postspawn. A failed Spawner child owns its temporary candidate, evaluated World
+and exact reached callback receipt until retirement. Client cleanup retires
+Spawner and Furnace children before their World graphs. Value counters are
+consumed once before another Timer tick replaces the diagnostic record.
+Original direct-tick observations, authored native controls and SDK gameplay
+retain their separate scopes.

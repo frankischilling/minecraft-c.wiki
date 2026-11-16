@@ -5,17 +5,19 @@ Development focuses on the single-player client. Full parity and unrestricted
 playability remain incomplete; multiplayer and the dedicated server follow
 the client work. Account authentication is the only approved gameplay exception.
 
-[MobSpawner previews](Spawner-rendering) now join actual Chunk publication,
-typed TileEntity traversal and the existing Pig renderer. A monitor-2 scene
-returns sixteen full World/HUD frames across save/reselection and rebinds one
-cached Pig to the new World. All 1,345 configured Windows tests pass; selected
-GCC/Clang sanitizer checks also pass. Spawning, larger new-identity Sets,
-Sign/Piston drawing and original whole-frame equality remain open.
+[MobSpawner gameplay](Spawner-ticks) now runs the real expired-delay factory,
+population cap, Pig eligibility, publication, smoke/flame and Living explode
+methods across four attempts. Published Pigs remain separate from the cached
+[preview](Spawner-rendering), survive ordinary save/reselection and remain
+published after a later callback fails. Checked App cleanup ends the retained
+child without restoring sampled World fields.
 
-The [current hosted checks](https://github.com/frankischilling/minecraft-c/actions/runs/43882201132)
-pass Windows 1,321, GCC 1,380, Clang 1,380 and formatting for `af9d031d`, with no
-failed, skipped or unrun tests. Detailed scope and local results are in
-[Build and tests](Build-and-tests#loaded-mobspawner-preview).
+The full Windows Release build and all 1,352 tests pass in 448.92 seconds.
+GCC/Clang sanitizer selections and four monitor-2 gameplay processes also pass.
+Current hosted results for `c1edfca2` are recorded in
+[Build and tests](Build-and-tests#expired-mobspawner-ticks). Unsupported named
+constructors, larger new-identity Sets, Sign/Piston drawing, original whole-frame
+equality, sustained play and FPS qualification remain open.
 
 [Native focus capture](Native-focus-trace) now distinguishes transient native
 handoff from the earlier unresolved SDL-owner mismatch. Fifty-five monitor-2
