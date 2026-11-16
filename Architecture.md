@@ -1,5 +1,24 @@
 # Systems and subsystems
 
+The [Piston path](Pistons) shares the actual World mutation, TileEntity and
+renderer owners. Lever metadata can synchronously enter a Piston event before
+the Lever's click sound. Far-to-near movement constructs real `UK` Tiles;
+ordinary `FD.g` ticks advance and settle them. The `LL`/`HY` draw then uses the
+shared `CV`/`NW` renderer, including the distinct head and retracting-base
+branches.
+
+Defining code classes travel explicitly through notifications, recursive
+setters and settlement, independently of the evaluated World. Interrupted
+events and draws retain completed Source effects and typed ownership; native
+retirement does not resume them or restore fields. The remaining multi-Tile
+DK publication-order dependency stays explicit and still blocks the ordinary
+pushed-Stone SDK profile.
+
+Ordinary neighbor GET failures now forward the actual acquisition producer
+and Source/Tile/Entity diagnostics. A failure-only helper releases its large
+native diagnostic frame before a Block hook can recurse; it performs no
+second getter or successful diagnostic reset.
+
 EW metadata now has an internal failure-only diagnostic contract over the same
 Source read. Successful calls preserve the caller's error bytes; failures
 materialize the complete canonical record without replaying the read. The
@@ -16,7 +35,7 @@ input, clock, getter or World progress is supplied. All four current profiles
 pass, each needing one close call and zero BUSY returns; a natural BUSY-to-OK
 transition remains unobserved.
 
-Current full public testing passes 674/674 Linux Clang 18 Debug ASan/UBSan
+At the earlier metadata checkpoint, public testing passed 674/674 Linux Clang 18 Debug ASan/UBSan
 tests and 684/685 Windows tests. Windows' sole Pig focus refusal is distinct
 from the historical frustum failure; no cause or full Windows pass is claimed.
 Both metadata CPU executables pass 6,342 fresh controls each on both hosts,
@@ -276,8 +295,9 @@ lookup caching, and creates a fresh RenderBlocks object for each reached Piston
 World callback. Frame binding retains the actual owners and preserves ordered
 interpolation and failure prefixes. The [Spawner preview](Spawner-rendering)
 adds actual Chunk publication, typed traversal, LL drawing and AG's cached Pig.
-Larger new-identity Sets, Sign/Piston drawing and whole-frame original equality
-remain unfinished or unqualified.
+The [Piston path](Pistons) adds full head/base/rod drawing with finite
+original/native comparisons. Larger new-identity Sets, Sign drawing and
+whole-frame original equality remain unfinished or unqualified.
 
 The canonical Display program now supplies [source vertex lighting](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/lighting-raster.md).
 It uses the existing matrix/light ledger, front/back materials and ColorMaterial

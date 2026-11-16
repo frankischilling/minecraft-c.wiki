@@ -5,6 +5,17 @@ Development focuses on the single-player client. Full parity and unrestricted
 playability remain incomplete; multiplayer and the dedicated server follow
 the client work. Account authentication is the only approved gameplay exception.
 
+[Pistons](Pistons) now connect saved stable bases to real Lever notifications,
+synchronous block events, movement ticks and MovingPiston drawing. The final
+monitor-2 empty-front scene passes **951 checks** through extension,
+retraction and ordinary native save/reselection. Separate original/native
+activation and geometry comparisons retain their finite scopes and failures.
+
+Pushing a Stone still fails at the independent multiple-new-Tile identity-hash
+Set-order dependency. Full Piston gameplay, unrestricted play and FPS
+qualification remain unfinished. The complete Windows suite passes 1,369 tests; all four hosted jobs also pass
+for `1be733fe`. See [Build and tests](Build-and-tests#piston-activation-and-moving-geometry).
+
 [MobSpawner gameplay](Spawner-ticks) now runs the real expired-delay factory,
 population cap, Pig eligibility, publication, smoke/flame and Living explode
 methods across four attempts. Published Pigs remain separate from the cached
@@ -12,11 +23,11 @@ methods across four attempts. Published Pigs remain separate from the cached
 published after a later callback fails. Checked App cleanup ends the retained
 child without restoring sampled World fields.
 
-The full Windows Release build and all 1,352 tests pass in 448.92 seconds.
+At `c1edfca2`, the full Windows Release build and all 1,352 tests pass in 448.92 seconds.
 GCC/Clang sanitizer selections and four monitor-2 gameplay processes also pass.
-Current hosted results for `c1edfca2` are recorded in
+Hosted results for `c1edfca2` are recorded in
 [Build and tests](Build-and-tests#expired-mobspawner-ticks). Unsupported named
-constructors, larger new-identity Sets, Sign/Piston drawing, original whole-frame
+constructors, larger new-identity Sets, Sign drawing, original whole-frame
 equality, sustained play and FPS qualification remain open.
 
 [Native focus capture](Native-focus-trace) now distinguishes transient native
