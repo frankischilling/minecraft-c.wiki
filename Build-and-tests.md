@@ -1,6 +1,26 @@
 # Build and tests
 
-## Chest access checkpoint
+## Chest gameplay checkpoint
+
+[Chest gameplay](Chest-access) at `549471ea` passes six authored Windows
+monitor-2 profiles, including placement with 1,846 checks. All 55 public
+predicate outcomes and exact original query traces match on Windows, GCC and
+Clang. Fifteen selected Clang sanitizer tests pass in 60.18 seconds; ten packet
+and 24 reader controls pass normally and optimized on Windows and WSL.
+The complete Windows MSVC Release build and all 1,326 tests pass in 491.75
+seconds without failures, skips or unrun cases. A log audit matches every
+configured name/ID and complete ordinals. Fresh
+[hosted checks](https://github.com/frankischilling/minecraft-c/actions/runs/43812294394)
+are running for that exact commit; formatting has passed.
+
+CPU receipt copying/expiry is independent of startup/audio. Constructor checks
+run in the no-audio build and explicitly report event controls unavailable;
+default builds retain those actual event controls. A rendering fixture now
+initializes Java NEW defaults before the constructor stores. Explicit
+stack-pattern compile/link variants fail before the fix and pass afterward;
+normal Clang sanitizer execution also passes.
+
+## Preceding Chest access checkpoint
 
 [Chest access](Chest-access) passes five authored Windows monitor-2 scenarios,
 twelve selected MSVC Release tests and five GCC Debug sanitizer controls.
@@ -11,8 +31,9 @@ Inventory and Workbench CPU and SDK/save regressions also pass. These results
 apply to `1cfcd9fe`. The complete Windows MSVC Release build and all
 1,323 configured tests pass in 481.22 seconds, without failures, skips or unrun
 cases. A log audit verifies complete ordinals and unique names/IDs against the
-configured test inventory. Hosted Windows, GCC and Clang checks remain in
-progress; hosted formatting has passed.
+configured test inventory. Hosted Windows passes 1,299/1,299, GCC passes
+1,358/1,358 and formatting passes. Clang passes 1,357/1,358, exposing the CV
+fixture corrected in the later checkpoint. The failed result remains separate.
 
 ## Orphan Bed foot validation
 
