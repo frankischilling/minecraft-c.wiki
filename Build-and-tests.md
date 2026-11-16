@@ -1,5 +1,46 @@
 # Build and tests
 
+## Loaded MobSpawner preview
+
+At `af9d031d189a62b6fbafac892273844252489d72`, runtime and harness validation
+includes the full MSVC Release build and all **1,345 configured Windows tests**
+in **472.08 seconds**. Every earlier name remains, with exactly four additions,
+complete unique Start/completion joins and no skipped or unrun cases.
+
+The [hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/43882201132)
+passes all four jobs for `af9d031d189a62b6fbafac892273844252489d72`:
+Windows **1,321/1,321 in 564.46 seconds**, GCC **1,380/1,380 in 738.59 seconds**,
+Clang **1,380/1,380 in 734.99 seconds**, and formatting of **2,483 files**.
+Full raw-log audits verify every configured ordinal, ID, name and
+Start/completion join, with no failed, skipped or unrun tests. Every preceding
+name remains plus the same four additions on each host. Source bindings,
+controller mirrors and lifecycle checks pass. All four checkouts identify
+`c22544f728055c18b2a96bbccfd654239b9539a9`; its tree
+`4cfcbb5cfcc188ff05e39a4624ec7a51e76f77f3` equals the published head, with
+parents and ancestry verified through raw checkout logs and commit API records.
+
+Fresh current-head monitor-2 regressions also pass **10,250 Furnace checks** and
+**960 dense-Chest checks**, including ordinary save/reselection, unchanged
+selected inputs/assets and checked window cleanup. Earlier measurements and
+profile captures retain their own source revisions.
+
+GCC 15.2 passes 29 selected tests in 103.05 seconds. Clang 21.1.8 passes 20 in
+53.86 seconds plus two corrected selector/recenter replays in 1.60 seconds.
+Both use ASan, UBSan and explicit leak detection. The 31 GB WSL filesystem
+could not hold both complete sanitizer executable trees; those failures remain
+separate and generated products were cleaned before rebuilding only affected
+targets. Full local Linux suites are not claimed.
+
+The [Spawner scene](Spawner-rendering) passes 1,236 monitor-2 checks across
+sixteen full World/HUD frames, ordinary save/reselection, stable cached Pig
+identity, actual World rebinding, live Entity-list exclusion and checked window
+cleanup. Its selected saved Chunk retains the Spawner with an empty Entity list.
+Named-factory fixtures pass 552 native checks on all three hosts, with a separate
+finite original-backed subset. Sixty-four packet corruption controls pass in
+ordinary and optimized Python. Formatting covers 2,483 files; current admission
+bindings cover 15,694 entries and 6,293 distinct files.
+
+
 ## Fire reader and native focus observations
 
 At `bd1a164a5a09c659cb68083ef334d78cdf27fb8c`, the complete Windows Release build and all **1,341 tests** pass
