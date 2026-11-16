@@ -8,8 +8,11 @@ Eleven original-packet corruption controls pass normally and optimized on
 Windows and WSL; fifteen GUI-observer controls pass on both hosts. A null-Font
 regression fails before the shared drawing fix and passes afterward. Existing
 Inventory and Workbench CPU and SDK/save regressions also pass. These results
-apply to `1cfcd9fe`; complete local and hosted suite results are recorded
-separately after they finish.
+apply to `1cfcd9fe`. The complete Windows MSVC Release build and all
+1,323 configured tests pass in 481.22 seconds, without failures, skips or unrun
+cases. A log audit verifies complete ordinals and unique names/IDs against the
+configured test inventory. Hosted Windows, GCC and Clang checks remain in
+progress; hosted formatting has passed.
 
 ## Orphan Bed foot validation
 

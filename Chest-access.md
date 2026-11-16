@@ -23,6 +23,10 @@ and screen-construction behavior, without qualifying concrete original Worlds
 or drawing. The native texture control passes 3,034 checks and retains first
 query failures, callback effects and Java integer overflow.
 
+The complete Windows MSVC Release build and all 1,323 configured tests pass in
+481.22 seconds at `1cfcd9fe`, without failures, skips or unrun cases. Hosted
+checks apply separately to their exact tested commit.
+
 Chest placement and neighbor-placement rules, unrestricted generated Worlds,
 original-created save round trips, Linux visible input, sustained play, original
 pixels and FPS remain unfinished. The later special-renderer TileEntity list
