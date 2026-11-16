@@ -9,9 +9,14 @@ Clang. Fifteen selected Clang sanitizer tests pass in 60.18 seconds; ten packet
 and 24 reader controls pass normally and optimized on Windows and WSL.
 The complete Windows MSVC Release build and all 1,326 tests pass in 491.75
 seconds without failures, skips or unrun cases. A log audit matches every
-configured name/ID and complete ordinals. Fresh
+configured name/ID and complete ordinals. The
 [hosted checks](https://github.com/frankischilling/minecraft-c/actions/runs/43812294394)
-are running for that exact commit; formatting has passed.
+pass all four jobs: Windows 1,302/1,302 in 820.43 seconds, GCC 1,361/1,361
+in 563.00 seconds, Clang 1,361/1,361 in 766.40 seconds, and formatting.
+Every ordinal, ID and name is complete and unique; no case is skipped or
+unrun. All preceding test names remain. The three native checkouts use merge
+`f6789b9616ed8a2edd2281de066c16f338290ea8`, whose tree
+`f885c25e51d9650ab8c3a3086ee8c4a84d67b072` equals published head `549471ea`.
 
 CPU receipt copying/expiry is independent of startup/audio. Constructor checks
 run in the no-audio build and explicitly report event controls unavailable;

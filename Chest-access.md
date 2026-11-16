@@ -40,8 +40,10 @@ Fifteen selected Clang sanitizer tests pass; ten packet and 24 reader controls
 pass normally and optimized on both hosts. These results apply to `549471ea`.
 
 The complete Windows MSVC Release build and all 1,326 configured tests pass in
-491.75 seconds, without failures, skips or unrun cases. Fresh hosted checks
-remain separate from this local result.
+491.75 seconds, without failures, skips or unrun cases. Hosted Windows passes
+1,302/1,302, GCC and Clang each pass 1,361/1,361, and formatting passes.
+The complete logs retain every preceding test name. Their actual merge tree
+equals published head `549471ea`.
 
 Unrestricted generated Worlds and neighbor mutations,
 original-created save round trips, Linux visible input, sustained play, original
