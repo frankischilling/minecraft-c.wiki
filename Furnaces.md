@@ -33,7 +33,7 @@ optimized on Windows and WSL. All 2,469 selected C files/fragments pass
 clang-format18.1.3. Current source bindings pass 15,450 entries over six profiles
 and five live bundles; historical receipts retain their original revisions.
 
-[Fresh hosted checks](https://github.com/frankischilling/minecraft-c/actions/runs/43824390534) are pending for `9c2fb78e`; earlier completed hosted results retain their stated revisions.
+[Hosted checks](https://github.com/frankischilling/minecraft-c/actions/runs/43824390534) pass all four jobs for `9c2fb78e`: Windows **1,311/1,311** in 829.21 seconds, GCC **1,370/1,370** in 791.71 seconds, Clang **1,370/1,370** in 758.25 seconds, and formatting. Raw-log audits verify complete unique ordinals, IDs and names, every Start/completion join, no skipped or unrun cases and all preceding names retained. Each native checkout is merge `b6ef2b40a99553f9e55856641d7b270b21b23dc5`, whose tree `5d735c90f947e2aee0230e698df8feff5cd9ea84` equals this published head.
 
 ## Remaining work
 

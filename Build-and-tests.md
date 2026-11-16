@@ -9,8 +9,15 @@ eight GCC tests pass with Linux sanitizers and leak detection. All 22 selected
 shared Clang regressions are qualified across their batch and frozen retry.
 The final Furnace SDK cycle passes 9,242 checks on monitor 2; all six Chest
 profiles and Inventory/Workbench save regressions also pass with unchanged
-selected inputs/assets and successful window cleanup. Fresh hosted checks are
-pending for this head. Earlier checkpoint results below retain their own scope.
+selected inputs/assets and successful window cleanup. The
+[hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/43824390534)
+passes all four jobs: Windows 1,311/1,311 in 829.21 seconds, GCC 1,370/1,370
+in 791.71 seconds, Clang 1,370/1,370 in 758.25 seconds, and formatting. All
+ordinals, IDs, names and Start/completion joins are complete and unique; no
+case is skipped or unrun and every preceding name remains. Native checkout
+merge `b6ef2b40a99553f9e55856641d7b270b21b23dc5` has tree
+`5d735c90f947e2aee0230e698df8feff5cd9ea84`, equal to this published head.
+Earlier checkpoint results below retain their own scope.
 
 ## Chest gameplay checkpoint
 
@@ -202,7 +209,7 @@ returns and 437,184 checks. Each process retains two warmups, 21 measurements
 and 64 separate raw clock pairs; complete observations and checked cleanup pass.
 Independent retained-data replay and source/product guards verify. Eighteen
 affected regressions pass in 26.42 seconds. The eight-Arrow process medians
-range 8.0175â€“8.2700 ms per eight-call interval. This is a local baseline,
+range 8.0175Ã¢â‚¬â€œ8.2700 ms per eight-call interval. This is a local baseline,
 without allocator attribution, an optimized comparison or FPS/Linux-workload
 qualification. [Hosted run 42691268404](https://github.com/frankischilling/minecraft-c/actions/runs/42691268404)
 passes Windows 883, GCC 942, Clang 942 and formatting 2316. No tests are
