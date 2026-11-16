@@ -5,6 +5,10 @@ Development focuses on the single-player client. Full parity and unrestricted
 playability remain incomplete; multiplayer and the dedicated server follow
 the client work. Account authentication is the only approved gameplay exception.
 
+[Chest access](Chest-access) now covers existing single/double Chests, transfers,
+save/reselection and shutdown with the screen open. Five authored Windows
+monitor-2 scenarios pass; placement, unrestricted play and FPS remain unfinished.
+
 [Player wake during damage](Combat-and-projectiles#recursive-bed-notification-during-wake)
 now reaches the original Bed update through the same wake body as direct Player
 damage. A nearby orphan head or foot removes itself through the recursive
@@ -35,6 +39,7 @@ remain open.
 ## Start here
 
 - [Startup and controls](Startup)
+- [Chest access](Chest-access)
 - [Build and resource import](Build-and-tests)
 - [Combat and projectiles](Combat-and-projectiles)
 - [World simulation](World-simulation)

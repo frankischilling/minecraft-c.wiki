@@ -1,5 +1,16 @@
 # Build and tests
 
+## Chest access checkpoint
+
+[Chest access](Chest-access) passes five authored Windows monitor-2 scenarios,
+twelve selected MSVC Release tests and five GCC Debug sanitizer controls.
+Eleven original-packet corruption controls pass normally and optimized on
+Windows and WSL; fifteen GUI-observer controls pass on both hosts. A null-Font
+regression fails before the shared drawing fix and passes afterward. Existing
+Inventory and Workbench CPU and SDK/save regressions also pass. These results
+apply to `1cfcd9fe`; complete local and hosted suite results are recorded
+separately after they finish.
+
 ## Orphan Bed foot validation
 
 Two fresh unchanged-original JDK17 runs agree on the normal wake and an Item

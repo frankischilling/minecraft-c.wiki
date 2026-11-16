@@ -1,5 +1,20 @@
 # Storage and original references
 
+## Windows save paths and focus
+
+The [native storage path record](https://github.com/frankischilling/minecraft-c/blob/9330528df4cde612bfdf6f7e11de3734bd1d071b/docs/world/native-storage-paths.md)
+covers long Unicode names through Source File and C region storage, replacement
+and fresh-cache readback. Authored Windows save/title and ten reload epochs pass
+with a 300-unit game directory on monitor 2, alongside short-path controls.
+These cases do not qualify unrestricted long-path play or original save round trips.
+
+The [Frame focus listener](https://github.com/frankischilling/minecraft-c/blob/9330528df4cde612bfdf6f7e11de3734bd1d071b/docs/client/frame-canvas.md#retained-windows-focus-events)
+preserves focus already acquired by a peer when an older Frame gain is
+dispatched. Its regression control passes 200 genuine Frame/peer/Canvas cycles
+on monitor 2. A separate native Canvas/SDL keyboard-owner mismatch remains open.
+
+## Earlier reference records
+
 The [Torch World packet](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/tests/reference/client/torch_world/README.md)
 retains 66 actual calls through genuine saved-World, Chunk, EW/CV and NW owners.
 Twelve complete target streams agree across the private/public cohorts; two

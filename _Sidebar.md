@@ -1,6 +1,7 @@
 - [Combat and projectiles](Combat-and-projectiles)
 - [Home](Home)
 - [Client startup](Startup)
+- [Chest access](Chest-access)
 - [RenderGlobal Entity pass](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/render-global-entities.md)
 - [Default Mob drawing](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/mob-drawing.md)
 - [PB constructors and effect owners](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/particles.md)
