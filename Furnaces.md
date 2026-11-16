@@ -5,7 +5,67 @@ container screen now use actual C17 World and TileEntity owners. The same saved
 Furnace survives lit/unlit Block replacement and World reselection. Full parity
 and unrestricted play remain incomplete.
 
-## Qualified checkpoint
+## Retained lookup checkpoint
+
+At `82a0a89df053c15e9c5c21f524a05dbe2a114e0f`, lazy client lookup completes the actual inherited factory,
+World installation and Furnace orientation through one retained owner. Arrow
+and Ray preserve failed child scopes and exception identity through checked
+native cleanup. Defining World code, lookup Registry and factory classes remain
+explicit independent inputs. The server prefix still creates/installs its
+empty Furnace before its explicitly unfinished private orientation.
+
+The full Windows Release build passes **1,341/1,341** tests in **618.75 seconds**.
+GCC passes **27/27** selected sanitizer tests in 694.88 seconds and Clang passes
+**28/28** in 681.40 seconds, including the server prefix and shared lookup,
+Arrow and Ray regressions. Independent log audits verify complete unique
+ordinals, IDs, names and Start/completion joins, with no skips or unrun cases.
+All 1,335 preceding Furnace names remain, with exactly six additions.
+
+The final serial monitor-2 cycles pass **9,113 Furnace**, **1,723 Chest-placement**
+and **2,052 Workbench** checks. All 2,344 selected inputs and imported assets
+remain unchanged during each process, and the source windows close. Four
+Furnace images were inspected. This process's saved Furnace has Burn1396/Cook5
+and Player Iron in slot8. OpenAL uses its null driver.
+
+Additional current-head monitor-2 runs pass every Chest profile and both
+Inventory variants. Complete native check counts:
+
+| Scenario | Checks |
+| --- | ---: |
+| Furnace | 9,113 |
+| Chest placement | 1,723 |
+| Chest single | 1,100 |
+| Chest double | 1,135 |
+| Chest dense | 995 |
+| Chest blocked | 768 |
+| Chest open-screen shutdown | 1,158 |
+| Workbench | 2,052 |
+| Inventory | 756 |
+| Inventory helmet | 836 |
+| Ordinary save/title | 1,178 |
+
+All Chest profiles preserve their 2,344 selected pins/assets. Inventory preserves
+its 1,663 selected pins/assets. The additional ordinary save/title cycle preserves
+2,346 source/helper/product pins and assets; its current-build focus gate passes.
+This does not identify or fix the intermittent native Canvas/SDL focus mismatch.
+Each process ends with its source windows absent.
+
+A separate finite packet loads copies of the earlier native Burn1397/Cook4 save
+through the untouched original client in two fresh ordinary VMs. Both recover
+Block62/metadata2, ore15x1, coal263x1, recomputed fuel duration1600 and serialized
+Player Iron in slot8. The saved SK already exists before lookup and retains
+its identity. All 13 original source files remain unchanged; each owned copy
+differs only in its session lock. This is C-to-original load/read qualification,
+without original ticks/saves, concrete Player construction, runtime Code tracing
+or a bidirectional roundtrip. All 36 packet corruption controls pass normally
+and optimized on Windows and WSL.
+
+[Hosted checks](https://github.com/frankischilling/minecraft-c/actions/runs/43845544579) pass all four jobs for `82a0a89d`: Windows **1,317/1,317** in 832.63 seconds, GCC **1,376/1,376** in 603.69 seconds, Clang **1,376/1,376** in 565.24 seconds, and formatting. Raw-log audits verify complete unique ordinals, IDs and names, every Start/completion join, no skipped or unrun cases, all preceding names and exactly six additions. All four checkouts name merge `4f264d7e31a9de3c6359ae44e62f509dca64a6e6`, whose tree `0775a6116bd8b0cce7af565a814fcea7d30f850e` equals the published head.
+
+See the [retained owner record](Furnace-lazy-lookup) and
+[original readback packet](https://github.com/frankischilling/minecraft-c/tree/82a0a89df053c15e9c5c21f524a05dbe2a114e0f/tests/reference/world/furnace_save_readback).
+
+## Preceding component checkpoint
 
 At `9c2fb78e45465ac6d1eda5f122df994e8ee8ffec`, the complete Windows Release build and all **1,335 tests**
 pass in **531.50 seconds**. An independent audit matches every configured name
@@ -37,14 +97,14 @@ and five live bundles; historical receipts retain their original revisions.
 
 ## Remaining work
 
-Owned lazy lookup still stops at TC.c's orientation child after the actual
-inherited factory/install prefix. A retained child owner and exact checked
-unwind remain required. Nonempty EC listeners, original save round trips,
-sustained play, original pixel/audio equality, multiplayer synchronization and
-FPS qualification also remain open. OpenAL's null driver and an authored SDL
-Frame close request qualify their stated native controls only.
+Nonempty EC listeners, selected-loader failure during lazy orientation,
+a complete Arrow tick at this lazy boundary, original dynamic Block races,
+original save round trips, sustained play, original pixel/audio equality,
+multiplayer synchronization and FPS qualification remain open. OpenAL's null
+driver and an authored SDL Frame close request qualify their stated native
+controls only.
 
-The [runtime record](https://github.com/frankischilling/minecraft-c/blob/9c2fb78e45465ac6d1eda5f122df994e8ee8ffec/docs/client/furnaces.md)
+The [runtime record](https://github.com/frankischilling/minecraft-c/blob/82a0a89df053c15e9c5c21f524a05dbe2a114e0f/docs/client/furnaces.md)
 retains exact behavior, ownership and qualification scope. The
-[parity matrix](https://github.com/frankischilling/minecraft-c/blob/9c2fb78e45465ac6d1eda5f122df994e8ee8ffec/docs/parity.md)
+[parity matrix](https://github.com/frankischilling/minecraft-c/blob/82a0a89df053c15e9c5c21f524a05dbe2a114e0f/docs/parity.md)
 keeps the full client objective open.

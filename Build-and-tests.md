@@ -1,6 +1,35 @@
 # Build and tests
 
-## Furnace checkpoint
+## Retained Furnace lookup checkpoint
+
+At `82a0a89df053c15e9c5c21f524a05dbe2a114e0f`, all **1,341 Windows Release tests** pass in **618.75 seconds**.
+The complete audit matches configured names/IDs, unique ordinals and
+Start/completion joins; all 1,335 preceding Furnace names remain with exactly
+six additions and no skips or unrun cases. GCC passes **27/27** selected tests
+in 694.88 seconds; Clang passes **28/28** in 681.40 seconds with ASan, UBSan and
+leak detection. Both batches cover the real server prefix and shared
+lookup/Arrow/Ray regressions.
+
+Serial monitor-2 Furnace, Chest-placement and Workbench cycles pass 9,113,
+1,723 and 2,052 checks. Every process preserves all 2,344 selected inputs/assets
+and completes source-window cleanup. Thirty-six original save-readback packet
+controls pass normally and optimized on Windows and WSL; the exact executed
+observer and both complete original stdout streams remain unchanged.
+Formatting checks all 2,472 selected C/header/fragment files. Current bindings
+check 15,546 entries across six profiles, 6,256 distinct files and five live
+bundles. Historical receipts retain their own source revisions.
+
+Additional current-head monitor-2 tests pass all six Chest scenarios, Inventory
+normal/helmet (756/836 checks) and one ordinary save/title cycle (1,178 checks).
+Their selected inputs/assets remain unchanged and source windows close. The
+save/title pass supplies no cause or fix for the intermittent native focus mismatch.
+
+[Hosted checks](https://github.com/frankischilling/minecraft-c/actions/runs/43845544579) pass all four jobs for `82a0a89d`: Windows **1,317/1,317** in 832.63 seconds, GCC **1,376/1,376** in 603.69 seconds, Clang **1,376/1,376** in 565.24 seconds, and formatting. Raw-log audits verify complete unique ordinals, IDs and names, every Start/completion join, no skipped or unrun cases, all preceding names and exactly six additions. All four checkouts name merge `4f264d7e31a9de3c6359ae44e62f509dca64a6e6`, whose tree `0775a6116bd8b0cce7af565a814fcea7d30f850e` equals the published head.
+
+The [retained lookup record](Furnace-lazy-lookup) separates native constructed
+controls from original qualification and the remaining full-client work.
+
+## Preceding Furnace checkpoint
 
 [Furnaces](Furnaces) at `9c2fb78e` pass the complete Windows Release build and
 all 1,335 tests in 531.50 seconds, with complete configured-name/ID/ordinal
@@ -209,7 +238,7 @@ returns and 437,184 checks. Each process retains two warmups, 21 measurements
 and 64 separate raw clock pairs; complete observations and checked cleanup pass.
 Independent retained-data replay and source/product guards verify. Eighteen
 affected regressions pass in 26.42 seconds. The eight-Arrow process medians
-range 8.0175Ã¢â‚¬â€œ8.2700 ms per eight-call interval. This is a local baseline,
+range 8.0175ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“8.2700 ms per eight-call interval. This is a local baseline,
 without allocator attribution, an optimized comparison or FPS/Linux-workload
 qualification. [Hosted run 42691268404](https://github.com/frankischilling/minecraft-c/actions/runs/42691268404)
 passes Windows 883, GCC 942, Clang 942 and formatting 2316. No tests are

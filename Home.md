@@ -5,10 +5,12 @@ Development focuses on the single-player client. Full parity and unrestricted
 playability remain incomplete; multiplayer and the dedicated server follow
 the client work. Account authentication is the only approved gameplay exception.
 
-[Furnaces](Furnaces) now connect placement, inventory, real smelting, output
-callbacks and source save/reselection. The final monitor-2 SDK cycle and all
-1,335 local Windows tests pass. Owned lazy orientation, original save round
-trips and sustained play remain unfinished.
+[Furnaces](Furnaces) connect placement, inventory, real smelting, output
+callbacks and source save/reselection. [Retained lazy lookup](Furnace-lazy-lookup)
+also completes client orientation with checked Arrow/Ray ownership. All 1,341
+local Windows tests and the final monitor-2 Furnace/Chest-placement/Workbench
+cycles pass. Two original VMs read a historical native save. Full save round
+trips, sustained play and FPS remain unqualified.
 
 [Chest gameplay](Chest-access) now covers actual placement, single/double
 storage, transfers, save/reselection and shutdown with the screen open. Six
