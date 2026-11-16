@@ -5,6 +5,12 @@ Development focuses on the single-player client. Full parity and unrestricted
 playability remain incomplete; multiplayer and the dedicated server follow
 the client work. Account authentication is the only approved gameplay exception.
 
+[Native focus capture](Native-focus-trace) now distinguishes transient native
+handoff from the earlier unresolved SDL-owner mismatch. Fifty-five monitor-2
+save/title cycles pass. [Fire reader validation](Fire-reader-cost) keeps the
+existing cases while cutting measured tool time in four Windows pairs.
+Neither result establishes gameplay FPS or complete input parity.
+
 [Furnaces](Furnaces) connect placement, inventory, real smelting, output
 callbacks and source save/reselection. [Retained lazy lookup](Furnace-lazy-lookup)
 also completes client orientation with checked Arrow/Ray ownership. All 1,341

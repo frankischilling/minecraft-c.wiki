@@ -1,5 +1,32 @@
 # Build and tests
 
+## Fire reader and native focus observations
+
+At `bd1a164a5a09c659cb68083ef334d78cdf27fb8c`, the complete Windows Release build and all **1,341 tests** pass
+in **454.53 seconds**, with complete configured names/IDs, unique ordinals and
+Start/completion joins. All preceding names remain; no case is skipped or unrun.
+Four Fire reader/packet CTests pass under WSL in 30.26 seconds. Formatting covers
+2,473 C/header/fragment files; current bindings cover 15,566 entries, 6,261 distinct
+files and five live bundles.
+
+The [Fire reader cost record](Fire-reader-cost) compares four fresh-process
+Windows pairs. Normal medians change from 57.890 to 8.507 seconds; optimized
+Python from 58.204 to 8.828. All ten cases, 143 subtests and 71 positive synthetic
+transports remain unchanged. This measures the tool workload plus capture
+overhead, not native replay, whole-CI latency or gameplay FPS.
+
+[Native focus observations](Native-focus-trace) retain 55 monitor-2 save/title
+processes, 35 instrumented and 20 untraced, completing 62,870 native checks.
+The 35 traces include 70 transient hook-boundary NULLs during native handoff;
+all 814 active-after queries name Canvas, with no fixture-step NULL/candidate.
+Cause of the earlier persistent mismatch remains unresolved. The exact generated
+SDL/object/archive/map/PE lineage and opt-in-only priming are retained separately
+from any claim about entered code. Final Furnace, Lever and Redstone Torch
+cycles pass 10,155, 2,005 and 1,212 checks with unchanged inputs/assets and completed
+source-window cleanup. Current scene admission changes no historical plan.
+
+[Hosted checks](https://github.com/frankischilling/minecraft-c/actions/runs/43862974587) pass all four jobs for `bd1a164a`: Windows **1,317/1,317** in 770.35 seconds, GCC **1,376/1,376** in 538.87 seconds, Clang **1,376/1,376** in 734.08 seconds, and formatting. Raw-log audits verify every ordinal, ID, name and Start/completion join, with no failed, skipped or unrun tests. The test-name sets exactly match the preceding `82a0a89d` revision. All four checkouts use merge `22f5269df038aafc720437ede60edeb6e40b9038`, whose tree `cc564a44a538b9b24c034678861a9dc3c786274d` equals the published head.
+
 ## Retained Furnace lookup checkpoint
 
 At `82a0a89df053c15e9c5c21f524a05dbe2a114e0f`, all **1,341 Windows Release tests** pass in **618.75 seconds**.
@@ -238,7 +265,7 @@ returns and 437,184 checks. Each process retains two warmups, 21 measurements
 and 64 separate raw clock pairs; complete observations and checked cleanup pass.
 Independent retained-data replay and source/product guards verify. Eighteen
 affected regressions pass in 26.42 seconds. The eight-Arrow process medians
-range 8.0175ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“8.2700 ms per eight-call interval. This is a local baseline,
+range 8.0175ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ8.2700 ms per eight-call interval. This is a local baseline,
 without allocator attribution, an optimized comparison or FPS/Linux-workload
 qualification. [Hosted run 42691268404](https://github.com/frankischilling/minecraft-c/actions/runs/42691268404)
 passes Windows 883, GCC 942, Clang 942 and formatting 2316. No tests are
