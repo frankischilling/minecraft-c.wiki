@@ -1,5 +1,17 @@
 # Build and tests
 
+## Furnace checkpoint
+
+[Furnaces](Furnaces) at `9c2fb78e` pass the complete Windows Release build and
+all 1,335 tests in 531.50 seconds, with complete configured-name/ID/ordinal
+coverage and all 1,326 preceding names retained. Nine focused MSVC/Clang and
+eight GCC tests pass with Linux sanitizers and leak detection. All 22 selected
+shared Clang regressions are qualified across their batch and frozen retry.
+The final Furnace SDK cycle passes 9,242 checks on monitor 2; all six Chest
+profiles and Inventory/Workbench save regressions also pass with unchanged
+selected inputs/assets and successful window cleanup. Fresh hosted checks are
+pending for this head. Earlier checkpoint results below retain their own scope.
+
 ## Chest gameplay checkpoint
 
 [Chest gameplay](Chest-access) at `549471ea` passes six authored Windows
@@ -190,7 +202,7 @@ returns and 437,184 checks. Each process retains two warmups, 21 measurements
 and 64 separate raw clock pairs; complete observations and checked cleanup pass.
 Independent retained-data replay and source/product guards verify. Eighteen
 affected regressions pass in 26.42 seconds. The eight-Arrow process medians
-range 8.0175–8.2700 ms per eight-call interval. This is a local baseline,
+range 8.0175â€“8.2700 ms per eight-call interval. This is a local baseline,
 without allocator attribution, an optimized comparison or FPS/Linux-workload
 qualification. [Hosted run 42691268404](https://github.com/frankischilling/minecraft-c/actions/runs/42691268404)
 passes Windows 883, GCC 942, Clang 942 and formatting 2316. No tests are
