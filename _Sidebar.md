@@ -2,6 +2,7 @@
 - [Home](Home)
 - [Client startup](Startup)
 - [Chest access](Chest-access)
+- [Dispensers](Dispensers)
 - [Piston activation and drawing](Pistons)
 - [Loaded Signs](Loaded-Signs)
 - [Native object identity](Native-object-identity)

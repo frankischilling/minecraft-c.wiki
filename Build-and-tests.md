@@ -1,5 +1,49 @@
 # Build and tests
 
+## Loaded, unpowered Dispensers
+
+Revision: `d770aa916b7903b7f514db1cae83adbb5cda326a`.
+[Dispensers](Dispensers) and the
+[native contract](https://github.com/frankischilling/minecraft-c/blob/d770aa916b7903b7f514db1cae83adbb5cda326a/docs/client/dispensers.md)
+record the nine-slot AZ inventory, SH container, DC/GQ screen, storage and
+native lifetime rules. The admitted gameplay scene starts from a copied save;
+placement, orientation, random selection and powered firing are unfinished.
+
+| Current Dispenser validation | Result and scope |
+| --- | --- |
+| Windows CPU | Five selected storage, container, activation and dirty-failure tests pass. |
+| GCC and Clang core | Four tests pass on each compiler with ASan, UBSan and leak detection. |
+| Windows monitor-2 gameplay | 1,081 checks over 53 frames, including four returned GUI frames. Two opens, two slot clicks, two closes, ordinary menu saving and distinct World/Player reselection return. |
+| Saved inventory | Five diamonds move from Dispenser slot 0 into Player slot 9; three gold ingots remain in Dispenser slot 8. The saved snapshot and later files retain those typed values, block 23 and supplied metadata 3. |
+| Cross-owner SDK components | Two fresh hidden monitor-2 processes pass 50 and 44 checks across both Screen creation orders. These entries are separate from ordinary current-screen input selection and rendered frames. |
+| Original/native component comparison | Sixteen native cases match the declared projection from two original VMs. Two original null-Player Shift failures remain outside the native comparison; successful outer Player Shift-clicks are unqualified. |
+| Selected Windows rerun | All 115 tests pass, including the 89 names that previously stopped at source-binding preflight. Source inputs and 703 native products stay unchanged during this selection. |
+| Earlier complete Windows run | All 1,394 cases complete: 1,305 pass and 89 fail at preflight. This full-run result remains failed. |
+| Current complete Windows result | All 1,394 configured tests pass in 516.09 seconds, retaining the preceding 1,387 names plus exactly seven additions without failures, skips or unrun tests. All 703 native products remain unchanged. Final result annotations, input declarations and the optional cross-owner timeout receive separate configuration/admission checks and four passing loading tests in 18.16 seconds; all 1,394 ordinary test definitions and properties remain identical. |
+| Current hosted result | [Run 44100548281](https://github.com/frankischilling/minecraft-c/actions/runs/44100548281), attempt 1, passes all four jobs for this exact head: Windows 1,370/1,370 in 587.69 seconds, GCC 1,429/1,429 in 553.27 seconds, Clang 1,429/1,429 in 563.43 seconds, and formatting of 2,569 files. Every preceding name remains plus exactly seven additions, with no failed, skipped or unrun tests. Raw API/log, complete Start/completion and controller/lifecycle joins pass. All four jobs use checkout `89311bf7` with the published tree `4cc5f474`; complete modes/blobs verify the 99-path change and 37 additions. Successful hosted jobs provide no JUnit XML; local XML remains separate. |
+| Formatting | All 2,569 C files and fragments pass. |
+
+The monitor-2 scene supplies authored SDK records, retains four native images
+and checks natural process return and closure of both windows. Its captured
+source inputs and all 413 supplied assets remain unchanged. It establishes no
+physical input timing, original pixels, sustained play, FPS improvement or
+complete Dispenser parity. The earlier 115-test selection does not turn the
+failed complete run into a full-suite pass. Historical Sign results below
+retain their own tested heads and configurations.
+
+Run the five CPU controls after building with:
+
+```text
+ctest --test-dir build -C Release --output-on-failure -R "^(world[.]dispenser_(activation|storage|dirty)|inventory[.]dispenser_container|client[.]dispenser_dirty)$"
+```
+
+The supplied-asset SDK registrations require physical monitor 2 and
+`MC_APPLICATION_STARTUP_IMPORTED_RESOURCES`. Enable
+`MC_ENABLE_CLIENT_DISPENSER_GAMEPLAY_TESTS` for the ordinary scene and
+`MC_ENABLE_CLIENT_DISPENSER_CROSS_OWNER_TESTS` for the hidden components. The
+ordinary gameplay registration also requires `MC_ENABLE_CLIENT_DISPLAY_TESTS`.
+Imported assets remain local.
+
 ## Sign placement, editor and save
 
 At [`cf8cb269`](https://github.com/frankischilling/minecraft-c/blob/cf8cb269054eb1f908f6381f4ed5db7679a61f8e), ordinary Sign use reaches VC placement, the client DC
@@ -19,7 +63,22 @@ unchanged during the sweep.
 | Windows complete configured suite | 1,387/1,387 pass; 654 seconds. |
 | GCC client build and seven selected tests | Build passes; seven tests pass in 3.63 seconds with ASan, UBSan and leak detection. |
 | Clang client build and seven selected tests | Build passes; seven tests pass in 3.21 seconds with ASan, UBSan and leak detection. |
-| Full local Linux suites | GCC configured targets build. The 1,391-test Clang sweep has one 180-second Python storage-oracle timeout; its isolated 76-guard rerun passes in 173.74 seconds. No clean local full-sweep pass is recorded here. These local configurations exclude 31 hosted-baseline names and add the seven Sign names; they are separate from the 1,422-test hosted configuration. |
+| Full local Linux suites | The later GCC execution-view run completes 1,391 tests with 1,311 passes and 80 failures, natural exit 8 and no timeout. The earlier Clang storage control has a 180-second timeout; its isolated 76-guard rerun passes in 173.74 seconds. Neither result is a clean complete local Linux pass. These local configurations exclude 31 hosted-baseline names and add the seven Sign names; they are separate from the 1,422-test hosted configuration. |
+
+The 80 failures in the completed GCC execution-view run have these retained
+classifications:
+
+| Cases | Observed failure |
+| ---: | --- |
+| 61 | Ordinary-executable guards reject relocated symlink aliases. |
+| 7 | Explicitly unsupported Source attribute or material profile. |
+| 2 | No captured reference profile for the actual Mesa 26 driver. |
+| 9 | Graphics assertions without a printed typed cause; these remain uncategorized. |
+| 1 | SaveFormat construction assertion. The absent requested locale is a hypothesis, not a printed typed cause. |
+
+The post-run copy audit also refuses 139 generated Python bytecode files; all
+6,632 expected source files still match. The completed GCC run remains failed.
+It is not pending, and its partial passes do not qualify a full Linux suite.
 
 <!-- CF8_HOSTED_STATUS_BEGIN -->
 [Hosted run 44052551098](https://github.com/frankischilling/minecraft-c/actions/runs/44052551098),
@@ -29,7 +88,7 @@ attempt 1 for `cf8cb269054eb1f908f6381f4ed5db7679a61f8e`, passes all four jobs:
 Each compiler retains every preceding test name and adds exactly seven. Raw
 API/log/checker/controller/lifecycle receipts and complete unique
 Start/completion joins pass, with no failed, skipped or unrun tests. The actual
-PR checkout `243cf264` has the published tree `f2187f3d`; full parent/head
+hosted checkout `243cf264` has the published tree `f2187f3d`; full parent/head
 mode/blob inventories verify exactly 83 changed paths and 30 additions.
 Successful hosted jobs supply no JUnit XML. Local XML remains separate.
 <!-- CF8_HOSTED_STATUS_END -->
@@ -78,11 +137,11 @@ requires `MC_ENABLE_CLIENT_SIGN_GAMEPLAY_TESTS`. The optional
 [commands and fixture requirements](https://github.com/frankischilling/minecraft-c/blob/cf8cb269054eb1f908f6381f4ed5db7679a61f8e/docs/client/sign-editor.md#running-the-controls)
 keep imported resources local.
 
-Mesa 26 full startup currently stops before the editor at an explicit
-unmeasured graphics-attribute requirement. An unexecuted transform-feedback-only
-observer revision provides no material, matrix or raster qualification. Full
-Linux gameplay, unrestricted play, sustained save drift, networking, FPS and
-complete parity remain open.
+Mesa 26 full startup stops before the editor at an explicit unmeasured
+Source graphics-attribute requirement. Separate observer and capability work
+has not admitted the runtime's attribute, material, matrix or raster paths.
+Full Linux gameplay, unrestricted play, sustained save drift, networking, FPS
+and complete parity remain open.
 
 ## Integer copy cursor and Fontconfig ownership
 
