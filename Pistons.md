@@ -3,9 +3,11 @@
 Saved stable Pistons now connect ordinary Lever input, synchronous block events,
 moving Tile construction, real ticks and the MovingPiston renderer. The visible
 empty-front scene completes extension, retraction and native save/reselection.
-Pushing a Stone still reaches the separate DK multiple-new-Tile Set-order
-frontier before a returned special-Tile frame. Full Piston gameplay and the
-project's broader playability goal remain incomplete.
+Pushing a Stone now publishes both moving Tiles through the native identity
+Sets and returns through drawing, settled movement and ordinary save/reselection
+on monitor 2. The final scene passes 964 checks. The earlier failure remains in
+its historical capture. Full Piston gameplay and unrestricted play remain
+incomplete. See [native identity](Native-object-identity) for startup and order scope.
 
 ## Gameplay and rendering
 

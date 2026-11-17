@@ -107,8 +107,10 @@ bytes remain unchanged. Hosted results must name their exact commit separately.
 
 The original named-factory observations have their own finite evidence packet.
 They do not qualify composed AG graphics, original pixels or full-frame parity.
-Sign and MovingPiston drawing, larger new-identity Sets, unsupported named
-constructors, Spawner spawning, sustained play and FPS measurements remain open.
+[MovingPiston drawing](Pistons), multiple new-Tile publication and
+[Spawner ticks](Spawner-ticks) now have separate finite controls. Sign drawing,
+unsupported named constructors, broader encounters, sustained play and gameplay
+FPS measurements remain open.
 
 The native runtime and harness are recorded at `af9d031d189a62b6fbafac892273844252489d72`.
 

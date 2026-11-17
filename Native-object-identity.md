@@ -1,0 +1,23 @@
+# Native object identity
+
+Actual Tile and Class owners acquire lazy cached identity hashes from the
+application's persistent logical Thread. Worlds and temporary collections do
+not reset that stream. The selected HotSpot transformation, null/cached behavior,
+collisions and Java collection rules remain explicit. Native startup is an
+approved runtime choice; concrete hashes and resulting order may differ from
+a particular JVM launch. Captured original outputs never become native inputs.
+
+The typed Tile Set shares the Integer set's bucket/tree kernel. It preserves
+resize splits, tree/removal history, both removeAll size branches, snapshot
+ownership and partial failure effects. DK compilation executes its real Set
+and List operations, including multiple new moving Tiles and retained cleanup.
+The canonical Class Map consumes the same identity interface.
+
+Native controls and finite original observations qualify their declared scopes.
+They do not establish whole-JVM startup history, arbitrary concurrent mutation,
+complete game parity or an FPS result. The current Integer microbenchmark also
+retains an unresolved dispersed-operation regression.
+
+[Full contract, source joins and evidence](https://github.com/frankischilling/minecraft-c/blob/2543f72edc15935a06ee47aeeaeb3b9e141fd555/docs/reference/object-identity.md).
+[Approved startup decision](https://github.com/frankischilling/minecraft-c/blob/2543f72edc15935a06ee47aeeaeb3b9e141fd555/docs/adr/0001-native-object-identity-profile.md).
+[Test results](Build-and-tests#native-object-identity).
