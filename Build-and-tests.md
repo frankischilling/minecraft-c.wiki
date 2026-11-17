@@ -1,5 +1,46 @@
 # Build and tests
 
+## Integer copy cursor and Fontconfig ownership
+
+At [`b30453b5`](https://github.com/frankischilling/minecraft-c/blob/b30453b5bf34efc44a8be82a52f5c936f0ac3719), the copy cursor caches capacity, scans bucket pointers
+and stops at the known set size. Six balanced Linux pairs measure **-5.95%
+dispersed cost / -8.47% sparse copying** versus the preceding implementation,
+all six pairs faster for each. Tree cost is **+0.35%**, with mixed results.
+Versus pre-refactor code, dispersed cost is **-2.26%**, five of six pairs faster.
+These finite CPU workloads establish no gameplay FPS gain or universal speedup.
+The rejected nested-loop candidate and its sparse regression remain recorded.
+[Workload, raw rows and limits](https://github.com/frankischilling/minecraft-c/blob/b30453b5bf34efc44a8be82a52f5c936f0ac3719/docs/performance/integer-sets.md).
+
+Fontconfig 2.17+ now applies defaults to the owned config used for matching;
+older versions retain the existing fallback. This resolves the local **320-byte /
+three-allocation** leak without global finalization or leak suppression. The
+real Font constructor passes **8,372 checks / 4,096 pixels**. SourceFont passes
+**678 checks** on Mesa 26 under ASan, UBSan and leak detection. The earlier failed
+process remains historical; its truncated pixel output permits prefix comparison
+only. [Ownership and validation](https://github.com/frankischilling/minecraft-c/blob/b30453b5bf34efc44a8be82a52f5c936f0ac3719/docs/client/render-engine.md).
+
+The full Windows Release build and all **1,380 CTests pass in 571.01 seconds**
+with four workers and existing desktop resource locks. All **6,602 public files
+and 689 native products** stay unchanged during the sweep. Inventory/log/JUnit,
+unique IDs/ordinals/names and Start/completion joins agree, with no skips or
+unrun tests. Six affected tests pass on MSVC, GCC and Clang; both Linux profiles
+use ASan, UBSan and leak detection. Fresh JDK comparisons pass seven cases,
+574 operations, 588 C responses and seven negative controls on each compiler.
+Contract/allocator programs report **6,895,063 / 15,313,212 checks** each.
+
+[Hosted run 44025423327](https://github.com/frankischilling/minecraft-c/actions/runs/44025423327), attempt 1, passes all four jobs for `b30453b5bf34efc44a8be82a52f5c936f0ac3719`:
+**Windows 1,356/1,356 in 697.00 seconds**, **GCC 1,415/1,415 in 748.61 seconds**,
+**Clang 1,415/1,415 in 543.55 seconds**, and formatting of **2,528 files**.
+Every configured test name matches the qualified parent, with no additions,
+removals, skips or unrun tests. Unique raw Start/completion joins, source
+bindings, controller mirrors and lifecycle checks pass. Merge checkout
+`c13c4b67` has the same tree as the published head. Retained API records verify
+the direct parent `26e634d3` and exact twelve-file delta. Successful hosted jobs
+publish no JUnit XML; local XML is not credited as hosted evidence.
+
+Native Sign placement/editor work is isolated and unpublished. Full parity,
+unrestricted play, sustained save drift and gameplay FPS remain unqualified.
+
 ## Loaded Signs and formatted Unicode
 
 [Loaded Signs](Loaded-Signs) pass **36 direct-draw cases / 4,760 checks** against

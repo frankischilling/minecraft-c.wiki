@@ -14,11 +14,14 @@ Placement, the editor and complete Sign parity remain open.
 
 Current monitor-2 [Piston](Pistons), [Furnace](Furnaces) and
 [dense-Chest](Chest-access) regressions pass **961 / 9,710 / 971 checks**.
-The complete Windows Release build and formatting of **2,528 files** pass.
-At `d572d6dc`, all **1,380 Windows tests pass serially in 1804.48 seconds**. All four jobs of [hosted run 44016329965](https://github.com/frankischilling/minecraft-c/actions/runs/44016329965) pass for
-`26e634d3`;
-[Build and tests](Build-and-tests#loaded-signs-and-formatted-unicode) records the
-current Sign, Unicode and sanitizer evidence.
+The latest copy cursor reduces measured Integer dispersed/sparse costs by
+**5.95% / 8.47%** versus the preceding implementation. Fontconfig defaults use
+the owned config, resolving the reproduced local leak. The complete Windows
+Release build and **1,380 tests** pass with four workers in 571.01 seconds.
+All four jobs of [hosted run 44025423327](https://github.com/frankischilling/minecraft-c/actions/runs/44025423327) pass for `b30453b5`:
+Windows **1,356**, GCC/Clang **1,415 each**, and formatting **2,528 files**.
+[Build and tests](Build-and-tests#integer-copy-cursor-and-fontconfig-ownership)
+records exact scopes and limits; no gameplay FPS gain is claimed.
 
 Earlier identity validation remains historical: the Windows suite at
 `2543f72e` passes **1,372 tests**, and all four hosted jobs for `4a550e57` pass

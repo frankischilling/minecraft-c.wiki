@@ -70,6 +70,11 @@ of **2,528 files** pass. At `d572d6dc`, all **1,380 Windows tests pass serially 
 seconds**. All four [hosted jobs](https://github.com/frankischilling/minecraft-c/actions/runs/44016329965) pass for `26e634d3`. [Build and tests](Build-and-tests#loaded-signs-and-formatted-unicode)
 keeps these results separate from earlier hosted checkpoints.
 
+The later `b30453b5` runtime-cost change passes the full Windows suite and all
+four hosted jobs with unchanged test names. It also resolves the local Fontconfig
+leak. [Current results](Build-and-tests#integer-copy-cursor-and-fontconfig-ownership)
+keep those checks separate from this earlier Sign gameplay cohort.
+
 ## Remaining scope
 
 Placement, the editor, unrestricted play, sustained save drift, gameplay FPS and
