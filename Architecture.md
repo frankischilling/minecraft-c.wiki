@@ -296,8 +296,10 @@ World callback. Frame binding retains the actual owners and preserves ordered
 interpolation and failure prefixes. The [Spawner preview](Spawner-rendering)
 adds actual Chunk publication, typed traversal, LL drawing and AG's cached Pig.
 The [Piston path](Pistons) adds full head/base/rod drawing with finite
-original/native comparisons. Larger new-identity Sets, Sign drawing and
-whole-frame original equality remain unfinished or unqualified.
+original/native comparisons. [Loaded Signs](Loaded-Signs) add held UTF-16 text,
+the existing board/pole cache, actual texture/Font calls and client support/removal
+hooks. Larger new-identity Sets and whole-frame original equality remain
+unqualified; Sign placement and the editor remain unfinished.
 
 The canonical Display program now supplies [source vertex lighting](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/lighting-raster.md).
 It uses the existing matrix/light ledger, front/back materials and ColorMaterial

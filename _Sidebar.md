@@ -3,6 +3,7 @@
 - [Client startup](Startup)
 - [Chest access](Chest-access)
 - [Piston activation and drawing](Pistons)
+- [Loaded Signs](Loaded-Signs)
 - [Native object identity](Native-object-identity)
 - [RenderGlobal Entity pass](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/render-global-entities.md)
 - [Default Mob drawing](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/mob-drawing.md)

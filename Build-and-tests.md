@@ -1,5 +1,54 @@
 # Build and tests
 
+## Loaded Signs and formatted Unicode
+
+[Loaded Signs](Loaded-Signs) pass **36 direct-draw cases / 4,760 checks** against
+the original owner/model/Font/NW state and represented GL core/facade fields.
+Both V2 debugger modes add exact argument-length/digest, width and coordinate
+joins for **140 Font measurements and 140 draws per VM**. Original active Font
+buffers remain separate; native active GL-list payloads and pixels are not
+compared. The [shared Unicode projection](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/tests/reference/core/string_lower_hex/README.md)
+has a corrected **681-check SourceFont** control, including the final unsafe
+SJ178 refusal and retained GL/NIO prefix through native retirement.
+
+All eight final monitor-2 saved-Sign SDK profiles pass **7,895 checks**:
+standing 0/4/8/12 gives **1,009 / 1,000 / 967 / 963**, and wall 2/3/4/5 gives
+**1,002 / 1,012 / 976 / 966**. They use ordinary Timer/World/HUD draws, menu save,
+reselection and checked closure. Independent readback covers **48 draws,
+32 PNGs, 40 selected saved Chunk/metadata copies and 2,398 shared input/product
+pins**; complete **413-file asset inventories** agree before and after.
+Current pushed-Stone, Furnace and dense-Chest regressions pass
+**961 / 9,710 / 971 checks**.
+
+Affected GCC and Clang selections pass **7 / 11 tests in 35.11 / 40.38 seconds**
+with ASan, UBSan and leak detection. These are selected Linux results. The
+complete Windows Release build and formatting of **2,528 files** pass.
+At `d572d6dc`, all **1,380 Windows tests pass serially in 1804.48 seconds**, retaining every
+preceding name plus exactly eight additions. Inventory/log/JUnit and unique
+Start/completion joins agree, with no skips or unrun tests. All **6,601 public
+files and 689 native products** stayed unchanged through the sweep. The prior
+local suite used four workers, so elapsed times are not a performance
+comparison.
+
+[Hosted run 44016329965](https://github.com/frankischilling/minecraft-c/actions/runs/44016329965), attempt 1, passes all four jobs for `26e634d33f95e552936d40f3ec14f2d9183a9417`: **Windows 1,356/1,356 in 598.97 seconds**, **GCC 1,415/1,415 in 550.24 seconds**, **Clang 1,415/1,415 in 546.52 seconds**, and formatting of **2,528 files**. All preceding test names remain plus exactly eight additions, with complete unique ordinals/IDs/names and Start/completion joins and no skips or unrun tests. Source bindings, controller mirrors and lifecycle checks pass. The actual merge checkout `8a0568bf` has the same tree as the published head; independent API records verify the corrective head → `d572d6dc` → `4a550e57` lineage and the eight-file test/provenance/docs delta. Successful hosted jobs do not publish JUnit XML; no local XML is credited as hosted evidence.
+The hosted `4a550e57` results below belong to the preceding identity checkpoint.
+Placement, editing, full parity, sustained play and gameplay FPS remain open.
+The [main repository record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/signs.md)
+preserves the exact scopes and earlier failed observer/reader attempts.
+
+The first hosted Sign run at `d572d6dc` passes Windows and formatting, but
+both Linux profiles pass **1,414 / 1,415** tests. Their sole failure is the
+terminal Font control expecting committed color where the measured Mesa
+profile retains pending CURRENT-only attributes. The corrective commit
+`26e634d33f95e552936d40f3ec14f2d9183a9417` changes the test, provenance and
+scope documentation. It captures and byte-checks both states and the full
+matrix without getters, flushes or tolerances. Production code is unchanged.
+The corrected monitor-2 Windows control passes **681 checks**; the measured
+Mesa hosted control now passes on both GCC and Clang at the corrective head. Local Mesa 26 completes 678 assertions
+before a **320-byte / three-allocation Fontconfig 2.17.1 leak**, reproduced
+by a separate Fontconfig-only match/destroy program. That process remains
+a failed sanitizer result.
+
 ## Native object identity
 
 At `2543f72edc15935a06ee47aeeaeb3b9e141fd555`, the full MSVC Release build and all **1,372
@@ -28,8 +77,8 @@ The snapshot declaration now follows the existing scoped MSVC C4200 guard for st
 
 [Hosted run 43985728514](https://github.com/frankischilling/minecraft-c/actions/runs/43985728514), attempt 1, passes all four jobs for `4a550e57c6a61526bf6fdc6c1234d4393a55bc54`: **Windows 1,348/1,348 in 802.84 seconds**, **GCC 1,407/1,407 in 545.43 seconds**, **Clang 1,407/1,407 in 544.30 seconds**, and formatting of **2,515 files**. Every preceding name remains plus exactly three additions, with complete unique ordinals/IDs/names and Start/completion joins and no skipped or unrun tests. Source bindings, controller mirrors and lifecycle checks pass. All four raw checkouts identify merge `44133101dad7bf0f8e332615b404b971fae1e642`; its tree `60e6fc18006e4ce3fdcea31785cf3f0086e4bf18` equals the published head. API records also join `4a550e57c6a61526bf6fdc6c1234d4393a55bc54` to `2543f72e` and `1be733fe`. The preceding run retains its Windows C4200 build failure and cancelled Linux jobs; it is not credited as a pass.
 
-[Identity contract and limits](Native-object-identity). Formatting checks **2,515
-files**; current source-binding checks pass. Full parity and unrestricted play
+[Identity contract and limits](Native-object-identity). At this earlier checkpoint,
+formatting checks **2,515 files** and source-binding checks pass. Full parity and unrestricted play
 remain incomplete.
 
 ## Piston activation and moving geometry

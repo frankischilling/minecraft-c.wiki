@@ -7,17 +7,25 @@ Account authentication is excluded. The approved [native object identity
 startup](Native-object-identity) also permits concrete hashes and traversal order
 to differ from a JVM launch while preserving lazy hashing and collection rules.
 
-[Pistons](Pistons) now push a Stone through real moving Tiles, drawing, settled
-extension/retraction and ordinary save/reselection on monitor 2. The final
-scene passes **964 checks**, with **9,540 Furnace** and **1,016 dense-Chest**
-regression checks. Checked shutdown closes every game window.
+[Loaded Signs](Loaded-Signs) now draw their saved text through the ordinary
+World renderer. Eight monitor-2 profiles pass **7,895 checks** through real
+Timer/World/HUD frames, menu save, world reselection and checked window closure.
+Placement, the editor and complete Sign parity remain open.
 
-The final Windows suite passes **1,372 tests**. Linux sanitizer
-selections and the new Class-hash/collision controls also pass. Current hosted
-status and finite evidence are in [Build and tests](Build-and-tests#native-object-identity).
-All four hosted jobs pass for `4a550e57`: Windows **1,348**, GCC and Clang
-**1,407 tests each**, plus formatting. The checkout tree matches the published
-head. Sign drawing, unrestricted play, sustained save drift and measured
+Current monitor-2 [Piston](Pistons), [Furnace](Furnaces) and
+[dense-Chest](Chest-access) regressions pass **961 / 9,710 / 971 checks**.
+The complete Windows Release build and formatting of **2,528 files** pass.
+At `d572d6dc`, all **1,380 Windows tests pass serially in 1804.48 seconds**. All four jobs of [hosted run 44016329965](https://github.com/frankischilling/minecraft-c/actions/runs/44016329965) pass for
+`26e634d3`;
+[Build and tests](Build-and-tests#loaded-signs-and-formatted-unicode) records the
+current Sign, Unicode and sanitizer evidence.
+
+Earlier identity validation remains historical: the Windows suite at
+`2543f72e` passes **1,372 tests**, and all four hosted jobs for `4a550e57` pass
+Windows **1,348**, GCC and Clang **1,407 tests each**, plus formatting.
+Those checkout trees and tested revisions are recorded in
+[Build and tests](Build-and-tests#native-object-identity). They do not validate
+the later Sign increment. Unrestricted play, sustained save drift and measured
 gameplay FPS remain unfinished or unqualified.
 
 [MobSpawner gameplay](Spawner-ticks) now runs the real expired-delay factory,
@@ -31,8 +39,8 @@ At `c1edfca2`, the full Windows Release build and all 1,352 tests pass in 448.92
 GCC/Clang sanitizer selections and four monitor-2 gameplay processes also pass.
 Hosted results for `c1edfca2` are recorded in
 [Build and tests](Build-and-tests#expired-mobspawner-ticks). Unsupported named
-constructors, Sign drawing, original whole-frame
-equality, sustained play and FPS qualification remain open.
+constructors, original whole-frame equality, sustained play and FPS qualification
+remain open.
 
 [Native focus capture](Native-focus-trace) now distinguishes transient native
 handoff from the earlier unresolved SDL-owner mismatch. Fifty-five monitor-2
@@ -83,6 +91,7 @@ remain open.
 
 - [Startup and controls](Startup)
 - [Chest access](Chest-access)
+- [Loaded Signs](Loaded-Signs)
 - [Build and resource import](Build-and-tests)
 - [Combat and projectiles](Combat-and-projectiles)
 - [World simulation](World-simulation)
