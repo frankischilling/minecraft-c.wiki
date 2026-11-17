@@ -7,14 +7,31 @@ Account authentication is excluded. The approved [native object identity
 startup](Native-object-identity) also permits concrete hashes and traversal order
 to differ from a JVM launch while preserving lazy hashing and collection rules.
 
-[Loaded Signs](Loaded-Signs) now draw their saved text through the ordinary
-World renderer. Eight monitor-2 profiles pass **7,895 checks** through real
-Timer/World/HUD frames, menu save, world reselection and checked window closure.
-Placement, the editor and complete Sign parity remain open.
+[Signs](Loaded-Signs) now support ordinary Item placement, the four-line editor,
+live preview, Done, menu saving and world reselection. Two finite Windows
+monitor-2 runs each place and edit two Signs through real SDK input, then reload
+all eight text rows and close both windows. The
+[placement and editor contract](https://github.com/frankischilling/minecraft-c/blob/cf8cb269054eb1f908f6381f4ed5db7679a61f8e/docs/client/sign-editor.md)
+describes the input rules, retained calls and remaining limits.
 
-Current monitor-2 [Piston](Pistons), [Furnace](Furnaces) and
+At [`cf8cb269`](https://github.com/frankischilling/minecraft-c/blob/cf8cb269054eb1f908f6381f4ed5db7679a61f8e), the complete Windows Release build and all **1,387 tests**
+pass in 654 seconds, retaining the preceding 1,380 names and adding exactly
+seven tests without skips or unrun tests. GCC and Clang client builds and seven
+selected sanitizer tests also pass. The exact-head hosted matrix passes
+Windows 1,363 tests, GCC and Clang 1,422 each, and formatting of 2,546 files.
+Local Linux sweeps retain their separate configuration and timeout limits.
+[Build and tests](Build-and-tests#sign-placement-editor-and-save) records the
+separate captures and the status of
+[hosted run 44052551098](https://github.com/frankischilling/minecraft-c/actions/runs/44052551098).
+
+The earlier eight-profile loaded-Sign sweep remains a separate **7,895-check**
+result. Original caller observations cover finite fields, method sites and GL
+state; they establish no complete payload or pixel equality. Full parity,
+unrestricted play, sustained save drift and gameplay FPS remain unqualified.
+
+At the preceding `b30453b5` checkpoint, monitor-2 [Piston](Pistons), [Furnace](Furnaces) and
 [dense-Chest](Chest-access) regressions pass **961 / 9,710 / 971 checks**.
-The latest copy cursor reduces measured Integer dispersed/sparse costs by
+That copy cursor reduces measured Integer dispersed/sparse costs by
 **5.95% / 8.47%** versus the preceding implementation. Fontconfig defaults use
 the owned config, resolving the reproduced local leak. The complete Windows
 Release build and **1,380 tests** pass with four workers in 571.01 seconds.

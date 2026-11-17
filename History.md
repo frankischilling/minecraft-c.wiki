@@ -1,5 +1,50 @@
 # History
 
+## Sign placement and editor at cf8cb269
+
+[`cf8cb269`](https://github.com/frankischilling/minecraft-c/blob/cf8cb269054eb1f908f6381f4ed5db7679a61f8e) publishes ordinary VC placement, the client DC hook and the
+YC editor/preview/Done path. Two finite Windows monitor-2 captures each place
+and edit two Signs, save through the menu, reselect a new World/Player, preserve
+eight UTF-16 rows, retain five images and close both windows. The first reports
+1,833 checks over 118 frames; the post-push unchanged-code/current-wrapper run
+reports 2,013 over 134. The first capture's 219,994-check physical audit is not
+credited to the later run.
+
+The full Windows Release build and all 1,387 configured tests pass in 654
+seconds, keeping the prior 1,380 names plus seven additions with no skips or
+unrun tests. All 695 native products remain unchanged. GCC and Clang client
+builds and seven selected sanitizer tests pass. All four jobs in
+[run 44052551098](https://github.com/frankischilling/minecraft-c/actions/runs/44052551098),
+attempt 1, pass: Windows 1,363 tests, GCC/Clang 1,422 each and 2,546 formatted
+files. Local Linux sweeps retain their separate configuration and timeout limits. [Build and tests](Build-and-tests#sign-placement-editor-and-save)
+records the current status and separate evidence scopes.
+
+The native direct fixture has 25 returned draws and four terminal failures in
+five fresh processes. Original caller evidence uses 18 fresh VMs in healthy,
+captured-screen-Font-null and manager-Font-null cohorts. It does not pair whole
+native payloads or pixels. Ordinary Linux editor gameplay, unrestricted play,
+sustained save drift, FPS and complete parity remain unqualified.
+
+## Loaded Signs and Integer copy cursor at wiki 80e5f65
+
+This preceding wiki checkpoint qualified loaded standing/wall Signs but still
+described placement and the editor as open. Its eight monitor-2 profiles passed
+7,895 checks through ordinary World frames, save/reselection and checked closure.
+That historical statement does not describe the later `cf8cb269` editor scope.
+
+The following Home paragraph records the preceding runtime-cost checkpoint:
+
+Current monitor-2 [Piston](Pistons), [Furnace](Furnaces) and
+[dense-Chest](Chest-access) regressions pass **961 / 9,710 / 971 checks**.
+The latest copy cursor reduces measured Integer dispersed/sparse costs by
+**5.95% / 8.47%** versus the preceding implementation. Fontconfig defaults use
+the owned config, resolving the reproduced local leak. The complete Windows
+Release build and **1,380 tests** pass with four workers in 571.01 seconds.
+All four jobs of [hosted run 44025423327](https://github.com/frankischilling/minecraft-c/actions/runs/44025423327) pass for `b30453b5`:
+Windows **1,356**, GCC/Clang **1,415 each**, and formatting **2,528 files**.
+[Build and tests](Build-and-tests#integer-copy-cursor-and-fontconfig-ownership)
+records exact scopes and limits; no gameplay FPS gain is claimed.
+
 ## Recursive wake through World mutation
 
 Wiki checkpoint `76c5f82` recorded the preceding recursive head wake.

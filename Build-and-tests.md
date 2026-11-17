@@ -1,5 +1,89 @@
 # Build and tests
 
+## Sign placement, editor and save
+
+At [`cf8cb269`](https://github.com/frankischilling/minecraft-c/blob/cf8cb269054eb1f908f6381f4ed5db7679a61f8e), ordinary Sign use reaches VC placement, the client DC
+screen hook and the real YC editor. The
+[editor contract](https://github.com/frankischilling/minecraft-c/blob/cf8cb269054eb1f908f6381f4ed5db7679a61f8e/docs/client/sign-editor.md) and
+[loaded-Sign contract](https://github.com/frankischilling/minecraft-c/blob/cf8cb269054eb1f908f6381f4ed5db7679a61f8e/docs/world/signs.md) describe the behavior and
+finite evidence. The published increment contains 83 changed files, with 9,212
+insertions and 405 deletions.
+
+The full Windows Release build and all **1,387/1,387 tests pass in 654 seconds**.
+The test inventory retains exactly the preceding 1,380 names plus seven
+additions, with no skipped or unrun tests. All **695 native products** remain
+unchanged during the sweep.
+
+| Current local validation | Result and limit |
+| --- | --- |
+| Windows complete configured suite | 1,387/1,387 pass; 654 seconds. |
+| GCC client build and seven selected tests | Build passes; seven tests pass in 3.63 seconds with ASan, UBSan and leak detection. |
+| Clang client build and seven selected tests | Build passes; seven tests pass in 3.21 seconds with ASan, UBSan and leak detection. |
+| Full local Linux suites | GCC configured targets build. The 1,391-test Clang sweep has one 180-second Python storage-oracle timeout; its isolated 76-guard rerun passes in 173.74 seconds. No clean local full-sweep pass is recorded here. These local configurations exclude 31 hosted-baseline names and add the seven Sign names; they are separate from the 1,422-test hosted configuration. |
+
+<!-- CF8_HOSTED_STATUS_BEGIN -->
+[Hosted run 44052551098](https://github.com/frankischilling/minecraft-c/actions/runs/44052551098),
+attempt 1 for `cf8cb269054eb1f908f6381f4ed5db7679a61f8e`, passes all four jobs:
+**Windows 1,363/1,363 in 815.49 seconds**, **GCC 1,422/1,422 in 555.71 seconds**,
+**Clang 1,422/1,422 in 544.73 seconds**, and formatting of **2,546 files**.
+Each compiler retains every preceding test name and adds exactly seven. Raw
+API/log/checker/controller/lifecycle receipts and complete unique
+Start/completion joins pass, with no failed, skipped or unrun tests. The actual
+PR checkout `243cf264` has the published tree `f2187f3d`; full parent/head
+mode/blob inventories verify exactly 83 changed paths and 30 additions.
+Successful hosted jobs supply no JUnit XML. Local XML remains separate.
+<!-- CF8_HOSTED_STATUS_END -->
+
+The two ordinary Windows monitor-2 captures retain separate work counts:
+
+| Capture | Native checks | Frames | Returned editor frames | Strafe attempts |
+| --- | ---: | ---: | --- | ---: |
+| First qualified placement/editor capture | 1,833 | 118 | 31 and 15 | 4 |
+| Post-push capture, unchanged native code and current wrapper | 2,013 | 134 | 32 and 13 | 8 |
+
+Each uses two single-tap placements, actual SDK text/navigation and Done calls,
+ordinary menu saving and reselection, eight saved UTF-16 rows, five fresh images
+and checked window closure. The post-push source/helper/product brackets cover
+**2,425 inputs and 413 imported assets**, unchanged through that run. The
+**219,994-check independent physical audit belongs to the first capture**. It
+counts parser and consistency checks, not gameplay coverage, and is not credited
+to the post-push run. These captures do not form a timing or FPS comparison.
+
+Direct preview controls use five fresh native processes: 25 returned draws and
+four terminal failures. The original caller evidence uses 18 fresh VMs across
+healthy, captured-screen-Font-null and manager-Font-null cohorts, six per
+cohort. It retains finite field, method-site, public GL and active Font-buffer
+observations. The healthy original caller has 20 draw inputs; the native direct
+fixture has 25. Their complete active payloads and pixels are not paired.
+
+The native event control covers two queued Done calls and dependency-ordered
+retirement. Editor/dirty components report 663 CPU or 713 SDK checks on Windows;
+Linux has three passing core tests, 54 real-World dirty ownership checks and a
+711-check SDK run. These component results do not establish ordinary Linux
+editor gameplay.
+
+To run the CPU and dirty controls after building:
+
+```sh
+ctest --test-dir build -R '^client\.sign_screen_(cpu|dirty)$' --output-on-failure
+```
+
+The direct targets are `mc_test_source_sign_drawing`,
+`mc_test_source_sign_event_ownership` and `mc_test_sign_gameplay`. Device CTests
+require `MC_ENABLE_CLIENT_DISPLAY_TESTS` and
+`MC_APPLICATION_STARTUP_IMPORTED_RESOURCES`; ordinary Windows gameplay also
+requires `MC_ENABLE_CLIENT_SIGN_GAMEPLAY_TESTS`. The optional
+`client.sign_screen_sdk` takes the authored icon tree from
+`MC_SIGN_SCREEN_SDK_RESOURCES`. The pinned
+[commands and fixture requirements](https://github.com/frankischilling/minecraft-c/blob/cf8cb269054eb1f908f6381f4ed5db7679a61f8e/docs/client/sign-editor.md#running-the-controls)
+keep imported resources local.
+
+Mesa 26 full startup currently stops before the editor at an explicit
+unmeasured graphics-attribute requirement. An unexecuted transform-feedback-only
+observer revision provides no material, matrix or raster qualification. Full
+Linux gameplay, unrestricted play, sustained save drift, networking, FPS and
+complete parity remain open.
+
 ## Integer copy cursor and Fontconfig ownership
 
 At [`b30453b5`](https://github.com/frankischilling/minecraft-c/blob/b30453b5bf34efc44a8be82a52f5c936f0ac3719), the copy cursor caches capacity, scans bucket pointers
@@ -38,7 +122,7 @@ bindings, controller mirrors and lifecycle checks pass. Merge checkout
 the direct parent `26e634d3` and exact twelve-file delta. Successful hosted jobs
 publish no JUnit XML; local XML is not credited as hosted evidence.
 
-Native Sign placement/editor work is isolated and unpublished. Full parity,
+At that checkpoint, native Sign placement/editor work was isolated and unpublished. Full parity,
 unrestricted play, sustained save drift and gameplay FPS remain unqualified.
 
 ## Loaded Signs and formatted Unicode
@@ -73,7 +157,7 @@ comparison.
 
 [Hosted run 44016329965](https://github.com/frankischilling/minecraft-c/actions/runs/44016329965), attempt 1, passes all four jobs for `26e634d33f95e552936d40f3ec14f2d9183a9417`: **Windows 1,356/1,356 in 598.97 seconds**, **GCC 1,415/1,415 in 550.24 seconds**, **Clang 1,415/1,415 in 546.52 seconds**, and formatting of **2,528 files**. All preceding test names remain plus exactly eight additions, with complete unique ordinals/IDs/names and Start/completion joins and no skips or unrun tests. Source bindings, controller mirrors and lifecycle checks pass. The actual merge checkout `8a0568bf` has the same tree as the published head; independent API records verify the corrective head → `d572d6dc` → `4a550e57` lineage and the eight-file test/provenance/docs delta. Successful hosted jobs do not publish JUnit XML; no local XML is credited as hosted evidence.
 The hosted `4a550e57` results below belong to the preceding identity checkpoint.
-Placement, editing, full parity, sustained play and gameplay FPS remain open.
+Placement and editing were outside that earlier checkpoint; full parity, sustained play and gameplay FPS remain open.
 The [main repository record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/signs.md)
 preserves the exact scopes and earlier failed observer/reader attempts.
 
