@@ -18,6 +18,11 @@ They do not establish whole-JVM startup history, arbitrary concurrent mutation,
 complete game parity or an FPS result. The current Integer microbenchmark also
 retains an unresolved dispersed-operation regression.
 
-[Full contract, source joins and evidence](https://github.com/frankischilling/minecraft-c/blob/2543f72edc15935a06ee47aeeaeb3b9e141fd555/docs/reference/object-identity.md).
-[Approved startup decision](https://github.com/frankischilling/minecraft-c/blob/2543f72edc15935a06ee47aeeaeb3b9e141fd555/docs/adr/0001-native-object-identity-profile.md).
+[Full contract, source joins and evidence](https://github.com/frankischilling/minecraft-c/blob/4a550e57c6a61526bf6fdc6c1234d4393a55bc54/docs/reference/object-identity.md).
+[Approved startup decision](https://github.com/frankischilling/minecraft-c/blob/4a550e57c6a61526bf6fdc6c1234d4393a55bc54/docs/adr/0001-native-object-identity-profile.md).
 [Test results](Build-and-tests#native-object-identity).
+
+The snapshot flexible-array declaration uses the same local MSVC C4200 guard
+as other owners. Its layout and non-diagnostic C stay unchanged. The current
+hosted compiler check and its failed predecessor remain separate in
+[Build and tests](Build-and-tests#native-object-identity).
