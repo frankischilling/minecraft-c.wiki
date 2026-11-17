@@ -15,8 +15,10 @@ regression checks. Checked shutdown closes every game window.
 The final Windows suite passes **1,372 tests**. Linux sanitizer
 selections and the new Class-hash/collision controls also pass. Current hosted
 status and finite evidence are in [Build and tests](Build-and-tests#native-object-identity).
-Sign drawing, unrestricted play, sustained save drift and measured gameplay FPS
-remain unfinished or unqualified.
+All four hosted jobs pass for `4a550e57`: Windows **1,348**, GCC and Clang
+**1,407 tests each**, plus formatting. The checkout tree matches the published
+head. Sign drawing, unrestricted play, sustained save drift and measured
+gameplay FPS remain unfinished or unqualified.
 
 [MobSpawner gameplay](Spawner-ticks) now runs the real expired-delay factory,
 population cap, Pig eligibility, publication, smoke/flame and Living explode
