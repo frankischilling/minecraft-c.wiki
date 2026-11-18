@@ -1,5 +1,13 @@
 # World simulation
 
+## Chunk renderer ownership and Block lookup
+
+Culling and dirty-list reads use the Chunk renderer's fixed native owner.
+In the authored Far scene at 854×480, median FPS rose from 1.36 to 29.47
+across six DISPLAY2 runs. The fixed 5,408-renderer culling workload
+fell from 114.15 to 0.0285 ms at the median. The same change reduces
+ready Registry lookups during Chunk compilation. [Measurements](https://github.com/frankischilling/minecraft-c/blob/a12cdaf3b69e857f6465ca481023001e4b7ec5db/docs/performance/chunk-rendering.md#chunk-renderer-ownership-and-block-lookup)
+
 ## Missing World receiver after a height callback
 
 A range callback can clear the Chunk's World binding during height repair.
