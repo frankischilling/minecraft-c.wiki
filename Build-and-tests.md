@@ -1,5 +1,12 @@
 # Build and tests
 
+## Population fixture path checks
+
+Four local fixture suites kept all 76 tests and ran faster in paired Windows
+runs. Persistence fell from 37.51 to 29.92 seconds and natural population
+from 24.78 to 9.22 seconds. Differential coverage compares 5,484 strings per
+reader against the previous path rules. [Suite timings](https://github.com/frankischilling/minecraft-c/blob/df880b3bb78ce1cc6efb800f7897593381575a20/docs/testing.md#population-fixture-path-checks)
+
 ## Spring and reader measurements
 
 The fixed spring fell from 296.95 to 140.15 ms on the client. In the

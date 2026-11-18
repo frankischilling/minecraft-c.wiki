@@ -1,5 +1,15 @@
 # World simulation
 
+## Frustum culling and display-list capacity
+
+Median profiled culling time fell from 0.866 to 0.824 ms in two moving
+DISPLAY2 pairs. The native test compares 5,824 inputs with the previous
+ordered corner walk. [Culling results](https://github.com/frankischilling/minecraft-c/blob/df880b3bb78ce1cc6efb800f7897593381575a20/docs/client/renderer-frames.md#frustum-corner-evaluation)
+
+The expanded display-list budget let the 30-second route complete 600 World
+ticks and save. Independent readback verified 36 Chunks generated during play.+Longer runs reached failures in the Player environment tick and Skeleton
+Arrow publication. [Moving and save results](https://github.com/frankischilling/minecraft-c/blob/df880b3bb78ce1cc6efb800f7897593381575a20/docs/client/renderer-frames.md#display-list-capacity-during-movement)
+
 ## Registry reads and wrapped render neighbors
 
 The renderer reuses its Registry success record during ambient occlusion.
