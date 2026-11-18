@@ -1,5 +1,17 @@
 # Build and tests
 
+## Active Chunk random ticks
+
+The candidate index and ready-registry path reduced median random-tick time
+from 3.545 to 3.415 ms on air and from 3.581 to 3.404 ms on stone. All 15
+World controls matched, including the forced scan fallback. Four focused
+Windows tests and six Linux sanitizer tests passed.
+
+Eight matched `DISPLAY2` runs gave mixed frame results. Median FPS increased
+from 42.98 to 44.06 while median run p95 rose from 40.06 to 41.80 ms. Two
+baseline runs lost foreground in the repeat cohort and invalidated it.
+[Measurements and scope](https://github.com/frankischilling/minecraft-c/blob/c4153f33c151e6f377986c9cfb05346830fe0fd7/docs/performance/world-queries.md#active-chunk-indexing-and-registry-reads).
+
 ## Chunk lighting query measurements
 
 The fixed-input follow-up passed six native runs on `DISPLAY2`. In the same
