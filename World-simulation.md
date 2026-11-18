@@ -1,5 +1,12 @@
 # World simulation
 
+## Far render distance Chunk capacity
+
+The graphical client's Provider and SaveHandler now allow 1,024 loaded or
+reserved Chunks. In a stationary Far scene on DISPLAY2, three older runs
+stopped at 512 entries. All four patched runs completed 200 timed World
+ticks and held 517–518 entries. [Far measurements](https://github.com/frankischilling/minecraft-c/blob/3a0c5af02114e647e77c9597679e828f275266a7/docs/client/world-renderer.md#loaded-chunks-at-far-distance)
+
 ## Collision reads during Mob travel
 
 The collision-box scan reuses its private diagnostic frame for Block reads.
