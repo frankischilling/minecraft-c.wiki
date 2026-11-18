@@ -1,5 +1,13 @@
 # World simulation
 
+## Live opacity and emission reads
+
+Lighting and Chunk setters read live Block arrays when the Registry is
+ready and idle. The fixed 499-region drain median fell from 2.57 to
+2.46 ms, with matching checked state and failure reports. Median FPS
+rose in both DISPLAY2 comparisons, and p99 frame time also rose.
+[Measurements](https://github.com/frankischilling/minecraft-c/blob/78815f42a4970ff6a444c2000c364dd1d05b712e/docs/performance/world-queries.md#live-opacity-and-emission-reads)
+
 ## Acquisition diagnostics in saved-light queries
 
 World queries reserve only the acquisition fields they can report.
