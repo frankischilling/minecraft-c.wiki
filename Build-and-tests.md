@@ -1,5 +1,18 @@
 # Build and tests
 
+## Spring and reader measurements
+
+The fixed spring fell from 296.95 to 140.15 ms on the client. In the
+DISPLAY2 trace, a natural spring with 37,441 material queries fell from
+119.86 to 36.19 ms. Whole-frame FPS fell in both cohorts and p99 moved in
+opposite directions. Nineteen focused tests passed on each platform.
+[Spring measurements](https://github.com/frankischilling/minecraft-c/blob/6466c544740c39e34f1398346a0cdc3ac28c8fc6/docs/performance/provider-cache-scopes.md#spring-fluid-diagnostics).
+
+The Flint and Steel reader reused serialized fixtures and cut the Windows
+median from 27.27 to 10.58 seconds. All 104 valid streams stayed byte-identical.
+All ten test groups passed on Windows and Linux in both Python modes.
+[Reader checks](https://github.com/frankischilling/minecraft-c/blob/458c7cf7a995f499cdb64c8729dc7701871c0c8a/docs/testing.md#flint-and-steel-use).
+
 ## Ore placement timing
 
 In 32 fixed-work Windows processes, both diagnostic changes together cut

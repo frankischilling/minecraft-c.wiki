@@ -1,5 +1,17 @@
 # World simulation
 
+## Spring fluid reads
+
+Fluid material queries allocate their diagnostic workspace before the read
+and initialize it on failure. The fixed spring workload ran 53% faster.
+Matched natural spring ticks with at least 500 material queries took less
+time in all 13 cases.
+
+In a separate resident diagnostic, a flat authored World kept 361 Chunks
+loaded with zero generation, population or mesh compilation during the
+capture. It averaged 295 FPS at 854×480 in that scene.
+[Measurements and scope](https://github.com/frankischilling/minecraft-c/blob/6466c544740c39e34f1398346a0cdc3ac28c8fc6/docs/performance/provider-cache-scopes.md#spring-fluid-diagnostics).
+
 ## Ore placement and lighting diagnostics
 
 Ordinary height and light submission use Chunk acquisition diagnostics on
