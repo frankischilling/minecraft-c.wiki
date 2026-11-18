@@ -1,5 +1,16 @@
 # Build and tests
 
+## Chunk presence during population
+
+Forty-eight Windows processes measured the same scoped presence workload. At
+256 resident entries, a sample of 65,536 checks with a 75% hit rate fell from
+5.824 to 2.884 ms at depth one. Ten focused tests passed on each host. Linux
+ran with Clang, ASan, UBSan and leak detection.
+
+All six final `DISPLAY2` runs qualified. In this scene, median run p95 fell
+from 72.12 to 61.23 ms and median run p99 rose from 129.92 to 139.41 ms.
+One pair lost FPS. [Measurements and scope](https://github.com/frankischilling/minecraft-c/blob/6a6259419be4a009bdcf172a17cbfb83879371a4/docs/performance/provider-cache-scopes.md#chunk-presence-during-population).
+
 ## Active Chunk random ticks
 
 The candidate index and ready-registry path reduced median random-tick time

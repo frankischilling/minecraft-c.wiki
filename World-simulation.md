@@ -1,5 +1,16 @@
 # World simulation
 
+## Population and random-tick stalls
+
+Windows frame traces show that a sampled Block near the active Chunk boundary
+can trigger neighboring Chunk population. Two population calls took about
+201 ms in one 230 ms frame. Ore placement took about 21 ms per populated Chunk
+at the median. Spring updates occasionally took much longer.
+
+During population, the owned cache can check presence using an ordinal hint
+if the current key still matches. Stale hints and misses use the live map.
+The eight-entry cases retain linear lookup. [Measurements and scope](https://github.com/frankischilling/minecraft-c/blob/6a6259419be4a009bdcf172a17cbfb83879371a4/docs/performance/provider-cache-scopes.md#chunk-presence-during-population).
+
 ## Sapling and Tall Grass wake neighbors
 
 [Retained plant neighbors](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/plants.md#owned-sapling-and-tall-grass-neighbors-during-player-wake)
