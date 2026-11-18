@@ -1,5 +1,14 @@
 # World simulation
 
+## Saved light and Store leases
+
+World queries use one Store lookup to resolve and lease a Chunk. Saved-light
+reads also reuse their Chunk coordinates and packed cell index. The fixed
+499-region drain fell from 9.30 to 8.28 ms at the median, with matching light,
+queue and failure records. Instrumented DISPLAY2 runs measured less time per
+saved-light read. Median FPS fell in the uninstrumented comparison.
+[Measurements and scope](https://github.com/frankischilling/minecraft-c/blob/a975332af2b27689247ce1f374aa2fe4b0e3cb4c/docs/performance/world-queries.md#saved-light-and-store-leases)
+
 ## Generic resident Chunk lookups
 
 A provider that exposes its live cache still validates every cache and pending
