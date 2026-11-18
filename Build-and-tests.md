@@ -1,5 +1,17 @@
 # Build and tests
 
+## Chunk lighting query measurements
+
+Two fixed-work Windows comparisons measured 42 samples per build and query.
+Median brightness query time fell by 42–56% and minimum-brightness query time
+fell by 41–43%. Material-query medians rose and several other getters varied
+between runs. All 24 benchmark processes passed their state and ownership checks.
+
+Four of six frame runs lost the fixed camera pose, invalidating the FPS
+comparison. A separate save/reselection scenario passed 1,775 checks across 49
+frames on `DISPLAY2`. The focused Windows and Linux selections passed 11 and
+eight tests, respectively. [Measurements and reproduction](https://github.com/frankischilling/minecraft-c/blob/02c285e92284c2e130050e858f4cbf3b4331ab78/docs/performance/chunk-rendering.md#packed-light-and-registry-lookups).
+
 ## Loaded, unpowered Dispensers
 
 Revision: `d770aa916b7903b7f514db1cae83adbb5cda326a`.
