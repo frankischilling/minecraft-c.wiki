@@ -1,5 +1,15 @@
 # World simulation
 
+## Heightmap reads during Block updates
+
+Block updates read the Chunk fields they need and scan the checked
+heightmap when recomputing the minimum. The fixed client oak median fell
+from 1.54 to 1.17 ms with matching placement receipts. All 14
+count-matched DISPLAY2 trees were faster, including the 1,159-write
+tree at 6.33 to 3.46 ms. With both tree changes, median FPS fell from
+53.21 to 50.40 and median p99 frame time fell from 55.52 to 54.18 ms.
+[Measurements](https://github.com/frankischilling/minecraft-c/blob/027266191db3ce694f514bb5d0556ea3af8b737d/docs/performance/provider-cache-scopes.md#heightmap-reads-during-block-updates)
+
 ## Tree placement diagnostics
 
 Tree placements keep full quiet setter diagnostics for failed writes.
