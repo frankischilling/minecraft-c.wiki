@@ -1,5 +1,11 @@
 # World simulation
 
+## Environment diagnostics
+
+The active Entity tick reuses its diagnostic storage for liquid scans, stored
+water, and relative movement. Heavy-cave median FPS changed from
+52.35 to 54.96 on DISPLAY2. [Measurements and failure coverage](https://github.com/frankischilling/minecraft-c/blob/3052e08eddcc19daeedac357030fb94a7e67a025/docs/entity/environment.md#reusing-diagnostic-storage-in-the-active-tick)
+
 ## Movement diagnostics
 
 Living travel reuses its private diagnostic frame for movement. Heavy-cave
