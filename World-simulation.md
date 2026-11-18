@@ -1,5 +1,15 @@
 # World simulation
 
+## Generic resident Chunk lookups
+
+A provider that exposes its live cache still validates every cache and pending
+entry on GET. A resident hit now returns without setting up a callback frame.
+At 64 resident Chunks, 65,536 lookups fell from 46 to 25 ms. The fixed client
+spring fell from 227 to 102 ms, and the next lighting drain fell from 88 to
+37 ms with matching light data and queue order. The ordinary DISPLAY2 scene
+retained its owned index in two diagnostic runs and never took the shortcut.
+[Measurements and scope](https://github.com/frankischilling/minecraft-c/blob/591a017949b151461f14d59bfd853107b2908abb/docs/performance/provider-cache-scopes.md#generic-resident-chunk-lookups)
+
 ## Registry lookups in spring route searches
 
 Fluid predicates keep reading the live Block cells in order. Their Registry
