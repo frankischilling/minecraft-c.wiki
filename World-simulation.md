@@ -1,5 +1,12 @@
 # World simulation
 
+## List replay and stored-water queries
+
+Display reuses unchanged GPU state within one list invocation. Stored-water
+queries build the requested diagnostic once. The combined Windows builds
+measured 32.73 → 35.38 median FPS in the heavy cave and 59.15 → 59.41 in the lighter cave.
+[Frame measurements](https://github.com/frankischilling/minecraft-c/blob/0fa8a0d9485f5a5ab68441a61e76e11c9050cd81/docs/client/world-renderer.md#display-list-draw-cost) · [World tick measurements](https://github.com/frankischilling/minecraft-c/blob/0fa8a0d9485f5a5ab68441a61e76e11c9050cd81/docs/entity/environment.md#stored-water-queries-during-a-world-tick)
+
 ## Recorded vertex cache
 
 Display retains converted vertices for eligible unlit recorded draws in a
