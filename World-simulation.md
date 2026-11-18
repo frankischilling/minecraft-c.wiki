@@ -1,5 +1,17 @@
 # World simulation
 
+## Chunk-cache diagnostics and setter field reads
+
+Chunk-cache getters use smaller working diagnostics. All six fixed
+queries were faster across eight paired runs, with matching checked
+state. The largest count-matched Chunk compile group fell from 7.59
+to 7.17 ms. [Renderer measurements](https://github.com/frankischilling/minecraft-c/blob/89e9f7ccaac73ab8ef961358dae5403d5631bf97/docs/performance/chunk-rendering.md#working-diagnostics-in-chunk-cache-getters)
+
+Chunk setters read live fields at the original use points. Eight of nine
+matched trees were faster, and the largest tree made 7,477 full Chunk
+view reads, down from 17,467. The combined DISPLAY2 runs had lower
+median FPS and lower median p99 frame time. [Setter measurements](https://github.com/frankischilling/minecraft-c/blob/89e9f7ccaac73ab8ef961358dae5403d5631bf97/docs/performance/provider-cache-scopes.md#live-field-reads-in-chunk-setters)
+
 ## Heightmap reads during Block updates
 
 Block updates read the Chunk fields they need and scan the checked
