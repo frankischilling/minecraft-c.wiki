@@ -1,5 +1,13 @@
 # World simulation
 
+## Named Block reads during population and lighting
+
+Ore, clay and World light queries read the reached slot directly once
+the Registry is ready. All eight fixed Grass pairs improved, from
+1,001.20 to 901.16 ns per call at the median. The live ore gains were
+smaller. In six DISPLAY2 runs, median FPS rose from 52.30 to 54.59 and
+median p99 frame time fell from 52.18 to 41.23 ms. [Measurements](https://github.com/frankischilling/minecraft-c/blob/79fa3979421ddf53c94051998087e80bac60fc14/docs/performance/provider-cache-scopes.md#named-block-reads-during-population-and-lighting)
+
 ## Opacity reads during Chunk finishing
 
 Chunk finishing captures Block opacity before reading the Block byte.
