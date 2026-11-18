@@ -1,5 +1,20 @@
 # World simulation
 
+## Frustum diagnostics during rendering
+
+Chunk and Entity drawing request frustum diagnostics only on failure.
+Entity drawing also reads the bounds directly from the retained actor.
+In 12 paired Windows CPU runs, the steady camera went from 66.06 to
+43.64 ms, and the sweeping camera from 239.05 to 76.14 ms. WSL2 pairs
+reduced the medians by 33.1% and 64.6%. Visibility checksums and traversal
+counts matched on both hosts.
+
+Four focused Windows tests passed. Frustum, culling, and RenderGlobal
+access also passed under WSL2 sanitizers. The WSL2 World-frame test
+reproduced the baseline color-material failure. The CPU measurements
+cover Chunk culling only.
+[Raw pairs and validation scope](https://github.com/frankischilling/minecraft-c/blob/a06abd38a04aaeb2fb41e0f62598360c01eb3ea9/docs/client/renderer-frames.md#frustum-diagnostics-during-rendering)
+
 ## Vertex cache eviction under pressure
 
 The Display caches the oldest occupied vertex slot in each group of 64.
