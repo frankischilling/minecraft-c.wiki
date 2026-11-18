@@ -1,5 +1,19 @@
 # World simulation
 
+## Vertex cache eviction under pressure
+
+The Display caches the oldest occupied vertex slot in each group of 64.
+Across 12 paired WSL2 CPU runs, the eviction-heavy workload fell from
+177.65 to 10.95 ms, and the mixed workload fell from 186.37 to 38.82 ms.
+Eviction order and final cache checksums matched. The hit-only workload
+cost about 0.39 ns more per hit.
+
+Six Windows renderer CTests passed, including actual OpenGL draw and
+readback. The separate eviction controls passed under GCC address and
+undefined-behavior sanitizers on WSL2. Gameplay FPS remains unmeasured for
+this change.
+[Paired samples and test scope](https://github.com/frankischilling/minecraft-c/blob/fc7a5245d6b7956c0fd3fe1567956bccc8ad7a62/docs/client/world-renderer.md#vertex-cache-evictions)
+
 ## Integer-set CPU cost
 
 Insertion checks for duplicates and finds the end of a list bucket in one
