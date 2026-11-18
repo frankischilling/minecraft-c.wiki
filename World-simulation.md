@@ -1,5 +1,15 @@
 # World simulation
 
+## Arrow publication and GPU vertex cache
+
+A new Arrow can complete the RenderGlobal notification during World publication.
+Windows and Linux controls check its World and Chunk list entries and the life
+of its independent World binding. [Arrow publication](https://github.com/frankischilling/minecraft-c/blob/bc1e63e05839d986991205a9595f35a667e01721/docs/entity/skeleton-firing.md#arrow-publication-to-renderglobal)
+
+A 64 MiB GPU vertex cache reduced late-route evictions from 108,095 to 359 in
+one profiled pair. Median p99 in the two ordinary DISPLAY2 pairs fell from
+47.59 to 44.27 ms. [Measurements and scope](https://github.com/frankischilling/minecraft-c/blob/bc1e63e05839d986991205a9595f35a667e01721/docs/client/renderer-frames.md#gpu-vertex-cache-during-movement)
+
 ## Frustum culling and display-list capacity
 
 Median profiled culling time fell from 0.866 to 0.824 ms in two moving
