@@ -1,5 +1,13 @@
 # World simulation
 
+## Collision reads during Mob travel
+
+The collision-box scan reuses its private diagnostic frame for Block reads.
+Median World entity tick time fell from 3.399 to 3.213 ms with eight fixed
+Zombies and from 26.232 to 24.567 ms with 64. The Far dusk scene had large
+differences in naturally spawned Mob work, and its measured median FPS fell
+from 25.58 to 17.86 in six runs. [Measurements](https://github.com/frankischilling/minecraft-c/blob/3aa26718bbc53e30d5f5bb893ba003124e36bc45/docs/performance/mob-tick-diagnostics.md#collision-reads-during-mob-travel)
+
 ## Sky-change dirty marking
 
 The sky-change callback checks the fixed Chunk renderer owner directly.
