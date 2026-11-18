@@ -1,5 +1,17 @@
 # World simulation
 
+## Chunk generation and ore placement
+
+Terrain generation reads the live Registry slots directly when the Registry
+is ready. Two DISPLAY2 pairs reduced total generation time from 209.58 to
+132.35 ms across 42 Chunks with matching live Block, metadata, light and
+height bytes. [Generation evidence](https://github.com/frankischilling/minecraft-c/blob/a51af0e059f45a60ec279060b712c1b2a856aab2/docs/world/chunk-provider-generation.md#generation-cost-on-the-retained-save)
+
+Ore and clay reuse their placement diagnostic. In the paired combined
+traces, the longest matched random-block tick fell from 191.02 to
+161.43 ms. The first 38 World ticks matched across all four runs.
+[Population evidence](https://github.com/frankischilling/minecraft-c/blob/a51af0e059f45a60ec279060b712c1b2a856aab2/docs/performance/provider-cache-scopes.md#ore-and-clay-setter-storage)
+
 ## Held vectors in fluid scans and sight rays
 
 Fluid scans and sight rays release attached pooled vectors directly when
