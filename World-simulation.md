@@ -1,5 +1,12 @@
 # World simulation
 
+## Sky-change dirty marking
+
+The sky-change callback checks the fixed Chunk renderer owner directly.
+In four Far dusk traces, the same sky change took 122.54–131.66 ms before
+and 0.095–0.133 ms after. The native controls check dirty-list order and
+the retained prefix at a foreign renderer. [Measurements](https://github.com/frankischilling/minecraft-c/blob/edd355cdca486df065fb363577bdcc557c674908/docs/performance/chunk-rendering.md#sky-change-dirty-marking)
+
 ## Chunk renderer ownership and Block lookup
 
 Culling and dirty-list reads use the Chunk renderer's fixed native owner.
