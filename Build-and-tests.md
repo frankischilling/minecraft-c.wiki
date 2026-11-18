@@ -2,6 +2,12 @@
 
 ## Chunk lighting query measurements
 
+The fixed-input follow-up passed six native runs on `DISPLAY2`. In the same
+Tiny sky scene, median FPS rose from 24.03 to 26.89 and median run p95 fell from
+108.40 to 83.61 ms. One baseline run lost foreground during a second cohort,
+which invalidated that comparison. All eight cameras in that cohort stayed
+fixed. [Frame benchmark and results](https://github.com/frankischilling/minecraft-c/blob/33c505100daf87c7022f05024434df99177a0933/docs/performance/client-frame-baseline.md#fixed-input-observer).
+
 Two fixed-work Windows comparisons measured 42 samples per build and query.
 Median brightness query time fell by 42–56% and minimum-brightness query time
 fell by 41–43%. Material-query medians rose and several other getters varied
