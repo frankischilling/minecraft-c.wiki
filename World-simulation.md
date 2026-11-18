@@ -1,5 +1,12 @@
 # World simulation
 
+## Wrapped Block render coordinates
+
+Lighting and face checks reuse wrapped Block coordinates inside each render.
+The same 1,026 meshes compiled 4.8% faster on DISPLAY2. In the separate
+uninstrumented runs, the dirty queue fell further while moving FPS went
+from 67.12 to 65.98. [Measurements and replay coverage](https://github.com/frankischilling/minecraft-c/blob/a413910e101d9b75876f04488183a360c5d343ee/docs/performance/chunk-rendering.md#wrapped-block-render-coordinates)
+
 ## Bounds retirement during renderer moves
 
 Moved chunk renderers release their old Bounds through a direct ownership
