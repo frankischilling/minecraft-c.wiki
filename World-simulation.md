@@ -1,5 +1,11 @@
 # World simulation
 
+## Loaded-area and dry-weather checks
+
+Material scanning and burning share one loaded-area check. Ordinary material
+scans and dry-weather checks do less diagnostic work. Heavy-cave
+FPS measured 55.51 → 55.34 on DISPLAY2. [Measurements and controls](https://github.com/frankischilling/minecraft-c/blob/2ef7d2f80a96ae9d55a3e5e9a10f781407cc8a76/docs/world/material-movement.md#loaded-area-and-dry-weather-checks)
+
 ## Environment diagnostics
 
 The active Entity tick reuses its diagnostic storage for liquid scans, stored
