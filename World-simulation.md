@@ -1,5 +1,12 @@
 # World simulation
 
+## Living action diagnostic cost
+
+Living action and travel reuse their initialized diagnostics. In the pinned
+64-Zombie workload, median World entity tick time fell from 23.48 to 20.85 ms.
+On DISPLAY2 the heavy Far cave rose from 24.28 to 26.91 median FPS, with
+16,342 matching dispatches over the shared timed ticks. [Measurements](https://github.com/frankischilling/minecraft-c/blob/139f17b340dec9704cfd87c0398620acf9e4b070/docs/performance/mob-tick-diagnostics.md#living-action-diagnostics-after-bounds-indexing)
+
 ## Bounds ownership in collision and clipping
 
 An address index tracks live Bounds owners, including detached held Bounds.
