@@ -1,5 +1,14 @@
 # World simulation
 
+## Scheduled diagnostics in Falling Block and fluid hooks
+
+Falling Block and fluid calls give the World scheduler their existing
+diagnostic storage. In two matched DISPLAY2 pairs, median sampled Gravel
+addition fell from 55.41 to 28.91 ms, and the longest matched random-block
+tick fell from 163.15 to 151.96 ms. Each pair matched 160 World ticks and
+all 42 or 44 live Chunk digests.
+[Scheduling and measurements](https://github.com/frankischilling/minecraft-c/blob/ac1f036d3390fc91229af7e74053dc1aac2b9b56/docs/performance/provider-cache-scopes.md#falling-block-and-fluid-schedule-diagnostics)
+
 ## Chunk generation and ore placement
 
 Terrain generation reads the live Registry slots directly when the Registry
