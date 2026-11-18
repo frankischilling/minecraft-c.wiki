@@ -1,5 +1,11 @@
 # World simulation
 
+## Material scan diagnostics
+
+Ordinary material scans reuse private diagnostics while keeping the original
+Block reads and scan order. Heavy-cave lava-query time fell from 6.60
+to 2.55 ms per World tick. [Measurements and failure coverage](https://github.com/frankischilling/minecraft-c/blob/87d1331e6bc2dcc4c0530b5cdd2684a0ff14e181/docs/world/material-movement.md#scan-diagnostics-and-tick-cost)
+
 ## List replay and stored-water queries
 
 Display reuses unchanged GPU state within one list invocation. Stored-water
