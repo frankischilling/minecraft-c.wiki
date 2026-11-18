@@ -1,5 +1,14 @@
 # Build and tests
 
+## Region writer fixture checks
+
+The checker validates numeric types and compares the padding and other bytes
+outside each write. Median Windows time for the same 35 tests fell from
+28.925 to 22.804 seconds across three pairs. Both Windows region writer CTests
+passed after adding two regression controls. All 37 tests also passed with
+optimized Python on WSL.
+[Paired timings and coverage](https://github.com/frankischilling/minecraft-c/blob/5baa96b03448b098e29d12d1868ba2205b4ee9b1/docs/performance/reference-readers.md#region-writer-fixture-validation)
+
 ## Population fixture path checks
 
 Four local fixture suites kept all 76 tests and ran faster in paired Windows
