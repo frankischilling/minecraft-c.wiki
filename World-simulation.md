@@ -1,5 +1,12 @@
 # World simulation
 
+## Registry reads in the Block renderer
+
+The renderer checks the ready Registry and reads live Block statics.
+All eight fixed-work pairs matched the checked output, and the largest
+count-matched Chunk compile fell from 10.25 to 8.79 ms. The two DISPLAY2
+frame comparisons moved in opposite directions. [Measurements](https://github.com/frankischilling/minecraft-c/blob/598cb2d0f43198fd890b6144fd2681e72caa965c/docs/performance/chunk-rendering.md#registry-reads-in-the-block-renderer)
+
 ## Live opacity and emission reads
 
 Lighting and Chunk setters read live Block arrays when the Registry is
