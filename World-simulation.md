@@ -1,5 +1,13 @@
 # World simulation
 
+## Held vectors in fluid scans and sight rays
+
+Fluid scans and sight rays release attached pooled vectors directly when
+the caller already holds them. Two DISPLAY2 pairs on the retained save
+raised median FPS from 12.74 to 21.59. The 165 common World ticks
+matched Player motion, scheduling and 17,162 Entity dispatches.
+[Measurements and ownership](https://github.com/frankischilling/minecraft-c/blob/f3c7883e92669b7661cec32c55213f1a639e5bb5/docs/world/material-movement.md#releasing-held-vectors)
+
 ## Watcher reads and retained-save profile
 
 The Watcher Byte getter publishes requested diagnostics directly. Isolated
