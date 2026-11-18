@@ -1,5 +1,14 @@
 # World simulation
 
+## Mutation diagnostics during ore placement
+
+The shared mutation initializer copies a canonical record with all nested
+sentinels. Across four populated Chunks, median client ore placement fell
+from 126.33 to 103.41 ms with byte-identical native reports. Two DISPLAY2
+groups had lower median p95 and p99 frame times. Median FPS was nearly flat
+in the first group and rose in the repeat.
+[Measurements and scope](https://github.com/frankischilling/minecraft-c/blob/a9e9a93b62e0820f3bd0f7bc652054acf8d984cf/docs/performance/provider-cache-scopes.md#mutation-diagnostic-initialization)
+
 ## Spring fluid reads
 
 Fluid material queries allocate their diagnostic workspace before the read
