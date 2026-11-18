@@ -1,5 +1,15 @@
 # World simulation
 
+## Integer-set CPU cost
+
+Insertion checks for duplicates and finds the end of a list bucket in one
+pass. Empty-set first and clear calls skip the bucket table. In 12 matched
+Linux pairs, median CPU time fell 2.67% for dispersed operations, 1.63% for
+collision trees, and 0.96% for sparse order copies. Every operation count and
+checksum matched. These timings cover fixed set workloads. Gameplay FPS
+remains unmeasured for this change.
+[Paired timings and native checks](https://github.com/frankischilling/minecraft-c/blob/2124f34e4228dd0841f965df810ecb19f8699020/docs/performance/integer-sets.md#insertion-and-empty-tables)
+
 ## Lighting replay and diagnostic costs
 
 Two DISPLAY2 runs started with skylight 6 at the same Tall Grass cell. A
