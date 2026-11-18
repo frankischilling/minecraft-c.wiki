@@ -1,5 +1,14 @@
 # World simulation
 
+## Height and light diagnostics in Chunk mutations
+
+Chunk mutations now write diagnostics only on failure for neighboring height
+reads and light submissions. Presence and Chunk lookup still run in order.
+The fixed height workload fell from 805 to 727 ms and repeated light merges
+fell from 973 to 948 ms, each across three million calls. Median FPS rose in
+both DISPLAY2 groups, and p99 fell in the first and rose slightly in the repeat.
+[Measurements and scope](https://github.com/frankischilling/minecraft-c/blob/a765b6ec15c1cdf69b8403b1c6fbc6bc866f774b/docs/performance/provider-cache-scopes.md#height-and-light-diagnostics-in-chunk-mutations)
+
 ## Light queue merges during ore placement
 
 The World validates the light list before a newest-first scan of up to five
