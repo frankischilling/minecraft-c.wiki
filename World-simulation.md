@@ -1,5 +1,18 @@
 # World simulation
 
+## Lighting replay and diagnostic costs
+
+Two DISPLAY2 runs started with skylight 6 at the same Tall Grass cell. A
+queued update reached skylight 13 before the plant tick in one run and
+after it in the other. The paused control confirmed that lighting drains
+during frames with zero World ticks.
+[Light-state evidence](https://github.com/frankischilling/minecraft-c/blob/3a3602020b39abe3c1f1eb28406b4ced37ebb95d/docs/world/light-propagation.md#light-state-during-the-retained-single-player-replay)
+
+Fixed post-spring lighting fell from 12.93 to 12.57 ms. Two matched
+retained-save pairs reduced sampled Gravel addition from 30.20 to
+22.61 ms, with matching World ticks and live Chunk digests.
+[Scheduling measurements](https://github.com/frankischilling/minecraft-c/blob/3a3602020b39abe3c1f1eb28406b4ced37ebb95d/docs/world/scheduling.md#world-insertion)
+
 ## Scheduled diagnostics in Falling Block and fluid hooks
 
 Falling Block and fluid calls give the World scheduler their existing
