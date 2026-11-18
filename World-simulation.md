@@ -1,5 +1,14 @@
 # World simulation
 
+## Opacity reads during Chunk finishing
+
+Chunk finishing captures Block opacity before reading the Block byte.
+The sparse fixed Chunk median fell from 4.09 to 0.85 ms with matching
+state checks. All 19 count-matched live finishes were faster. In the
+six DISPLAY2 runs, median FPS rose from 53.46 to 54.18 and p99 frame
+time fell from 51.75 to 46.36 ms. The longest frame increased.
+[Measurements](https://github.com/frankischilling/minecraft-c/blob/1817359f21731f8da3804d5cc3e8e1ac1d381c79/docs/performance/provider-cache-scopes.md#opacity-reads-during-chunk-finishing)
+
 ## Chunk-cache diagnostics and setter field reads
 
 Chunk-cache getters use smaller working diagnostics. All six fixed
