@@ -1,5 +1,18 @@
 # World simulation
 
+## Scalar Block acquisition diagnostics
+
+Ordinary Block and metadata reads keep only the storage cause on their
+stack. Callback and detailed paths still use the full acquisition record.
+Indexed Block reads fell from 49.01 to 39.56 ns at the median. [Measurements](https://github.com/frankischilling/minecraft-c/blob/fad8e79695e68f6d9e72411ce16b94d4d1037cbb/docs/performance/world-queries.md#scalar-block-acquisition-diagnostics)
+
+## Live Block fields in spring flow searches
+
+The spring's flow search checks five live named Block fields in order.
+In the pinned source-owned fixture, median spring time fell from 55.17 to
+45.16 ms. Both DISPLAY2 sets showed higher median FPS. The first set had
+higher p99, and the repeat had lower p99. [Measurements](https://github.com/frankischilling/minecraft-c/blob/520a788886357c190a5d793521cd811b7c0d62fd/docs/performance/provider-cache-scopes.md#live-block-fields-in-spring-flow-searches)
+
 ## Random tick coordinates and packed Chunk keys
 
 Fixed random ticks took 5.23 to 4.78 ms on air and 4.86 to 4.42 ms on stone
