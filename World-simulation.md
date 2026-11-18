@@ -1,5 +1,13 @@
 # World simulation
 
+## Quiet World setter and Chunk hook reads
+
+The quiet World setter captures the Chunk's World binding directly.
+Chunk hooks read adjacent Block table elements from a ready Registry.
+Fixed ore placement fell from 27.88 to 27.21 ms at the client median,
+with matching Chunk receipts. The link-order-matched DISPLAY2 repeat
+had a lower median p99 and slightly lower FPS. [Measurements](https://github.com/frankischilling/minecraft-c/blob/204f3cfce5064a3b8952d0a827593bcb3edffe0b/docs/performance/provider-cache-scopes.md#quiet-world-setter-and-chunk-hook-reads)
+
 ## Named Block reads during population and lighting
 
 Ore, clay and World light queries read the reached slot directly once
