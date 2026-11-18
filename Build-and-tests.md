@@ -1,5 +1,17 @@
 # Build and tests
 
+## Ore placement timing
+
+In 32 fixed-work Windows processes, both diagnostic changes together cut
+median client ore placement from 112.51 to 86.53 ms across four populated
+Chunks. Native state observations matched across all variants.
+
+All six DISPLAY2 runs qualified. Median run p95 fell from 52.72 to 49.98 ms,
+and p99 fell from 108.68 to 91.84 ms. One pair lost FPS and another had a
+higher p99. The full Windows build and 18 focused CTests passed. A targeted
+Clang sanitizer build passed 22 tests after the full WSL build filled the disk.
+[Measurements and scope](https://github.com/frankischilling/minecraft-c/blob/4f592a6d1896fda079637ad370aedcf6991c2ec9/docs/performance/provider-cache-scopes.md#ore-placement-and-lighting-diagnostics).
+
 ## Chunk presence during population
 
 Forty-eight Windows processes measured the same scoped presence workload. At

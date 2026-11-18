@@ -1,5 +1,16 @@
 # World simulation
 
+## Ore placement and lighting diagnostics
+
+Ordinary height and light submission use Chunk acquisition diagnostics on
+failure. Ore and clay retain the quiet ID setter's work and read its
+diagnostic only on failure. The changes reduced the fixed client ore phase
+by 23% across four population calls.
+
+The longest candidate frame still took about 161 ms. The longest spring
+spans in the earlier trace contained no nested generation or population.
+[Measurements and scope](https://github.com/frankischilling/minecraft-c/blob/4f592a6d1896fda079637ad370aedcf6991c2ec9/docs/performance/provider-cache-scopes.md#ore-placement-and-lighting-diagnostics).
+
 ## Population and random-tick stalls
 
 Windows frame traces show that a sampled Block near the active Chunk boundary
