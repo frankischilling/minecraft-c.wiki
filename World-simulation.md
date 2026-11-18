@@ -1,5 +1,11 @@
 # World simulation
 
+## Movement diagnostics
+
+Living travel reuses its private diagnostic frame for movement. Heavy-cave
+movement time fell from 5.25–5.36 to 2.28 ms per World tick, and median FPS
+rose from 44.27 to 52.98. [Measurements and failure coverage](https://github.com/frankischilling/minecraft-c/blob/6883dd735f0bd6ac5594553b38192f76530e3bc0/docs/entity/movement.md#movement-diagnostic-cost)
+
 ## Material scan diagnostics
 
 Ordinary material scans reuse private diagnostics while keeping the original
