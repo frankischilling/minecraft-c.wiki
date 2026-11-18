@@ -1,5 +1,13 @@
 # World simulation
 
+## Dirty Chunk compilation
+
+Mesh compilation accounted for about 6.8 ms of dirty updates on heavy Far
+frames with zero World ticks. The ChunkCache now reads from the captured
+Block array and attaches a Registry diagnostic only when its light child
+fails. Of 411 mesh groups matched by position and query counts, 373 compiled
+faster. Whole-frame results varied by scene. [Measurements](https://github.com/frankischilling/minecraft-c/blob/f5c100d3983b97b2f8dbcbc5032d6938ae700a13/docs/client/world-renderer.md#dirty-chunk-compilation-at-far-distance)
+
 ## Living action diagnostic cost
 
 Living action and travel reuse their initialized diagnostics. In the pinned
