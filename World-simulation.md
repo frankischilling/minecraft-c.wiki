@@ -1,5 +1,12 @@
 # World simulation
 
+## Tree placement diagnostics
+
+Tree placements keep full quiet setter diagnostics for failed writes.
+The fixed client oak fell from 1.77 to 1.53 ms with matching checked
+state. All 11 count-matched trees in the DISPLAY2 traces were faster.
+Median FPS fell in both uninstrumented groups. [Measurements](https://github.com/frankischilling/minecraft-c/blob/1344500a697662f5b1e9aa709dcde7cd4a20bef2/docs/performance/provider-cache-scopes.md#tree-placement-diagnostics)
+
 ## Registry reads in the Block renderer
 
 The renderer checks the ready Registry and reads live Block statics.
