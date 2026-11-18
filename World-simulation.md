@@ -1,5 +1,15 @@
 # World simulation
 
+## Registry lookups in spring route searches
+
+Fluid predicates keep reading the live Block cells in order. Their Registry
+lookups leave success diagnostics alone, and ready registries can capture the
+Block array without repeating initialization admission. The fixed client
+spring fell from 159 to 137 ms. Six of seven matched natural springs with at
+least 500 material reads were faster. Whole-frame results varied across
+the two DISPLAY2 groups.
+[Measurements and scope](https://github.com/frankischilling/minecraft-c/blob/8dea258b109473ed5a87031d4f0cd7b4d1a4dc0b/docs/performance/provider-cache-scopes.md#registry-lookups-in-spring-route-searches)
+
 ## Height and light diagnostics in Chunk mutations
 
 Chunk mutations now write diagnostics only on failure for neighboring height
