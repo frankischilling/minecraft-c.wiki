@@ -1,5 +1,12 @@
 # World simulation
 
+## Missing World receiver after a height callback
+
+A range callback can clear the Chunk's World binding during height repair.
+The later light call now reports the missing receiver. The completed
+Block, metadata and height writes survive, and that failed call leaves
+skylight and the light queue intact. [Mutation order](https://github.com/frankischilling/minecraft-c/blob/cc8438fa7b92741fbd154f48ae9be4414a0164f1/docs/world/mutations.md#source-order)
+
 ## Quiet World setter and Chunk hook reads
 
 The quiet World setter captures the Chunk's World binding directly.
