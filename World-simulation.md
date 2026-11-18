@@ -1,5 +1,13 @@
 # World simulation
 
+## Display-list draw cost
+
+The native Display now converts packed colors four channels at a time and
+skips lighting payloads that the shader never reads during unlit draws.
+On DISPLAY2, median Far FPS rose from 26.73 to 27.57 in the heavy cave and
+54.27 to 56.06 in the lighter cave, with matching actor and World work over
+shared ticks. [Measurements](https://github.com/frankischilling/minecraft-c/blob/283b4dc5d33c6ca2b09993bc87576793a4b7e689/docs/client/world-renderer.md#display-list-draw-cost)
+
 ## Dirty Chunk compilation
 
 Mesh compilation accounted for about 6.8 ms of dirty updates on heavy Far
