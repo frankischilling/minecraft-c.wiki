@@ -1,5 +1,14 @@
 # World simulation
 
+## Bounds ownership in collision and clipping
+
+An address index tracks live Bounds owners, including detached held Bounds.
+In the heavy Far cave, median collision-query time fell from 77.12 to
+0.41 ms per World tick, and the separate whole-frame runs went from 2.78 to
+22.60 median FPS. The lighter cave went from 11.64 to 57.34 median FPS.
+Actor and observed World state matched over shared timed ticks.
+[Measurements](https://github.com/frankischilling/minecraft-c/blob/7b1c021b0c5880217ea2b9667c4229bc780f2b2a/docs/performance/mob-tick-diagnostics.md#bounds-ownership-during-collision-and-clipping)
+
 ## Collision scan diagnostics
 
 The collision scan reuses its private diagnostic across Block reads and
