@@ -1,5 +1,16 @@
 # World simulation
 
+## Watcher reads and retained-save profile
+
+The Watcher Byte getter publishes requested diagnostics directly. Isolated
+median read time on Windows fell from 1.581 to 0.947 µs with diagnostics.
+[Benchmark and scope](https://github.com/frankischilling/minecraft-c/blob/7746b3d81ebd4c506bb9b2b5736d3c2f5ed3b812/docs/entity/movement.md#movement-diagnostic-cost)
+
+An eight-second DISPLAY2 saved-world trace recorded 17,261 Entity dispatches
+over 166 World ticks. Entity ticks took 41.34 ms of the 82.46 ms mean frame
+time. A longer run reproduced the missing Bubble allocation after 406 ticks.
+[Retained-save trace](https://github.com/frankischilling/minecraft-c/blob/7746b3d81ebd4c506bb9b2b5736d3c2f5ed3b812/docs/client/renderer-frames.md#frame-cost-after-loading-the-moving-save)
+
 ## Arrow contact and collection
 
 Nearby Arrow contact now reaches the Arrow's own pickup method. The native
@@ -24,7 +35,8 @@ DISPLAY2 pairs. The native test compares 5,824 inputs with the previous
 ordered corner walk. [Culling results](https://github.com/frankischilling/minecraft-c/blob/df880b3bb78ce1cc6efb800f7897593381575a20/docs/client/renderer-frames.md#frustum-corner-evaluation)
 
 The expanded display-list budget let the 30-second route complete 600 World
-ticks and save. Independent readback verified 36 Chunks generated during play.+Longer runs reached failures in the Player environment tick and Skeleton
+ticks and save. Independent readback verified 36 Chunks generated during play.
+Longer runs reached failures in the Player environment tick and Skeleton
 Arrow publication. [Moving and save results](https://github.com/frankischilling/minecraft-c/blob/df880b3bb78ce1cc6efb800f7897593381575a20/docs/client/renderer-frames.md#display-list-capacity-during-movement)
 
 ## Registry reads and wrapped render neighbors
