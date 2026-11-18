@@ -1,5 +1,12 @@
 # World simulation
 
+## Recorded vertex cache
+
+Display retains converted vertices for eligible unlit recorded draws in a
+32 MiB buffer cache. Paired DISPLAY2 Far runs measured median FPS of
+26.78 → 32.48 in the heavy cave and 57.49 → 55.26 in the lighter cave.
+[Measurements and coverage](https://github.com/frankischilling/minecraft-c/blob/d2d0483fe4edf86f52fb648c6bfdb66ed1c2f7f0/docs/client/world-renderer.md#display-list-draw-cost)
+
 ## Display-list draw cost
 
 The native Display now converts packed colors four channels at a time and
