@@ -1,5 +1,12 @@
 # World simulation
 
+## Arrow contact and collection
+
+Nearby Arrow contact now reaches the Arrow's own pickup method. The native
+App test completes collection through Inventory, sound and particle
+notification. The fixed saved-world replay completed 165 World ticks on
+DISPLAY2. [Behavior and coverage](https://github.com/frankischilling/minecraft-c/blob/ac67ce606bfef5e28b785061e6da81b084241e0a/docs/entity/player-action.md#arrow-contact-and-collection)
+
 ## Arrow publication and GPU vertex cache
 
 A new Arrow can complete the RenderGlobal notification during World publication.
