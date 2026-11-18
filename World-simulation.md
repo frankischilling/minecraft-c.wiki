@@ -1,5 +1,14 @@
 # World simulation
 
+## Live Block reads during Chunk compilation
+
+Brightness reads the four live named Block slots in order when the Registry
+is ready. It keeps the same active-use path for other states. Fixed-work
+minimum-brightness reads fell from 288 to 183 ns, and the largest count-matched
+Chunk compile fell from 24.01 to 19.03 ms. Both DISPLAY2 groups had higher
+median FPS and lower p99. The longest candidate frame took 328 ms.
+[Measurements and scope](https://github.com/frankischilling/minecraft-c/blob/5cf01416574da846012fd75f622d4b753571aee3/docs/performance/chunk-rendering.md#live-block-fields-during-chunk-compilation)
+
 ## Saved light and Store leases
 
 World queries use one Store lookup to resolve and lease a Chunk. Saved-light
