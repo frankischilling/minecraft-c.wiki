@@ -1,5 +1,15 @@
 # World simulation
 
+## Light queue merges during ore placement
+
+The World validates the light list before a newest-first scan of up to five
+entries. Bounds merges preserve signed wraparound with fewer arithmetic
+calls. The fixed bounds workload fell from 249 to 105 ms across 12 million
+calls, and the fixed client ore phase fell from 87.4 to 84.5 ms across four
+Chunks. Both DISPLAY2 groups had higher median FPS. The first had nearly
+flat p99 frame time, and the repeat fell from 104 to 86 ms.
+[Measurements and scope](https://github.com/frankischilling/minecraft-c/blob/e03ff8e3961a29db93b47554397598251b328fdc/docs/performance/provider-cache-scopes.md#light-queue-scans-during-ore-placement)
+
 ## Mutation diagnostics during ore placement
 
 The shared mutation initializer copies a canonical record with all nested
