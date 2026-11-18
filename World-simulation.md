@@ -1,5 +1,12 @@
 # World simulation
 
+## Ambient-occlusion setting reads
+
+The renderer reads the live ambient-occlusion setting with the original lock
+and owner checks. Fixed-work query time fell 14%. Across 1,076 matching meshes,
+compile time fell 1.8%. Moving FPS fell slightly in the same-link comparison.
+[Measurements and coverage](https://github.com/frankischilling/minecraft-c/blob/19b3c82bc463af826d0c08117d29d81e2b6465db/docs/performance/chunk-rendering.md#ambient-occlusion-setting-reads)
+
 ## Wrapped Block render coordinates
 
 Lighting and face checks reuse wrapped Block coordinates inside each render.
