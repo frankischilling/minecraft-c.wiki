@@ -1,5 +1,12 @@
 # World simulation
 
+## Registry reads and wrapped render neighbors
+
+The renderer reuses its Registry success record during ambient occlusion.
+Portal and Grass lookups wrap neighbor coordinates at Java integer limits.
+Matched mesh compile time fell 1.6%, and moving p99 fell from 21.81 to
+20.59 ms in the uninstrumented comparison. [Measurements and coverage](https://github.com/frankischilling/minecraft-c/blob/aea40ec0fae942513d9f868b662f860e4a0322e6/docs/performance/chunk-rendering.md#registry-reads-and-wrapped-render-neighbors)
+
 ## Ambient-occlusion setting reads
 
 The renderer reads the live ambient-occlusion setting with the original lock
