@@ -1,5 +1,12 @@
 # World simulation
 
+## Collision scan diagnostics
+
+The collision scan reuses its private diagnostic across Block reads and
+contributions. In the matched 64-Zombie workload, the median World entity
+tick fell from 24.51 to 24.08 ms, with all 14 pairs faster. The heavy and
+lighter live cave runs gave mixed frame results. [Measurements](https://github.com/frankischilling/minecraft-c/blob/0597b7a335a5000988e42d384924cca33f283687/docs/performance/mob-tick-diagnostics.md#reusing-collision-scan-diagnostics)
+
 ## Far render distance Chunk capacity
 
 The graphical client's Provider and SaveHandler now allow 1,024 loaded or
