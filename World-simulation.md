@@ -1,5 +1,11 @@
 # World simulation
 
+## Bounds retirement during renderer moves
+
+Moved chunk renderers release their old Bounds through a direct ownership
+link. In the moving DISPLAY2 scene, median grid-shift frames fell from 30.66
+to 19.86 ms. [Measurements and ownership checks](https://github.com/frankischilling/minecraft-c/blob/4017962f6e68d77c97b490e76436d370085cb577/docs/entity/bounds.md#bounds-retirement-during-renderer-moves)
+
 ## Loaded-area and dry-weather checks
 
 Material scanning and burning share one loaded-area check. Ordinary material
