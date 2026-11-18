@@ -1,5 +1,13 @@
 # World simulation
 
+## Random tick coordinates and packed Chunk keys
+
+Fixed random ticks took 5.23 to 4.78 ms on air and 4.86 to 4.42 ms on stone
+at the median, with matching native state controls. The two DISPLAY2 groups
+had mixed FPS and frame-time results. A Grass update spent 94.58 ms in two
+population calls. In the candidate trace, the slowest accepted spring spent
+50.80 ms in its immediate fluid tick. [Measurements](https://github.com/frankischilling/minecraft-c/blob/35911947ce8db896d06771003f15494759d80959/docs/performance/world-queries.md#random-tick-coordinates-and-packed-chunk-keys)
+
 ## Live Block reads during Chunk compilation
 
 Brightness reads the four live named Block slots in order when the Registry
