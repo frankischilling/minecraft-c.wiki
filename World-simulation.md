@@ -1,5 +1,19 @@
 # World simulation
 
+## Acquisition diagnostics in saved-light queries
+
+World queries reserve only the acquisition fields they can report.
+The fixed 499-region drain fell from 4.50 to 3.97 ms at the median.
+The largest count-matched DISPLAY2 drain fell from 21.61 to 18.74 ms.
+[Measurements](https://github.com/frankischilling/minecraft-c/blob/b8eb38f5bd6367316d5355a05fb31c4237671cc9/docs/performance/world-queries.md#acquisition-diagnostics-in-saved-light-queries)
+
+## Material diagnostics during fluid ticks
+
+Ordinary fluid Material lookups fill the caller's diagnostic on failure.
+The fixed source-owned spring fell from 90.19 to 55.41 ms at the median.
+All 14 matched springs in DISPLAY2 traces ran faster. Whole-scene FPS
+fell in the separate uninstrumented comparisons. [Measurements](https://github.com/frankischilling/minecraft-c/blob/a5ca8211c76013b20e3fc5943fd343db889c4bd6/docs/performance/provider-cache-scopes.md#material-diagnostics-during-fluid-ticks)
+
 ## Scalar Block acquisition diagnostics
 
 Ordinary Block and metadata reads keep only the storage cause on their
