@@ -70,6 +70,19 @@ the median and from 7.94 to 6.78 ms at frame p99. Three production pairs
 also lowered p99. Median frame time rose slightly in both cohorts.
 [Far frame and tick measurements](https://github.com/frankischilling/minecraft-c/blob/585897da6aa6aad873556fd15fbb6426753abe19/docs/performance/client-frame-baseline.md#random-block-ticks-after-far-settles)
 
+## Solid-support checks during mob spawning
+
+The spawning caller reads the Block array captured before acquisition and
+receives a diagnostic record on failure. Resident spawning took 0.800 ms
+before and 0.767 ms after at the median. A native callback test covered
+replacement of the live Block array during acquisition.
+
+In two normal Release pairs, settled Far FPS rose from 385.87 to 391.73,
+and frame p99 fell from 7.59 to 7.24 ms. The initial four frame pairs gave
+mixed results. Three pairs with both paths in the same executable lowered
+p99 in every pair.
+[Spawning profile and frame measurements](https://github.com/frankischilling/minecraft-c/blob/e4fc8b884f54e1bff270fef5a2e25d99c1840bd6/docs/performance/client-frame-baseline.md#mob-spawning-position-reads)
+
 ## Saved light during propagation
 
 Once Chunk acquisition returns, the saved-light query checks the Store
