@@ -1,5 +1,20 @@
 # World simulation
 
+## Texture and light state during replay
+
+Each replay samples the active texture unit and the first binding it
+needs. A nested Display call restores native queries for later draws.
+On the stationary textured terrain fixture, median time fell from
+0.568 to 0.517 ms and p99 fell from 1.049 to 0.896 ms. The untextured
+profile's p95 rose from 0.665 to 0.744 ms in that cohort and fell from
+0.665 to 0.630 ms in the follow-up.
+[Texture query measurements](https://github.com/frankischilling/minecraft-c/blob/ea715a003ac1b7c1bae647078230081076290734/docs/client/world-renderer.md#texture-queries-during-replay)
+
+Later lit draws reuse 20 unchanged uniforms. Normal transforms and
+material values still upload per draw. The authored 256-draw replay
+took 3.615 ms at the median, down from 3.789 ms, with matching pixels.
+[Lit replay measurements](https://github.com/frankischilling/minecraft-c/blob/6386aab2a209db6448b6ddd07784ba93ac4ab5a5/docs/client/world-renderer.md#repeated-light-settings)
+
 ## Camera movement and the dirty queue
 
 Sorting uses a larger distance cache and hardware truncation for
