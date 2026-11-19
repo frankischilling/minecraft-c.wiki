@@ -1,5 +1,15 @@
 # World simulation
 
+## Unlit display-list replay
+
+Unlit replay snapshots the current color and normal when there are no
+pending material changes. On an RTX 3060, ten paired runs of the stationary
+terrain benchmark moved from 0.574 to 0.541 ms per frame with 16/3 quads per
+list, and from 0.567 to 0.534 ms with 3/3. The heavier profile's p95 moved
+from 0.675 to 0.680 ms. Framebuffer and work hashes matched. Seventeen focused
+graphics tests passed on Windows and on WSL2 with Clang ASan/UBSan and Mesa.
+[Unlit replay measurements](https://github.com/frankischilling/minecraft-c/blob/8656b1493560c6258753a7f8683abcf0f5033524/docs/client/world-renderer.md#draw-material-snapshots)
+
 ## Terrain selection
 
 Terrain submission inlines the per-section array, owner and diagnostic
