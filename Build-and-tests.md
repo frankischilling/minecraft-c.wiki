@@ -1,5 +1,13 @@
 # Build and tests
 
+## Callback protocol guards
+
+Each guard decodes fresh snapshot and trace documents from verified
+fixture data. The complete 24-test suite took 14.02 seconds at the median
+in four Windows pairs, down from 20.48 seconds. Both the guards and native
+interop passed on Windows and WSL2.
+[Paired timings](https://github.com/frankischilling/minecraft-c/blob/c8d346ddb3bc7fb04bb4f73a433c97f9d834c18d/docs/performance/reference-readers.md#callback-protocol-guards)
+
 ## Chunk-storage guard mutations
 
 The guards pack temporary mutations with zlib's speed preset and

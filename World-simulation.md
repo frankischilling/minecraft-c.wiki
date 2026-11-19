@@ -12,6 +12,11 @@ took 3.52 µs at 64 authored rows, down from 6.23 µs, and 0.125 ms at
 4,096 rows, down from 11.19 ms. Cases through eight rows varied by
 less than 1%. [Renderer measurements](https://github.com/frankischilling/minecraft-c/blob/6c99c82c1c4512871111b8ce715ce66bb70bb5d4/docs/client/world-renderer.md#dirty-chunk-compilation-at-far-distance)
 
+Reservation now finds reusable rows in one pass and keeps their order.
+Adding 128 authored tiles to a 4,096-row list took 217 µs, down from
+899 µs. Adding one tile to an empty list went from 3.50 to 3.56 µs.
+[Reservation measurements](https://github.com/frankischilling/minecraft-c/blob/120587bbebac0520e9aa16fee81d56a8b6bc0d8e/docs/client/world-renderer.md#dirty-chunk-compilation-at-far-distance)
+
 ## Vertex cache age tracking
 
 A touch marks a clean group for rescan when its current victim

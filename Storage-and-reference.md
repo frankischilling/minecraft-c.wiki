@@ -1,5 +1,22 @@
 # Storage and original references
 
+## Overlap checks on cached region reads
+
+The region reader scans occupied ranges in sector order and returns the
+original slot order. Its fixed-size workspace handles disordered headers,
+including out-of-file overlaps. Record bytes and diagnostics matched
+across 1,600 authored images.
+
+In eight paired Windows Release runs, the cached region probe went from
+1,315 to 34.4 µs per read with 1,024 shuffled records. The 128-record
+case went from 81.3 to 22.7 µs.
+[Region read measurements](https://github.com/frankischilling/minecraft-c/blob/ac67e208a0f1d50f905a77bdf780fa870ae19a1d/docs/storage/region.md#overlap-checking-on-cached-reads)
+
+Writer import checks ordered allocations in one pass and reuses the
+same sector sort for disordered headers. Importing and freeing the
+1,024-extent shuffled image took 714 µs, down from 1,383 µs.
+[Writer import measurements](https://github.com/frankischilling/minecraft-c/blob/ac67e208a0f1d50f905a77bdf780fa870ae19a1d/docs/storage/region-writer.md#allocation-checks-on-import)
+
 ## Windows save paths and focus
 
 The [native storage path record](https://github.com/frankischilling/minecraft-c/blob/9330528df4cde612bfdf6f7e11de3734bd1d071b/docs/world/native-storage-paths.md)
