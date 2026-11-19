@@ -1,5 +1,14 @@
 # Systems and subsystems
 
+## World storage during single-player reload
+
+The next reload checks whether the older World can be freed after the renderer
+releases it. Each load can also retry one deferred World. A held Player keeps
+its graph live until the hold ends. Two ten-load Windows runs finished with
+eight graphs reclaimed and two live, with independent save readback. In the
+second run, load five reclaimed the first World after its Player was released.
+[Ownership and test details](https://github.com/frankischilling/minecraft-c/blob/80bb43c1c7b0a3a879d5d4b344f49ea9149ce2a0/docs/client/terminal-retirement.md#superseded-world-storage-during-play).
+
 ## World Entity diagnostics and Windows audio output
 
 The World reuses the cleared action portion of its Mob diagnostic across
