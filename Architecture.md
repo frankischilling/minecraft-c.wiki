@@ -1,5 +1,16 @@
 # Systems and subsystems
 
+## Cloud Tessellator admission
+
+Cloud vertices use RenderGlobal's retained class hold when the canonical
+buffer has room to append without flushing. The automatic draw path takes
+a temporary hold, verified from a real GL callback.
+
+Median CPU time per vertex fell 24–25% in the authored triangle and quad
+fixtures. Early Far p99 fell from 15.62 to 15.24 ms at about 76 FPS.
+Settled median FPS rose from 448.73 to 450.86 and p99 went from 6.13 to
+6.21 ms. [Measurements and test coverage](https://github.com/frankischilling/minecraft-c/blob/baf2129c28ae623a9c337645b57bd5dcf746fc3d/docs/performance/chunk-rendering.md#tessellator-vertices-under-a-scene-hold).
+
 ## Mesa 26 llvmpipe attribute support
 
 Display admits the measured Mesa 26.0.8-1ubuntu0.3 llvmpipe context with
