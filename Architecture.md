@@ -1,5 +1,14 @@
 # Systems and subsystems
 
+## Tessellator colors and terrain selection
+
+Block-face colors reuse the scene's Tessellator hold. Terrain selection
+reuses the admitted list while capacity remains. Fixed Windows tests measured
+2–3% faster ambient-occlusion compiles and 13–19% faster CPU selection. In
+four Far-distance movement pairs, median FPS was nearly level and frame p99
+fell in three pairs. All eight runs matched saved Player position and World
+time. [Measurements](https://github.com/frankischilling/minecraft-c/blob/429e7ca0aabce4f590563aad20dbdfc71cb174dc/docs/performance/chunk-rendering.md#tessellator-colors-and-terrain-selection).
+
 ## World storage during single-player reload
 
 The next reload checks whether the older World can be freed after the renderer
