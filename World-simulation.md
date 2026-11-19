@@ -1,5 +1,35 @@
 # World simulation
 
+## Unload queue validation and render material queries
+
+Pending queues above 16 keys now check for duplicates in batches of
+512 using a 2 KiB stack table. The validator checks duplicates across
+batches and confirms each ordered key still belongs to its history.
+
+Eight alternating Clang 18 `-O3` pairs on WSL2 compared the native
+maintenance function with generated chunks and no disk I/O. Each pass
+unloaded up to 100 chunks. Callback counts, unload order hashes and
+remaining queue and cache counts matched. The median for validating a
+512-key ordered queue alone fell from 41.44 to 3.23 microseconds.
+
+| Pending keys at start | Before median (ms) | After median (ms) |
+| --- | ---: | ---: |
+| 64 | 0.470 | 0.271 |
+| 256 | 9.810 | 1.689 |
+| 512 | 40.615 | 4.626 |
+
+Section compilation now reads non-air materials directly when the Block
+registry is ready and idle. In six alternating Windows MSVC Release
+pairs on an Intel Core i9-10900F, the median fell from 39.19 to 17.96 ns
+per call. Each build ran 42 samples of 65,536 queries on nine leased
+chunks. Query results and ownership receipts matched. The benchmark
+timed the getter loop.
+
+Ten focused tests passed on Windows and ten passed on WSL2 with Clang
+sanitizers. They cover unload order, large pending queues, World ticks,
+material failure cases and section compilation.
+[Unload queue validation and material query changes](https://github.com/frankischilling/minecraft-c/commit/87dfd22cb075f2f48c0a68b7b2cef8c4d0bea871)
+
 ## Terrain draw cache collisions
 
 Each hash set now holds four vertex batches. A cache miss reuses the
