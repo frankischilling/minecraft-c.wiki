@@ -1,5 +1,16 @@
 # Systems and subsystems
 
+## Tessellator error initialization and replay bindings
+
+Vertex admission clears the caller's error record in place. On MSVC,
+scene-held UV submission took 22.94 ns for triangles and 24.05 ns for
+quads, down from 40.88 and 41.58 ns. Settled Far median FPS rose from
+435.15 to 480.93, and p99 fell from 6.85 to 6.72 ms.
+
+After a native callback reenters the context, the next list draw restores
+the program, vertex bindings and uniforms. Tests verify the streamed and
+cached paths with real GL objects. [Performance measurements](https://github.com/frankischilling/minecraft-c/blob/1fe7af675104d6ed5b019220fd4d8ffe79f45c75/docs/performance/chunk-rendering.md#tessellator-error-initialization) · [Replay checks](https://github.com/frankischilling/minecraft-c/blob/1fe7af675104d6ed5b019220fd4d8ffe79f45c75/docs/client/renderer-frames.md#native-replay-after-context-reentry).
+
 ## Display guards and normal arrays
 
 Context acquisition reads the active flags from the Display's SDK input
