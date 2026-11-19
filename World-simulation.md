@@ -1,5 +1,20 @@
 # World simulation
 
+## Terrain selection
+
+Terrain submission inlines the per-section array, owner and diagnostic
+checks. In eight paired Windows Release runs, the mixed 5,408-section
+selection fell from 11.05 to 7.66 ns per section. The selected order,
+counters and reached failure matched.
+
+Six further Windows Release pairs on an RTX 3060 measured the authored
+terrain benchmark through GPU completion. Median frame time fell from
+0.642 to 0.571 ms at a stationary camera and from 1.046 to 0.922 ms while
+alternating camera height. Both profiles matched the framebuffer, section
+order and submitted work. Seven focused tests passed on each of Windows
+and WSL2 with Clang ASan/UBSan on WSL2.
+[Terrain selection measurements](https://github.com/frankischilling/minecraft-c/blob/2dbb8fcd31e56de8fe148498de4da15a558eff4f/docs/client/world-renderer.md#terrain-selection)
+
 ## Tessellator context cleanup
 
 The tessellator releases a binding when its last resource user is gone.
