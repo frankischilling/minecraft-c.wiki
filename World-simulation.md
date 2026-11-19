@@ -45,6 +45,18 @@ now cover overlapping Player areas, distant candidates, and collisions in the
 packed coordinate hash.
 [Spawning and Far measurements](https://github.com/frankischilling/minecraft-c/blob/b1f14255ca07dd27645553dc416c503007f07400/docs/performance/client-frame-baseline.md#spawn-candidate-indexing-trial)
 
+## Far frames after the section queue drains
+
+The longest frame in four Far profiles took 22.16 ms, including 14.78 ms
+of section compilation. In two longer runs, the last compile started about
+21 seconds into timing. Median frame time then settled near 2.12 ms, and
+the slowest 1% of settled frames all ran a World tick.
+
+The frame benchmark accepts `--warmup-seconds 25` for a later capture in
+this scene. It checks the actual warmup duration and then measures ten
+seconds of ordinary gameplay with the fixed camera.
+[Far phase measurements and benchmark command](https://github.com/frankischilling/minecraft-c/blob/a8dfa3c6f88008c1d85da90e527ce8f7c151352c/docs/performance/client-frame-baseline.md#far-draw-display-swap-and-pacing)
+
 ## Saved light during propagation
 
 Once Chunk acquisition returns, the saved-light query checks the Store
