@@ -1,5 +1,14 @@
 # Systems and subsystems
 
+## Resident Chunks during Far travel
+
+A straight route on the authored floor exhausted the 1,024-entry provider
+map while the renderer requested another Chunk. The client now uses
+a shared 4,096-Chunk ceiling for the provider and Store. The same route
+completed 75 seconds, 1,500 World ticks and 323.53 blocks, then saved.
+A new process loaded that save, ran another 200 timed ticks and saved
+again. [Capacity and save evidence](https://github.com/frankischilling/minecraft-c/blob/bb76aeb72e01761e8e8af6b2006e35f508bee9a0/docs/client/renderer-frames.md#resident-chunk-capacity-during-far-travel).
+
 ## Terrain selection and sustained movement
 
 The first selection loop checks the sorted terrain bounds once. CPU time
