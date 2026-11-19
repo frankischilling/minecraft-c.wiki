@@ -1,5 +1,37 @@
 # World simulation
 
+## Dirty section marking and polling
+
+Terrain submission checks the renderer array length once before its ten
+dirty polls. The ordinary cursor advances without division. Queue searches
+check four entries per iteration and preserve the append order.
+
+Twelve paired Windows MSVC Release runs timed ten polls over synthetic
+queues on one logical CPU of an Intel Core i9-10900F. Cursor values, queue
+counts, and appended entries matched.
+
+| Starting queue and workload | Before (ns per ten polls) | After (ns per ten polls) |
+| --- | ---: | ---: |
+| Empty, clean sections | 85.53 | 56.16 |
+| Empty, ten appends | 166.78 | 100.23 |
+| 10 entries, all matched | 116.75 | 67.41 |
+| 128 entries, matches at the end | 519.77 | 268.61 |
+| 4,096 entries, matches at the start | 120.71 | 69.59 |
+| 4,096 entries, matches at the end | 9,183.90 | 6,940.49 |
+| 4,096 entries, ten appends | 9,335.41 | 6,882.50 |
+
+Range marking uses unsigned 32-bit arithmetic for the wrapped section
+index. In a separate GCC `-O2` microbenchmark under WSL2, marking an
+already-dirty 17×8×17 grid dropped from 10.10 to 5.02 ns per visit. The
+timed range made 8,712 visits per call without adding queue entries.
+10,917 bounded differential cases matched the queue and failure results.
+
+Six focused tests passed on Windows and WSL2 with Clang sanitizers. The
+CPU fixture covers duplicate suppression, cursor overflow, wrapped range
+order, and the queued prefix after a missing section. Windows exercised
+all 35 terrain submission rows. WSL2 software OpenGL exercised 30 rows.
+[Dirty section code and regression checks](https://github.com/frankischilling/minecraft-c/commit/b025aed4b70d8caa779d491594080e2394f4e2c5)
+
 ## Font character lookup
 
 Drawing and measuring text search up to eight UTF-16 code units per
