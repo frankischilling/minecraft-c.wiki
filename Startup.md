@@ -5,6 +5,12 @@ Build and import resources using [Build and tests](Build-and-tests). The ordinar
 its graphics and audio services, and runs the source menu and input loop.
 No original archive, launcher, JVM or account service is required after import.
 
+Pass the imported folder containing `jar/`, `resources/` and `sdk/` to
+`minecraft-client --assets`. Include the LWJGL JAR when importing so the
+tool can supply the two window icons. Startup reports a missing icon path.
+The renderer reports the `jar/` path when it loads a placeholder texture.
+[Import command](https://github.com/frankischilling/minecraft-c/blob/5176bf1e3155c5c0014ea6c2cd4963b61a932579/docs/building.md#L379-L387) · [Startup details](https://github.com/frankischilling/minecraft-c/blob/5176bf1e3155c5c0014ea6c2cd4963b61a932579/docs/client/startup.md)
+
 Existing Worlds can be selected from the menu. The loaded client connects
 physical input, Player and World ticks, targeting, terrain, Mob drawing, HUD,
 particles and the first-person hand. The interaction fixtures below use authored

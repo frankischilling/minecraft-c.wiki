@@ -1,5 +1,14 @@
 # Systems and subsystems
 
+## Registry checks during section compilation
+
+The first non-air Block records the Registry result. Later Blocks use the
+same ready, idle and allocation checks inline and read the current TileEntity
+flags. Four Windows pairs on the same authored Far route rose from 73.94 to
+75.05 median FPS. Median frame p99 fell from 15.95 to 15.58 ms. Each interval
+advanced 200 World ticks and matched saved Player position and World time.
+[Measurements and regression checks](https://github.com/frankischilling/minecraft-c/blob/291ca90f6b64c357652f6ca4c033ba97f712a8b4/docs/performance/chunk-rendering.md#registry-checks-during-section-compilation)
+
 ## Scheduled drain during World tick
 
 World Tick reuses its scheduled-drain diagnostic record. The drain reads
