@@ -1,5 +1,31 @@
 # World simulation
 
+## Air runs in section compilation
+
+The compiler scans each run of air cells through one ChunkCache call.
+Reads still follow Y, Z, X order. The scan stops at the first non-air
+block or failed read. A control crosses a Chunk boundary and verifies
+the failed coordinate, last successful Block ID, and child diagnostic.
+
+Eight alternating Windows MSVC Release pairs on an Intel Core i9-10900F
+compiled an authored 16×16×16 section. Each worker warmed up for 24
+compiles and timed 96 more. The timings include retirement of each
+compile call. Display list counts and vertex byte hashes matched.
+
+| Non-air blocks | Before p50 / p95 (µs) | After p50 / p95 (µs) |
+| ---: | ---: | ---: |
+| 0 | 49.7 / 51.4 | 26.5 / 27.6 |
+| 16 | 106.5 / 111.3 | 83.3 / 84.5 |
+| 64 | 262.0 / 270.8 | 239.2 / 244.0 |
+| 512 | 1102.7 / 1191.8 | 1080.8 / 1152.9 |
+
+The benchmark measures section compilation into display lists on a
+hidden context. It excludes frame submission and rendering. Nine
+focused tests passed on Windows and nine passed on WSL2 with Clang
+sanitizers. Failed terrain and lighting tests now retain full receipts
+and native captures in the CI failure artifact.
+[Section scan and failure capture changes](https://github.com/frankischilling/minecraft-c/commit/a40c28b1bc31d989cde5aadb8403ecdd8b8b2d7f)
+
 ## Brightness during section rebuilds
 
 Brightness queries acquire the Dimension hold and capture the current
