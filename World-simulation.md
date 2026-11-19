@@ -1,5 +1,48 @@
 # World simulation
 
+## Terrain draw cache collisions
+
+Each hash set now holds four vertex batches. A cache miss reuses the
+least recently used eligible slot in that set. A smaller draw can use a
+different slot when a live larger draw has the same hash. The cache
+uses 4,096 slots and has a 64 MiB storage budget.
+
+Eight runs per configuration compared one, two and four entries per
+set in rotating order. The Windows MSVC Release benchmark ran on an
+Intel Core i9-10900F and a GeForce RTX 3060 with NVIDIA driver 581.42.
+Each run warmed up for 40 frames and timed 160 frames through GPU
+completion. Framebuffer, section-order and submitted-work hashes
+matched for every configuration. The scene uses generated geometry.
+
+| 33×33×8 grid | One slot p50 / p95 (ms) | Two slots p50 / p95 (ms) | Four slots p50 / p95 (ms) |
+| --- | ---: | ---: | ---: |
+| Fixed, 98 sections, 3 quads per draw | 0.368 / 0.438 | 0.335 / 0.410 | 0.335 / 0.416 |
+| Fixed, 98 sections, 16 quads per draw | 0.395 / 0.501 | 0.343 / 0.425 | 0.344 / 0.428 |
+| Fixed, 450 sections, 3 quads per draw | 1.179 / 1.440 | 0.802 / 0.954 | 0.647 / 0.761 |
+| Fixed, 450 sections, 16 then 3 quads per draw | 1.158 / 1.329 | 0.762 / 0.879 | 0.649 / 0.762 |
+| Moving, 450 sections, 16 then 3 quads per draw | 1.504 / 1.708 | 1.138 / 1.381 | 1.022 / 1.170 |
+
+Build `mc_benchmark_terrain_frames` with `MC_BUILD_BENCHMARKS=ON`.
+`mc_benchmark_terrain_frames 33 0 7 16 3` runs the 450-section fixed
+mixed workload. Change the second argument to `1` for the moving case.
+
+## Idle chunk maintenance
+
+Chunk maintenance stops looking for unload work after the pending set
+reports empty. An idle call reads the queue once instead of 100 times.
+Loader and provider maintenance still run afterward, in order. A call
+that finds work can still unload up to 100 chunks.
+
+Ten alternating Clang 18 `-O3` pairs on WSL2 each ran one million
+idle maintenance calls. The median fell from 494 to 31 nanoseconds per
+call. Loader and provider callback counts, returned values, and final
+cache state matched. The measurement covers the maintenance function.
+
+Eleven focused Windows tests and twelve WSL2 Clang sanitizer tests
+passed, including the World tick, unload ordering, cache collisions,
+real OpenGL readback and terrain submission controls.
+[Vertex cache and chunk maintenance changes](https://github.com/frankischilling/minecraft-c/commit/2fcf7c9d8ec5da18391a8692723af7f8d36108b3)
+
 ## Small recorded vertex batches
 
 The unlit vertex cache can now retain recorded batches with at least 18
