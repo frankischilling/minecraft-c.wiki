@@ -1,5 +1,49 @@
 # World simulation
 
+## Draw attribute snapshots
+
+The draw path snapshots current attributes, lighting, and the current
+modelview matrix. Matrix stacks and native resource bookkeeping stay on the
+Display. A draw publishes staged attributes after validation. The native
+floating-point control verifies that staged attributes remain pending when
+the texture query causes validation to fail.
+
+Twelve alternating Windows MSVC Release pairs submitted 1,048,576
+three-vertex batches per process after warming up. The harness pinned one
+logical CPU and used stub GL callbacks to capture CPU-side output. Counts,
+staging flags, and output hashes matched. The timings exclude driver and
+GPU work.
+
+| Batch workload | Before (ns per batch) | After (ns per batch) | Reduction | Output hash |
+| --- | ---: | ---: | ---: | --- |
+| Unlit replay | 160.33 | 132.84 | 17.1% | `13149c6085a0eeab` |
+| Direct draw with staged attributes | 228.17 | 193.94 | 15.0% | `26f597c3e57894bb` |
+
+Thirteen focused checks passed on Windows and under WSL2 Clang sanitizers
+with Mesa 25.2.8. They include native GL submission, lighting and material
+sequences, and framebuffer comparisons.
+[Draw snapshot change](https://github.com/frankischilling/minecraft-c/commit/fd7affc562511bf2299df8c077eaac917cad8220)
+
+## Collision diagnostic initialization
+
+Collision and nearby-query initializers clear the bytes around nested
+diagnostics. The child initializers still set their own defaults. The
+collision test checks those fields after all 256 repeated-byte fill patterns.
+It compares named fields because aggregate padding varies with the compiler.
+
+Twelve alternating Windows MSVC Release pairs ran the production initializer
+1,048,576 times per process on one pinned logical CPU after warming up.
+These timings cover initialization without collision queries or movement.
+
+| Record | Before (ns per call) | After (ns per call) | Reduction |
+| --- | ---: | ---: | ---: |
+| Collision | 213.28 | 147.66 | 30.8% |
+| Nearby query | 168.28 | 144.45 | 14.2% |
+
+Eleven focused checks passed on Windows and WSL2, including collision,
+nearby-query execution, movement, and Mob diagnostics.
+[Collision initialization change](https://github.com/frankischilling/minecraft-c/commit/e6a24c333b5ce254168a96ca88dbb2d60d9ccc3e)
+
 ## Dirty queue compaction
 
 The selector validates the dirty queue before classification and again after
