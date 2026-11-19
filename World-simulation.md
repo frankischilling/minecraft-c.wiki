@@ -20,6 +20,21 @@ from 19.48 to 21.09 ms. Fixed section checks matched vertex counts
 and batch hashes.
 [Far benchmark and section controls](https://github.com/frankischilling/minecraft-c/blob/aa15f3906b6f300fe3f26dedce9868c25a7de434/docs/performance/client-frame-baseline.md#complete-frames-at-far-distance)
 
+## Far frame peaks and renderer call frames
+
+The Block renderer inlines its program counter and call-frame updates.
+On the mixed solid-and-Ice section, median compile time fell from 8.47
+to 8.18 ms with matching vertex batches. Across eight paired Far runs,
+median FPS rose from 68.67 to 69.44 and the median longest frame fell
+from 20.11 to 19.50 ms. The repeat cohort's p99 rose to 17.53 ms.
+[Section and frame comparison](https://github.com/frankischilling/minecraft-c/blob/3a9f04bbbed951b8e1e5449f3ba8624260bd41f4/docs/performance/client-frame-baseline.md#renderer-source-frame-updates)
+
+A separate 24.67 ms frame included an 8.92 ms tick batch and a 14.40 ms
+World draw. Random block work and spawning took 4.14 and 3.17 ms of that
+tick. Previous-frame draw retirement stayed below 0.070 ms in the
+four-pair profiles.
+[Longest-frame measurements](https://github.com/frankischilling/minecraft-c/blob/3a9f04bbbed951b8e1e5449f3ba8624260bd41f4/docs/performance/client-frame-baseline.md#longest-frames-while-sections-compile)
+
 ## Saved light during propagation
 
 Once Chunk acquisition returns, the saved-light query checks the Store
