@@ -1,5 +1,36 @@
 # World simulation
 
+## Small recorded vertex batches
+
+The unlit vertex cache can now retain recorded batches with at least 18
+vertices. A smaller batch can use spare storage within the 64 MiB budget.
+A live batch with at least 96 vertices takes priority on a hash collision.
+
+Eight alternating MSVC Release pairs rendered each fixed-camera workload
+on the Intel Core i9-10900F and GeForce RTX 3060. Each process warmed up
+for 40 frames and measured 160 frames through OpenGL completion. The
+450-section workloads expand the benchmark's visible radius from three
+to seven. The mixed workload uses 96 vertices per draw in the first
+pass and 18 in the second. Framebuffer, section-order, and work hashes
+matched.
+
+| Grid and visible workload | Before p50 (ms) | After p50 (ms) | Before p95 (ms) | After p95 (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| 17×17×8, 98 sections with 18 vertices per draw | 1.053 | 0.226 | 1.439 | 0.300 |
+| 33×33×8, 98 sections with 18 vertices per draw | 1.180 | 0.368 | 1.568 | 0.455 |
+| 33×33×8, 450 sections with 18 vertices per draw | 4.607 | 1.186 | 5.506 | 1.447 |
+| 33×33×8, 450 sections with mixed sizes | 2.836 | 1.158 | 3.439 | 1.448 |
+| 33×33×8, 98 sections with 96 vertices per draw | 0.396 | 0.403 | 0.481 | 0.486 |
+
+The timed workloads cover synthetic terrain rendering. In the 96-vertex
+control, both policies admitted the geometry and the candidate median
+was 0.007 ms higher.
+
+Twelve focused tests passed on Windows and thirteen on WSL2 with Clang
+sanitizers. The checks cover collisions with a live large slot, fallback
+under byte pressure, real OpenGL readback, and a failed cache-hit bind.
+[Small vertex batch code and cache controls](https://github.com/frankischilling/minecraft-c/commit/b675330241a8e74fcb94f7af9808467954e490ab)
+
 ## Display list replay state
 
 Each replay uploads its projection and modelview on the first draw, then
