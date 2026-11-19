@@ -35,6 +35,16 @@ tick. Previous-frame draw retirement stayed below 0.070 ms in the
 four-pair profiles.
 [Longest-frame measurements](https://github.com/frankischilling/minecraft-c/blob/3a9f04bbbed951b8e1e5449f3ba8624260bd41f4/docs/performance/client-frame-baseline.md#longest-frames-while-sections-compile)
 
+## Spawn candidate lookup trial
+
+Reusing the random Chunk tick's index reduced median resident spawning from
+0.785 to 0.753 ms. Across eight Far pairs, median FPS went from 68.18 to
+67.94 and frame p99 rose from 17.12 to 17.43 ms. Four pairs with the same
+baseline binary also showed variation in the longest frames. The native tests
+now cover overlapping Player areas, distant candidates, and collisions in the
+packed coordinate hash.
+[Spawning and Far measurements](https://github.com/frankischilling/minecraft-c/blob/b1f14255ca07dd27645553dc416c503007f07400/docs/performance/client-frame-baseline.md#spawn-candidate-indexing-trial)
+
 ## Saved light during propagation
 
 Once Chunk acquisition returns, the saved-light query checks the Store
