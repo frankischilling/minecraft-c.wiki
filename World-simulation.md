@@ -1,5 +1,45 @@
 # World simulation
 
+## Camera recentering and section sorting
+
+Recentering computes wrapped grid indices with unsigned arithmetic and
+handles unchanged section positions inline. The distance sort reuses
+squared distances within a single call in a 256-entry, 4 KiB cache. Each
+hit verifies the section pointer, and each comparison still subtracts
+and rounds the distances in the same way. Sorts under 64 entries use the
+direct comparator.
+
+Twelve paired Windows MSVC Release runs used synthetic grids on one
+logical CPU of an Intel Core i9-10900F. In the recenter workload, section
+positions stayed fixed. Bounds, diagnostics, and section state matched,
+including the case with a missing final section.
+
+| Recentering workload | Before (ns per section) | After (ns per section) |
+| --- | ---: | ---: |
+| 200 sections | 10.66 | 3.62 |
+| 2,312 sections | 13.82 | 7.48 |
+| 8,712 sections | 14.63 | 8.13 |
+| 8,712 sections, missing final section | 14.53 | 7.94 |
+
+The separate sorting benchmark timed resetting the input array and
+sorting it. The final section order matched in every case.
+
+| Sort workload | Before (µs) | After (µs) |
+| --- | ---: | ---: |
+| 200 sections in spatial order | 31.78 | 12.68 |
+| 200 sections already sorted | 4.13 | 2.37 |
+| 2,312 sections after a grid shift | 456.40 | 274.62 |
+| 8,712 sections in spatial order | 2,021.28 | 1,096.96 |
+| 8,712 sections after a grid shift | 1,916.55 | 1,178.39 |
+| 8,712 sections already sorted | 190.26 | 108.54 |
+
+Eight focused tests passed on Windows and WSL2 with Clang sanitizers,
+including moving sections and retaining the completed prefix after a
+device-path failure. The CPU fixture checks colliding cache entries,
+stable ties, camera and section changes between sorts, and invalid
+floating-point settings.
+[Recentering and sort code and regression checks](https://github.com/frankischilling/minecraft-c/commit/55008820304b677c54549e846922c1f97d3d4a9d)
+
 ## Dirty section marking and polling
 
 Terrain submission checks the renderer array length once before its ten
