@@ -1,5 +1,26 @@
 # World simulation
 
+## Brightness during section rebuilds
+
+Brightness queries acquire the Dimension hold and capture the current
+light table in one call. Packed light reads record a child diagnostic
+when a read fails. Signed-limit tests cover wrapped subtraction and the
+first large result that a 16-entry brightness table rejects.
+
+Eight alternating MSVC Release pairs on an Intel Core i9-10900F ran
+56 samples per build. Each sample read 65,536 points across nine authored,
+leased Chunks. Outputs, ownership receipts, and skylight side effects
+matched.
+
+| Query | Before median (ns) | After median (ns) |
+| --- | ---: | ---: |
+| Brightness | 59.45 | 53.04 |
+| Minimum brightness | 59.70 | 53.17 |
+
+The benchmark times the getter loop. Six focused tests passed on Windows
+and six passed on WSL2 with Clang sanitizers.
+[Brightness query changes](https://github.com/frankischilling/minecraft-c/commit/7d2ded15416c1ccd1ed552abc7db0ed86bb23b2f)
+
 ## Unload queue validation and render material queries
 
 Pending queues above 16 keys now check for duplicates in batches of
