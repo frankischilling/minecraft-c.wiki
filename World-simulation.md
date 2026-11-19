@@ -1,5 +1,21 @@
 # World simulation
 
+## Saved light during propagation
+
+Once Chunk acquisition returns, the saved-light query checks the Store
+and reads the Chunk during the callback-free portion of the call.
+The authored 31,936-cell drain fell from 18.36 to 16.38 ms at the median
+and from 22.18 to 17.66 ms at p95. The light planes, acquisition counts
+and failure receipts matched. [Drain and scalar measurements](https://github.com/frankischilling/minecraft-c/blob/198e7a0fe89216761feb8bf4478e2ca09981350d/docs/performance/world-queries.md#saved-light-reads-after-acquisition)
+
+## Nearby entities during collision queries
+
+Collision queries validate the gathered list's backing arrays once.
+Each candidate is checked when its occurrence is read. In eight
+Windows Release pairs, median time with 64 overlapping occurrences
+fell from 8.60 to 6.65 µs. The eight-occurrence case fell from 5.13
+to 4.80 µs. [Collision measurements](https://github.com/frankischilling/minecraft-c/blob/2a24005aef9ffbe1ddb0f6bded69de27fdeb5afe/docs/performance/mob-tick-diagnostics.md#nearby-list-reads-during-collision-queries)
+
 ## Air scans during section rebuilds
 
 The renderer looks up the block array once per chunk along an X run.
