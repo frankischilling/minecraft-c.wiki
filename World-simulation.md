@@ -1,5 +1,18 @@
 # World simulation
 
+## Display-list recording and cache lookup
+
+Recording copies vertex bytes into their allocated storage after
+initializing the command header. A recorded draw can remember a
+confirmed cache slot inside the existing 56-byte command.
+
+In the CPU benchmark, resident lookup took 13.20 ns, down from 18.87 ns.
+Collision churn took 27.25 ns, up from 26.80 ns. On an authored RTX 3060
+scene, warm median frame time fell from 0.549 to 0.541 ms. Rebuilt
+profiles had lower p95 and little change in median frame time.
+Framebuffer hashes and submission order matched in every pair.
+[Paired measurements](https://github.com/frankischilling/minecraft-c/blob/e2a9059cf23c7d3a680615d115890ef815dbc4e2/docs/client/world-renderer.md#display-list-recording-and-cache-lookup)
+
 ## Lit display-list uniforms
 
 Later draws in the same lit replay skip 12 texture, alpha and fog
