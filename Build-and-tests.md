@@ -1,5 +1,13 @@
 # Build and tests
 
+## Chunk-storage guard mutations
+
+The guards pack temporary mutations with zlib's speed preset and
+verify the same raw bytes and hashes. Across four Windows pairs,
+the 35 Python guards took 13.61 seconds, down from 15.85.
+The native chunk-storage replay passed on Windows and WSL2.
+[Paired timings](https://github.com/frankischilling/minecraft-c/blob/093be209f0785f98e9e60ba3c5652024d3607112/docs/performance/reference-readers.md#chunk-storage-fixture-mutations)
+
 ## Region header validation
 
 The region writer checker decodes signed header words directly and
