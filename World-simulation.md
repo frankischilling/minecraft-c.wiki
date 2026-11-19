@@ -1,5 +1,17 @@
 # World simulation
 
+## Sparse vertex cache groups
+
+The eviction index reads occupied slots directly when a group is at
+most half full. Denser groups keep sequential reads. Occupancy adds
+576 bytes of CPU storage per cache.
+
+In twelve paired WSL2 runs with stubbed GL, regular pressure fell from
+37.10 to 18.63 ms and mixed pressure from 32.25 to 18.69 ms. A densely
+filled workload and 4.2 million cache hits each changed by less than 1%.
+Upload counts, deletion order and final cache hashes matched.
+[Occupancy measurements and cache policy](https://github.com/frankischilling/minecraft-c/blob/527af4ed72ffd9af8e6f1e917b37886c63c7e249/docs/client/world-renderer.md#vertex-cache-evictions)
+
 ## Vertex buffer eviction index
 
 The eviction index updates changed groups and their ancestors in a binary
