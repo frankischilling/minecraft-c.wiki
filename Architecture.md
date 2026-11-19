@@ -1,5 +1,17 @@
 # Systems and subsystems
 
+## Tessellator lookup during section compilation
+
+The ready Tessellator lookup clears the caller’s error record directly. On
+Windows MSVC Release, lookup time fell from 29.64 to 12.05 ns. Flat section
+compiles took 5–6% less time in both fixed workloads. Ambient-occlusion
+compile results and the two Far movement pairs varied. All four moving runs
+completed with the same save position and World time. [Measurements](https://github.com/frankischilling/minecraft-c/blob/6d1c2657827c82ebf162f156f7481e59fd8f0cb1/docs/performance/chunk-rendering.md#tessellator-lookup-during-section-compilation).
+
+The Far moving trace spent 7.689 ms at the median inside section compilation
+after a two-second warmup. The rest of the dirty-queue update took 0.155 ms at
+the median. [Frame trace](https://github.com/frankischilling/minecraft-c/blob/6d1c2657827c82ebf162f156f7481e59fd8f0cb1/docs/performance/client-frame-baseline.md#compile-and-dirty-queue-timing-during-movement).
+
 ## ChunkCache diagnostics and terrain vertices
 
 ChunkCache keeps the first successful acquisition diagnostic and initializes
