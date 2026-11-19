@@ -1,5 +1,15 @@
 # Build and tests
 
+## Linux locale for native replays
+
+The held-item attack and plant lifecycle drivers use the built-in C locale
+for their authored English fixtures. On WSL2 with Clang ASan/UBSan, the
+held-item replay took 9.09 seconds, down from 43.84, and the plant replay
+took 12.14 seconds, down from 29.78. The 422 held-item rows, three Cow audits
+and both plant packets passed. Separate registry tests passed for C.UTF-8
+and invalid-category fallback.
+[Locale measurements](https://github.com/frankischilling/minecraft-c/blob/63b78da3f25ea3f7e1107d632b78fa3350df4ddd/docs/performance/reference-readers.md#locale-selection-for-native-replays)
+
 ## Plant lifecycle replay
 
 The same 332 corruption and malformed-input guards took 1.93 CPU seconds
