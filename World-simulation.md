@@ -1,5 +1,16 @@
 # World simulation
 
+## Vertex cache age tracking
+
+A touch marks a clean group for rescan when its current victim
+changes age or a timestamp moves backward. The eviction control
+checks a non-victim becoming oldest at timestamp wrap.
+
+In the mixed CPU workload, victim selection every 16 touches
+fell from 119.42 to 15.00 ns per step. Warm touches went from
+2.55 to 2.66 ns per step. Victim order and final timestamps matched.
+[Pressure measurements](https://github.com/frankischilling/minecraft-c/blob/955e0dfe306f9e1255ea020345e4b3af1795150c/docs/client/world-renderer.md#age-updates-under-eviction-pressure)
+
 ## Cache slot retirement
 
 A successful vertex upload records its slot on the draw command.
