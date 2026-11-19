@@ -1,5 +1,36 @@
 # World simulation
 
+## Synthetic terrain frame timing
+
+The asset-free Windows benchmark renders both terrain passes in a hidden
+384×384 OpenGL window, then waits for GPU completion with `glFinish`.
+Each pass submits the same 98 visible sections. The moving-camera mode
+alternates the vertical camera position by five blocks, triggering
+recentering and sorting while section origins stay fixed. Simulation,
+presentation, and framebuffer readback are outside the timer.
+
+The comparison used an Intel Core i9-10900F with the render thread pinned
+to one logical CPU and a GeForce RTX 3060 running OpenGL 3.3 on NVIDIA
+driver 581.42. Five renderer translation units and their shared private
+header came from each measured revision, `18cb498a` and `55008820`. Both
+variants used the same fixture and remaining MSVC Release libraries.
+
+Each cell reports the median across eight paired runs for that workload.
+Each process discarded 40 warmup frames and timed 160 frames. Terminal
+RGBA hashes, pixel coverage, final section order, queue counts, and
+per-pass dirty-poll cursor hashes matched.
+
+| Grid | Camera | Before p50 (ms) | After p50 (ms) | Before p95 (ms) | After p95 (ms) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 17×17×8 | Fixed | 1.072 | 1.049 | 1.449 | 1.445 |
+| 17×17×8 | Moving | 1.210 | 1.148 | 1.590 | 1.535 |
+| 33×33×8 | Fixed | 1.187 | 1.229 | 1.595 | 1.616 |
+| 33×33×8 | Moving | 1.793 | 1.542 | 2.255 | 1.931 |
+
+The moving-camera results improved at both grid sizes. Fixed-camera
+results varied across workloads and between repeat cohorts.
+[Benchmark build and usage](https://github.com/frankischilling/minecraft-c/blob/a0c9e8b251f99c4dd8840f86896c3a97f2545a6f/tests/benchmarks/client_frames.md#synthetic-terrain-frames)
+
 ## Camera recentering and section sorting
 
 Recentering computes wrapped grid indices with unsigned arithmetic and
