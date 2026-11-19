@@ -1,5 +1,18 @@
 # Systems and subsystems
 
+## ChunkCache diagnostics and terrain vertices
+
+ChunkCache keeps the first successful acquisition diagnostic and initializes
+retained construction and cleanup records directly. Median time to create
+and retire a 3 × 3 cache fell from 3.477 to 1.707 µs. Terrain vertices reuse
+the scene hold where the canonical buffer has room. In fixed work, median
+time moved from 40.04 to 26.84 ns per vertex. [Measurements](https://github.com/frankischilling/minecraft-c/blob/de712fdae7a96ecc38a8734352f8db6db1fb6e0a/docs/performance/chunk-rendering.md#chunkcache-construction-and-retirement-diagnostics).
+
+The native Far routes completed movement, saves and reload. The short
+pairs showed similar frame rates, with median p99 rising from 16.69 to
+16.89 ms. One longer pair returned 201.02 and 198.79 FPS, with p99 of
+17.86 and 17.84 ms. [Native frame checks](https://github.com/frankischilling/minecraft-c/blob/de712fdae7a96ecc38a8734352f8db6db1fb6e0a/docs/performance/chunk-rendering.md#native-far-frame-checks).
+
 ## Resident Chunks during Far travel
 
 A straight route on the authored floor exhausted the 1,024-entry provider
