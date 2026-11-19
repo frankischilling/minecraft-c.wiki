@@ -9,6 +9,17 @@ and frame p95 fell from 17.16 to 15.96 ms. Frame p99 fell across all
 eight pairs and rose slightly in the four-pair repeat cohort.
 [Fixture and frame measurements](https://github.com/frankischilling/minecraft-c/blob/97cf38a93a76fedffcf314acef1602db91921573/docs/performance/client-frame-baseline.md#complete-frames-with-authored-assets)
 
+## Section compiles at Far distance
+
+On the authored Far-distance save, section compiles accounted for
+8.69–8.80 ms of the median frame in three profiles. The renderer now
+uses the Block description already read for pass selection. Across
+eight paired runs, median FPS rose from 67.93 to 69.21. Frame p99
+fell from 17.56 to 17.10 ms, and the median longest frame rose
+from 19.48 to 21.09 ms. Fixed section checks matched vertex counts
+and batch hashes.
+[Far benchmark and section controls](https://github.com/frankischilling/minecraft-c/blob/aa15f3906b6f300fe3f26dedce9868c25a7de434/docs/performance/client-frame-baseline.md#complete-frames-at-far-distance)
+
 ## Saved light during propagation
 
 Once Chunk acquisition returns, the saved-light query checks the Store
