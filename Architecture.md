@@ -1,5 +1,13 @@
 # Systems and subsystems
 
+## Scheduled drain during World tick
+
+World Tick reuses its scheduled-drain diagnostic record. The drain reads
+Block entries directly when the Registry is ready and idle. Eight paired
+Windows runs reduced empty-queue tick time from 8.78 to 7.49 µs and time for
+ticks releasing 192 pressure plates from 1.647 to 1.614 ms. Callback order,
+released metadata, and World time matched. [Measurements and scope](https://github.com/frankischilling/minecraft-c/blob/a225b83fc58ea281d73344f503e727a09ff7eec0/docs/world/scheduling.md#scheduled-drain-during-world-tick).
+
 ## Tessellator colors and terrain selection
 
 Block-face colors reuse the scene's Tessellator hold. Terrain selection
