@@ -1,5 +1,17 @@
 # World simulation
 
+## Shared tile lists during rebuilds
+
+The renderer indexes shared tile occurrences in groups of 256 while
+rebuilding a section. It checks ownership for every row before removing
+any entries. A failed membership check keeps the failing row and the
+rest of the list in order, even across a group boundary.
+
+In 12 paired Windows Release runs, the median list update and retirement
+took 3.52 µs at 64 authored rows, down from 6.23 µs, and 0.125 ms at
+4,096 rows, down from 11.19 ms. Cases through eight rows varied by
+less than 1%. [Renderer measurements](https://github.com/frankischilling/minecraft-c/blob/6c99c82c1c4512871111b8ce715ce66bb70bb5d4/docs/client/world-renderer.md#dirty-chunk-compilation-at-far-distance)
+
 ## Vertex cache age tracking
 
 A touch marks a clean group for rescan when its current victim
