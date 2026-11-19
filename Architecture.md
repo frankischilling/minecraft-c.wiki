@@ -1,5 +1,17 @@
 # Systems and subsystems
 
+## World Entity diagnostics and Windows audio output
+
+The World reuses the cleared action portion of its Mob diagnostic across
+successful dispatches. Chunk acquisition and another Entity child end the
+reuse. In four Windows Release pairs, the fixed 64-Pig loop fell from 6.174
+to 5.949 ms per tick and the 64-Zombie loop fell from 6.986 to 6.860 ms.
+The actor, Random, Chunk and ownership records matched. [Measurements](https://github.com/frankischilling/minecraft-c/blob/ec8522a5fd90d28cec8b0639781e05ba954e1689/docs/world/entities.md#world-entity-tick-diagnostics).
+
+On Windows, OpenAL now writes its DLL directly beside the executables. A
+parallel client and test build that previously failed in the post-link copy
+passed, and the normal client opened its source menu. [Build setup](https://github.com/frankischilling/minecraft-c/blob/ec8522a5fd90d28cec8b0639781e05ba954e1689/docs/building.md).
+
 ## Tessellator lookup during section compilation
 
 The ready Tessellator lookup clears the caller’s error record directly. On
