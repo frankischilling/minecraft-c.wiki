@@ -1,5 +1,27 @@
 # World simulation
 
+## Tessellator quad conversion
+
+When both duplicate vertices fit in the buffer, the tessellator copies
+their position words and any enabled texture or color words together.
+Duplicate normal and padding words keep their existing contents. The
+per-word path still reports the first failed access and retains the
+writes that reached the buffer before it.
+
+Eight alternating Windows MSVC Release pairs on an Intel Core i9-10900F
+processed batches of 256 authored quads. Median CPU time per input
+vertex fell from 79.2 to 74.2 ns for converted position-only quads and
+from 86.1 to 75.5 ns for converted quads with texture, color and normal
+state enabled. The no-conversion control stayed within 72–74 ns.
+
+Eight further alternating pairs compiled a 512-block section into
+display lists. Flat shading fell from 0.997 to 0.944 ms at the median.
+Ambient occlusion fell from 2.088 to 1.987 ms. Display list counts and
+vertex byte hashes matched. The timings cover CPU work through
+compile-call retirement on a hidden context. Nine focused tests passed
+on Windows and nine passed on WSL2 with Clang sanitizers.
+[Quad conversion changes](https://github.com/frankischilling/minecraft-c/commit/949e953df0f03beaf826985e7b846f4802d178e9)
+
 ## Renderer setup in dense sections
 
 Ready application namespaces read the current ambient-occlusion setting
