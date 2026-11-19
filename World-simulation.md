@@ -1,5 +1,18 @@
 # World simulation
 
+## Cache slot retirement
+
+A successful vertex upload records its slot on the draw command.
+Retirement checks the payload in that slot before clearing it.
+The real device control checks publication on the first upload,
+and the CPU controls cover a stale index and retry after failure.
+
+The retire-and-rebuild CPU model took 24.48 ns per lookup, down from
+26.53 ns. Collision churn took 31.63 ns, up from 30.75 ns. On the
+authored RTX 3060 scenes, the largest rebuilt profile's p95 fell
+from 3.38 to 3.13 ms. Frame medians moved by at most 1.4%.
+[Paired results](https://github.com/frankischilling/minecraft-c/blob/a96215d19b5439bc3b36513e00f18f4486e14183/docs/client/world-renderer.md#cache-slot-publication-and-retirement)
+
 ## Display-list recording and cache lookup
 
 Recording copies vertex bytes into their allocated storage after
