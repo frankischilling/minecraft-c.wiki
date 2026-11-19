@@ -1,5 +1,13 @@
 # Build and tests
 
+## Plant lifecycle replay
+
+The same 332 corruption and malformed-input guards took 1.93 CPU seconds
+after the change, down from 5.99 seconds across four WSL2 pairs. This
+measurement covers the Python guards over captured native output. The full
+replay passed on Windows and Clang ASan/UBSan on WSL2.
+[Plant replay measurements](https://github.com/frankischilling/minecraft-c/blob/bed0cbe3fc8c9100c29a77ed92f943c20556b1fb/docs/performance/reference-readers.md#plant-lifecycle-replay)
+
 ## Chunk storage fixture checks
 
 The validator applies its existing 256-byte lookup table with Python's bulk
