@@ -1,5 +1,52 @@
 # World simulation
 
+## Font character lookup
+
+Drawing and measuring text search up to eight UTF-16 code units per
+comparison. The search returns the first matching index, including when
+the mapping repeats a code unit. It checks the final partial group
+without reading past the mapping.
+
+Twelve paired Windows MSVC Release runs measured text width with synthetic
+mappings and an authored atlas on one logical CPU of an Intel Core
+i9-10900F. Width checksums matched.
+
+| Workload | Before (ns per code unit) | After (ns per code unit) |
+| --- | ---: | ---: |
+| ASCII hits, 8 mapped units | 3.32 | 2.98 |
+| ASCII hits, 224 mapped units | 23.81 | 7.36 |
+| Mixed hits and misses, 224 mapped units | 43.36 | 14.23 |
+| All hits in the first slot, 224 mapped units | 1.33 | 1.74 |
+
+Three focused font tests passed on Windows and WSL2 with Clang ASan and
+UBSan, including the authored OpenGL fixture. The CPU regression test
+covers empty mappings, short tails, duplicate entries and surrogate units.
+[Font lookup code and regression checks](https://github.com/frankischilling/minecraft-c/commit/18cb498abfa09ed34520445c3e5434b50175665f)
+
+## Texture color conversion
+
+Texture upload reads the anaglyph flag once per image. Dynamic upload reads
+the flag once per effect occurrence, before that occurrence updates. The
+transfer buffer and subsequent graphics calls retain their existing order.
+
+Twelve paired Windows MSVC Release runs on one logical CPU of an Intel
+Core i9-10900F timed the pixel copy and color conversion for synthetic
+images. Output bytes matched in every case.
+
+| Pixels | Settings | Before (ns per pixel) | After (ns per pixel) |
+| ---: | --- | ---: | ---: |
+| 4 | Anaglyph off | 6.23 | 3.19 |
+| 65,536 | Absent | 1.38 | 1.37 |
+| 65,536 | Anaglyph off | 4.94 | 1.39 |
+| 65,536 | Anaglyph on | 5.45 | 2.61 |
+| 1,048,576 | Anaglyph off | 5.21 | 1.33 |
+| 1,048,576 | Anaglyph on | 5.79 | 2.82 |
+
+Seven focused tests passed on Windows and WSL2 with Clang ASan and UBSan.
+They cover settings, dynamic uploads, failure prefixes, and OpenGL texture
+readback.
+[Texture conversion code](https://github.com/frankischilling/minecraft-c/commit/a94176feef2f943370ee2ae4198aee38aafb4b51)
+
 ## Terrain batch selection
 
 Terrain submission validates the selected list once per entry and compares
