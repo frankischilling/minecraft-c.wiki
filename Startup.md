@@ -7,8 +7,8 @@ No original archive, launcher, JVM or account service is required after import.
 
 Existing Worlds can be selected from the menu. The loaded client connects
 physical input, Player and World ticks, targeting, terrain, Mob drawing, HUD,
-particles and the first-person hand. The current native interaction scenarios
-use Tiny render distance and authored saved inputs.
+particles and the first-person hand. The interaction fixtures below use authored
+saves and cover individual paths through the loaded client.
 
 ## Qualified interaction paths
 
@@ -32,15 +32,26 @@ Each linked contract records its exact verification scope and retained failures.
 Component tests, static original-bytecode identities, executed original
 comparisons and native graphical scenarios provide separate evidence.
 
+## World reload and Far travel
+
+From the third load onward, the client can reclaim a superseded World after
+renderer handover. A retained Player or another external owner defers the
+reclaim. Two Windows ten-load runs with test assets each finish with eight
+reclaimed and two live World graphs. The held-Player run also confirms that a
+later load retries the deferred graph. [World ownership and reload tests](https://github.com/frankischilling/minecraft-c/blob/80bb43c1c7b0a3a879d5d4b344f49ea9149ce2a0/docs/client/terminal-retirement.md#superseded-world-storage-during-play)
+
+A Windows Far-distance run on an authored floor completed 75 seconds and
+1,500 World ticks. It traveled 323.53 blocks, reached 1,204 resident Chunks
+and saved through the normal menu. A new process loaded a copy of that save
+and advanced another 200 ticks. [Far travel and save evidence](https://github.com/frankischilling/minecraft-c/blob/bb76aeb72e01761e8e8af6b2006e35f508bee9a0/docs/client/renderer-frames.md#resident-chunk-capacity-during-far-travel)
+
 ## Remaining work
 
 The client remains pre-playable. General tools, combat, Inventory UI, remaining
 Item/Block overrides, broader vehicle behavior, focus/native-close behavior,
 unrestricted reselection and extended play still need work or qualification.
-The loader has no fixed session count limit. Old World graphs remain allocated
-until shutdown; reclaiming them during play remains unfinished.
-Linux loaded gameplay, default-Far performance and complete original pixel/audio
-and save-interoperability comparisons remain unqualified.
+Extended Linux play, Far-distance results across ordinary terrain, and complete
+original pixel, audio and save-interoperability comparisons remain unqualified.
 
 [Current status](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/status.md)
 and the [parity matrix](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/parity.md)
