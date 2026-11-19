@@ -1,5 +1,14 @@
 # World simulation
 
+## Complete frames with authored assets
+
+The native benchmark runs gameplay ticks, draws the World and HUD, and
+swaps buffers using a generated save and procedural textures. Across
+eight alternating Windows pairs, median FPS rose from 114.8 to 129.0
+and frame p95 fell from 17.16 to 15.96 ms. Frame p99 fell across all
+eight pairs and rose slightly in the four-pair repeat cohort.
+[Fixture and frame measurements](https://github.com/frankischilling/minecraft-c/blob/97cf38a93a76fedffcf314acef1602db91921573/docs/performance/client-frame-baseline.md#complete-frames-with-authored-assets)
+
 ## Saved light during propagation
 
 Once Chunk acquisition returns, the saved-light query checks the Store
