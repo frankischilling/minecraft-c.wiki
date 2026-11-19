@@ -1,5 +1,16 @@
 # Systems and subsystems
 
+## Display guards and normal arrays
+
+Context acquisition reads the active flags from the Display's SDK input
+and update owners. Direct and uncached draws use SSE2 to convert three
+normal bytes together. The guard took 16.93 to 3.21 ns in a ready Display,
+and packed conversion took 39–62% less CPU time in the four timed modes.
+
+In the authored Far scene, both changes took early median p99 from 16.39
+to 15.77 ms. Settled median FPS rose from 420.88 to 430.94 and p99 fell
+from 7.03 to 6.98 ms. [Display measurements](https://github.com/frankischilling/minecraft-c/blob/3339393c67b86b05ec0c54b12bd9855a24461e88/docs/client/display-sdk.md#display-operation-guard) · [Normal conversion checks](https://github.com/frankischilling/minecraft-c/blob/3339393c67b86b05ec0c54b12bd9855a24461e88/docs/client/lighting-raster.md#packed-normal-array-conversion).
+
 ## Cloud Tessellator admission
 
 Cloud vertices use RenderGlobal's retained class hold when the canonical
