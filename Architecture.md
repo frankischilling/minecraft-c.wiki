@@ -1,5 +1,14 @@
 # Systems and subsystems
 
+## Lighting admission and Chunk byte reads
+
+Lit batches reuse two successful normal proofs for bit-identical inputs.
+Chunk byte reads build the same signed index with fixed-width shifts. In
+four settled Far pairs, FPS rose from 431.56 to 450.15 and p99 fell from
+6.20 to 6.03 ms. During section compilation, the three shorter-warmup
+pairs yielded 74.65 to 74.30 FPS and 15.49 to 15.97 ms p99.
+[Frame and lighting measurements](https://github.com/frankischilling/minecraft-c/blob/3b4c095e1e847e3445d96be5bbb4576b97e79759/docs/performance/chunk-rendering.md#lighting-admission-for-repeated-normals) · [Chunk byte measurements](https://github.com/frankischilling/minecraft-c/blob/3b4c095e1e847e3445d96be5bbb4576b97e79759/docs/performance/world-queries.md#fixed-width-chunk-byte-indices).
+
 ## Settled Far culling and random display
 
 The culling loop reuses each validated section through the bounds test.
