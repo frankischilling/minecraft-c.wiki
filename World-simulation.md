@@ -1,5 +1,30 @@
 # World simulation
 
+## Renderer setup in dense sections
+
+Ready application namespaces read the current ambient-occlusion setting
+under one mutex acquisition. The ordinary path handles class initialization
+and reports retain failures. EntityRenderer prepares its active-use
+diagnostic only when the caller supplies output storage.
+
+Eight alternating Windows MSVC Release pairs on an Intel Core i9-10900F
+measured 96 compiles per process after 24 warmup compiles. Display list
+counts and vertex hashes matched for each authored 16×16×16 section.
+
+| Section | Before median (ms) | After median (ms) |
+| --- | ---: | ---: |
+| 64 blocks, flat | 0.238 | 0.225 |
+| 512 blocks, flat | 1.106 | 1.010 |
+| 64 blocks, ambient occlusion | 0.455 | 0.442 |
+| 512 blocks, ambient occlusion | 2.167 | 2.047 |
+
+The isolated read of the published ambient-occlusion setting fell from
+about 134 to 34 ns. EntityRenderer active use with no diagnostic output
+fell from about 58 to 1.7 ns. The section timings include compile-call
+retirement and cover rebuild work on a hidden context. Seven focused
+tests passed on Windows and seven passed on WSL2 with Clang sanitizers.
+[Renderer setup changes](https://github.com/frankischilling/minecraft-c/commit/8574dee518c31047191c6ca04397ada1dda83030)
+
 ## Air runs in section compilation
 
 The compiler scans each run of air cells through one ChunkCache call.
