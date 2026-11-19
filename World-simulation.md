@@ -1,5 +1,29 @@
 # World simulation
 
+## Nearby entity slice reads
+
+Nearby and class-filtered queries validate each Chunk-owned slice once.
+Appends use separate destination storage. The queries retain the order and
+duplicates of an aliased slice, and a malformed later slice leaves earlier
+matches in place.
+
+Twelve alternating Windows MSVC Release pairs timed the nearby gather loop
+with eight synthetic slices on one pinned logical CPU. The mixed workload
+returned 48 of 768 candidates in every run. Result order, retained holds,
+and final diagnostic positions matched. Timing covers the gather loop
+without Chunk acquisition or whole-frame work.
+
+| Workload | Before (ns per candidate) | After (ns per candidate) | Reduction |
+| --- | ---: | ---: | ---: |
+| 8 candidates, none matched | 10.79 | 5.93 | 45.0% |
+| 768 candidates, none matched | 6.95 | 2.90 | 58.3% |
+| 768 candidates, 48 matched | 8.86 | 4.54 | 48.7% |
+
+Eighteen focused checks passed on Windows and under WSL2 Clang sanitizers.
+The nearby fixture passed its new alias, malformed-extent, and terminal
+index checks against the preceding and current Windows builds.
+[Slice validation and regression checks](https://github.com/frankischilling/minecraft-c/commit/cd101e40e90aed1fc6a6582253c7741b5c4bf748)
+
 ## Draw attribute snapshots
 
 The draw path snapshots current attributes, lighting, and the current
