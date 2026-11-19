@@ -1,5 +1,17 @@
 # World simulation
 
+## Camera movement and the dirty queue
+
+Sorting uses a larger distance cache and hardware truncation for
+in-range comparisons. Recentering reuses Z positions within a grid.
+In the 1,024-frame terrain runs, horizontal movement fell from
+1.354 to 1.234 ms at the median and from 2.149 to 1.956 ms at p99.
+The smaller grid's p99 moved from 0.470 to 0.480 ms.
+
+The dirty-queue scan reuses distances during classification.
+The 4,096-entry authored case took 40.19 µs, down from 80.34 µs.
+[Terrain and queue measurements](https://github.com/frankischilling/minecraft-c/blob/e6b8c42d2d7588554eebb82c7aac8fd5ee743cca/docs/client/world-renderer.md#camera-movement-and-the-dirty-queue)
+
 ## Shared tile lists during rebuilds
 
 The renderer indexes shared tile occurrences in groups of 256 while
