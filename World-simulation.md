@@ -1,5 +1,42 @@
 # World simulation
 
+## Display list replay state
+
+Each replay uploads its projection and modelview on the first draw, then
+refreshes only the matrix affected by a reached transform or pop. The
+provoking-vertex convention is also set on the first draw of each replay.
+Range lookup can reuse the containing range for consecutive names within
+that replay. Name validation and command execution keep their original
+order.
+
+Eight paired Windows MSVC Release runs measured the fixed-camera terrain
+fixture on a GeForce RTX 3060. Each frame still issued 196 draws and
+produced matching framebuffer and section-order hashes. Matrix uploads
+fell from 392 to 16 per frame. Provoking-vertex calls fell from 196 to 8.
+Median submission time on the 33×33×8 grid fell from 0.389 to 0.380 ms.
+GPU completion accounted for about 0.80 ms, and differences in total
+frame time were small across runs.
+
+A separate WSL2 GCC `-O2` benchmark used empty defined lists to isolate
+range lookup. Eight paired samples compared the same 5,408 names per
+replay. The differential harness matched the executed prefix and error
+details in 60,000 synthetic cases.
+
+| Names and registered ranges | Before (ns per name) | After (ns per name) |
+| --- | ---: | ---: |
+| All in the oldest of 8 ranges | 7.64 | 1.17 |
+| All in the oldest of 128 ranges | 119.21 | 1.18 |
+| Groups of eight across 128 ranges | 62.36 | 9.43 |
+| Alternating oldest and newest | 61.42 | 62.82 |
+| Round robin across 128 ranges | 71.64 | 74.58 |
+| Single name in the newest range | 3.07 | 3.94 |
+
+Eleven focused tests passed on Windows and WSL2 with Clang sanitizers.
+The device fixture checks both matrix stacks, caller state changes
+between replay calls, and the reached draw prefix for undefined,
+retired, and negative names.
+[Display list replay code and checks](https://github.com/frankischilling/minecraft-c/commit/a78a3d496daac50cef0592318a6d6c42111f0bbf)
+
 ## Synthetic terrain frame timing
 
 The asset-free Windows benchmark renders both terrain passes in a hidden
