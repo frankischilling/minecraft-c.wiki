@@ -6,8 +6,8 @@ Repeated Tiny/Far changes exhausted the 8 MiB renderer arena on the sixth
 change. The renderer now releases older grids once the renderer arrays and
 the selected and dirty lists no longer reference them. The authored Windows
 test completed 12 changes and peaked at 4,207,616 bytes with a grid still
-selected. Median FPS in four matched steady Far pairs was 72.21 before and
-72.23 after. [Ownership details and benchmark](https://github.com/frankischilling/minecraft-c/blob/6aaffc4be1e1ad114106a5e88d3f84e2bb4bd858/docs/performance/chunk-rendering.md#render-distance-rebuilds).
+selected. Median FPS in four matched Far pairs was 72.21 before and 72.23
+after. The camera stayed fixed while section updates continued. [Ownership details and benchmark](https://github.com/frankischilling/minecraft-c/blob/911d56beb4b04f387a3cfb223bed2939bf190186/docs/performance/chunk-rendering.md#render-distance-rebuilds).
 
 The [Piston path](Pistons) shares the actual World mutation, TileEntity and
 renderer owners. Lever metadata can synchronously enter a Piston event before
