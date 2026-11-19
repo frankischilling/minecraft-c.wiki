@@ -1,5 +1,30 @@
 # World simulation
 
+## Dirty queue compaction
+
+The selector validates the dirty queue before classification and again after
+compilation. Compaction preserves the order of survivors and clears the
+vacated tail in one pass. The queue records each removal. Clearing the dirty,
+selected, or TileEntity list drops its old entries and records one change.
+
+Twelve alternating Windows MSVC Release pairs timed 256 updates of 6,144
+synthetic queue entries after 64 warm-up updates. Each process pinned one
+logical CPU. Both builds matched remaining counts, queue order, and compile
+order. The sparse case removed 96 already-clean entries and used the
+compiler's early return. The timings cover queue work without mesh generation
+or GPU draws.
+
+| Workload | Before (ns per entry) | After (ns per entry) | Reduction |
+| --- | ---: | ---: | ---: |
+| All hidden, no removals | 8.42 | 5.98 | 29.0% |
+| Sparse, 96 removals | 66.85 | 62.41 | 6.7% |
+
+Nine focused checks passed on Windows MSVC Release and WSL2 Clang with
+ASan, UBSan, and Mesa 25.2.8. The rebuild control checks that a completed
+dirty-list clear survives a later TileEntity-list failure. Queue tests
+check tail references and modification-counter wraparound.
+[Dirty queue contract](https://github.com/frankischilling/minecraft-c/blob/63689857f48a1f8cc8f2277b162ce64ba4c91a80/docs/client/chunk-compilation.md#selection-and-source-effects)
+
 ## Terrain selection
 
 Terrain submission classifies each section once per pass. The opaque pass
