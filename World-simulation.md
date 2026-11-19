@@ -1,5 +1,14 @@
 # World simulation
 
+## Air scans during section rebuilds
+
+The renderer looks up the block array once per chunk along an X run.
+It stops at the first non-air block or unreadable cell. On an authored
+15×16×15 section, the Windows Release median fell from 24.0 to 11.1 µs
+when empty and from 253.7 to 239.4 µs with 64 blocks. The filled fixture
+took 2.443 ms, down from 2.467 ms. The first vertex batch matched in both
+populated fixtures. [Section compilation measurements](https://github.com/frankischilling/minecraft-c/blob/90acf9be0ae7c6f5bbf0ed74d53e229c5582f4a0/docs/client/world-renderer.md#dirty-chunk-compilation-at-far-distance)
+
 ## Texture and light state during replay
 
 Each replay samples the active texture unit and the first binding it
