@@ -1,5 +1,15 @@
 # Systems and subsystems
 
+## Cached lighting and warmup frames
+
+The cached light query branches on registry readiness before walking the
+live shape slots. Ambient occlusion writes its bookkeeping inline, and the
+Tessellator advances its vertex counters with fixed-width arithmetic. In
+four Far pairs with sections still compiling, median FPS rose from 74.51
+to 75.83 and p99 fell from 15.69 to 15.27 ms. Three settled pairs measured
+457.66 to 455.67 FPS and 5.94 to 5.96 ms p99.
+[Warmup and settled measurements](https://github.com/frankischilling/minecraft-c/blob/8abc9bf7e4df250da1552693950eeb51f9d91903/docs/performance/chunk-rendering.md#cached-lighting-and-tessellator-counters).
+
 ## Lighting admission and Chunk byte reads
 
 Lit batches reuse two successful normal proofs for bit-identical inputs.
