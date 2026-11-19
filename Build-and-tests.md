@@ -1,5 +1,13 @@
 # Build and tests
 
+## Callback helper compilation
+
+Each callback validation reads and fingerprints all six helper sources
+and runs them in fresh module namespaces. It reuses compiled code when
+the source bytes, filename and mode match. In three Windows pairs, the
+same 63 population tests took 54.0 seconds at the median, down from 66.1.
+[Timings and validation](https://github.com/frankischilling/minecraft-c/blob/c34a7c239f1ccac33ed270613ffe3cf62ab748b1/docs/performance/reference-readers.md#callback-helper-compilation)
+
 ## Callback protocol guards
 
 Each guard decodes fresh snapshot and trace documents from verified
