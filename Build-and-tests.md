@@ -1,5 +1,12 @@
 # Build and tests
 
+## Player sleep packet checks
+
+The mutation tests now decode a fresh tree from one serialized JSON packet.
+Both modes rejected all 668 corruptions. Local Windows elapsed time fell
+from 12.29 to 6.31 seconds in ordinary Python and from 12.58 to 6.58 seconds
+with `-O`. [Test measurements](https://github.com/frankischilling/minecraft-c/blob/7e5c1ffea1b5341907aa23529903090ba6b3325c/docs/wiki/Build-and-tests.md#player-sleep-packet-checks).
+
 ## Replay graph comparison
 
 The no-op boundary check copies the two outer dictionaries and removes the

@@ -1,5 +1,14 @@
 # Systems and subsystems
 
+## Block-read diagnostics during section builds
+
+The shared Chunk byte reader reports its result before callers build a
+diagnostic frame. Cached Block reads went from 7.33 to 6.02 ns in the
+ten-pair confirmation. Median early Far FPS rose from 73.92 to 75.99
+and p99 fell from 15.72 to 15.60 ms. The settled cohort measured
+458.43 to 457.07 FPS and 6.14 to 6.02 ms p99.
+[Frame and Block-read measurements](https://github.com/frankischilling/minecraft-c/blob/7e5c1ffea1b5341907aa23529903090ba6b3325c/docs/performance/chunk-rendering.md#block-read-diagnostic-setup).
+
 ## Cached lighting and warmup frames
 
 The cached light query branches on registry readiness before walking the
