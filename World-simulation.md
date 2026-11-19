@@ -1,5 +1,26 @@
 # World simulation
 
+## Tessellator context cleanup
+
+The tessellator releases a binding when its last resource user is gone.
+Vertex calls with no binding or with a live user skip the release work.
+A device test exercises both states and confirms that a source failure
+keeps its diagnostic when cleanup releases the last binding.
+
+Eight alternating Windows MSVC Release pairs on an Intel Core i9-10900F
+processed authored batches of 256 quads with no Display binding. The
+textured profile with color and normals fell from 74.8 to 56.0 ns per
+input vertex. Packed vertex hashes and counts matched.
+
+Eight further pairs rebuilt a 512-block section with a live scene lease.
+The median fell from 0.939 to 0.872 ms with flat shading and from 1.979
+to 1.909 ms with ambient occlusion. Display list counts and vertex bytes
+matched. The scene kept its context across rebuilds and released it on
+retirement. The benchmark measures rebuild CPU time on a hidden context.
+Eight focused tests passed on Windows and nine passed on WSL2 with
+Clang sanitizers.
+[Tessellator context cleanup changes](https://github.com/frankischilling/minecraft-c/commit/1cb98ae37f4403ee0dc1d15c8b1aa2355ee25d77)
+
 ## Tessellator quad conversion
 
 When both duplicate vertices fit in the buffer, the tessellator copies
