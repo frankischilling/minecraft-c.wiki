@@ -1,5 +1,17 @@
 # Systems and subsystems
 
+## Terrain selection and sustained movement
+
+The first selection loop checks the sorted terrain bounds once. CPU time
+per section fell 8.3–10.5% across two grids and both terrain passes. The
+fixed-work GPU replay fell 1.8–5.6% with matching pixels, section order and
+work counts. [Terrain selection measurements](https://github.com/frankischilling/minecraft-c/blob/37c9f85787d0efda3a3e323260ecc281769fcd2d/docs/performance/chunk-rendering.md#sorted-terrain-array-admission).
+
+The authored movement route completed 75 seconds and 1,499 World ticks,
+saved through the menu, reloaded and saved again 199 timed ticks later.
+A straight route into generated terrain stopped at a missing Bubble
+particle allocation after 1,338 timed ticks. [Movement and save results](https://github.com/frankischilling/minecraft-c/blob/37c9f85787d0efda3a3e323260ecc281769fcd2d/docs/client/renderer-frames.md#authored-forward-movement-and-reload).
+
 ## Tessellator error initialization and replay bindings
 
 Vertex admission clears the caller's error record in place. On MSVC,
