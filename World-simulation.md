@@ -13,6 +13,14 @@ profiles had lower p95 and little change in median frame time.
 Framebuffer hashes and submission order matched in every pair.
 [Paired measurements](https://github.com/frankischilling/minecraft-c/blob/e2a9059cf23c7d3a680615d115890ef815dbc4e2/docs/client/world-renderer.md#display-list-recording-and-cache-lookup)
 
+## Texture-coordinate conversion
+
+The Tessellator converts both UV coordinates together on its
+in-bounds path. The median textured CPU write fell from 5.45 to
+5.11 ns on WSL2 and from 5.10 to 4.71 ns on native Windows. Textured
+frame medians moved by less than 0.4% and framebuffer hashes matched.
+[CPU and frame measurements](https://github.com/frankischilling/minecraft-c/blob/343fe232ec7b267a7438dcd83b1969d12e4b7b2e/docs/client/world-renderer.md#texture-coordinate-conversion)
+
 ## Lit display-list uniforms
 
 Later draws in the same lit replay skip 12 texture, alpha and fog
