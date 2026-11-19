@@ -1,5 +1,19 @@
 # World simulation
 
+## One-quad vertex caching
+
+The cache now holds unlit batches as small as one expanded quad. The
+smallest entries use spare space and are reclaimed first when larger
+entries need it. The payload budget is 64 MiB.
+
+Ten paired Windows Release runs per authored profile on an RTX 3060
+matched framebuffer, section order, and submitted work. Median frame
+time fell from 3.637 to 0.522 ms with one and two quads per list, and from
+1.966 to 0.539 ms with 16 and one. The already-cached 16/3 control moved
+from 0.534 to 0.543 ms. The eviction and draw controls passed on Windows
+and Clang ASan/UBSan on WSL2.
+[Vertex cache policy and frame measurements](https://github.com/frankischilling/minecraft-c/blob/0cdd6857b5f159abdad6bdeffd4d8486f9130887/docs/client/world-renderer.md#vertex-cache-evictions)
+
 ## Unlit display-list replay
 
 Unlit replay snapshots the current color and normal when there are no
@@ -215,9 +229,9 @@ real OpenGL readback and terrain submission controls.
 
 ## Small recorded vertex batches
 
-The unlit vertex cache can now retain recorded batches with at least 18
-vertices. A smaller batch can use spare storage within the 64 MiB budget.
-A live batch with at least 96 vertices takes priority on a hash collision.
+This earlier unlit vertex cache admitted recorded batches with at least
+18 vertices. Smaller batches used spare storage within the 64 MiB budget.
+A live batch with at least 96 vertices took priority on a hash collision.
 
 Eight alternating MSVC Release pairs rendered each fixed-camera workload
 on the Intel Core i9-10900F and GeForce RTX 3060. Each process warmed up
