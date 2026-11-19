@@ -1,5 +1,13 @@
 # Systems and subsystems
 
+## Cached Block reads
+
+The cache reports the reached success site to public callers. Internal
+render calls write that diagnostic only when a read fails. Direct reads
+fell from 9.46 to 7.48 ns in six matched Windows pairs. During section builds,
+the Far scene moved from 72.83 to 73.43 median FPS across four pairs. After
+settling, median FPS was 431.67 before and 431.35 after. [Timing details](https://github.com/frankischilling/minecraft-c/blob/d08ef54c8b9580980f5fe38b009c039df2f40bee/docs/performance/chunk-rendering.md#direct-block-reads-during-section-compilation).
+
 ## Renderer grid retirement
 
 Repeated Tiny/Far changes exhausted the 8 MiB renderer arena on the sixth

@@ -1,5 +1,12 @@
 # Build and tests
 
+## Replay graph comparison
+
+The no-op boundary check copies the two outer dictionaries and removes the
+ordinals before comparing the complete graphs. On the same stored boundary,
+the copy-and-compare step fell from 156.03 to 4.55 ms across six Windows pairs.
+The full replay passed its eight corruption controls. [Test scope and timing](https://github.com/frankischilling/minecraft-c/blob/d08ef54c8b9580980f5fe38b009c039df2f40bee/docs/testing.md#population-fixture-validation-time).
+
 ## Callback helper compilation
 
 Each callback validation reads and fingerprints all six helper sources
