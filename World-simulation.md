@@ -1,5 +1,48 @@
 # World simulation
 
+## Shared tile occurrence validation
+
+Chunk compilation verifies ownership before compacting the shared tile entity
+list. The validation now checks up to 256 list entries per ledger scan,
+using the first active occurrence for each index. Lists with fewer than
+eight entries still use individual lookups.
+
+Twelve alternating Windows MSVC Release pairs timed the ownership check over
+synthetic ledgers.
+
+| Shared entries | Before (µs per validation) | After (µs per validation) |
+| ---: | ---: | ---: |
+| 1 | 0.00196 | 0.00371 |
+| 128 | 11.31 | 0.207 |
+| 1,024 | 720.29 | 4.12 |
+
+Four focused tests passed on Windows and WSL2 with Clang ASan and UBSan.
+The regression fixture covers duplicate occurrences in both ledger orders
+and a missing entry in the second scan.
+[Shared tile validation and regression checks](https://github.com/frankischilling/minecraft-c/commit/d790b7ab3e5921404f363b273ecb922217c37f14)
+
+## Live texture slot lookup
+
+The renderer keeps a 32-byte cache of recently resolved texture slots. It
+checks the current slot ID on every hit and clears the cache when retirement
+moves slot indices. Draws still query the GL binding and read the current
+sampler values.
+
+Twelve paired Windows MSVC Release runs timed binding and sampler lookups
+with stub GL callbacks. The sampler checksums matched.
+
+| Workload | Registered textures | Before (ns per lookup) | After (ns per lookup) |
+| --- | ---: | ---: | ---: |
+| First slot | 4 | 7.53 | 7.72 |
+| Repeated later slot | 32 | 17.34 | 7.98 |
+| Eight alternating texture IDs | 128 | 49.32 | 9.15 |
+| Untracked texture ID | 128 | 67.78 | 66.67 |
+
+Eight focused checks passed on Windows and WSL2 with Clang ASan and UBSan,
+including real OpenGL draw checks. The cache fixture covers colliding IDs,
+texture ID zero, slot compaction, and sampler changes after a cache hit.
+[Texture slot lookup and regression checks](https://github.com/frankischilling/minecraft-c/commit/34e5c64523914313516eaf9844a2b3fafc108c11)
+
 ## Nearby entity slice reads
 
 Nearby and class-filtered queries validate each Chunk-owned slice once.
