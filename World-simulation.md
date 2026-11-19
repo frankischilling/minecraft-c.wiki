@@ -1,5 +1,32 @@
 # World simulation
 
+## Terrain batch selection
+
+Terrain submission validates the selected list once per entry and compares
+batch coordinates after checking the receivers. It still examines every
+used batch in order. Batching and occlusion scheduling read coordinates
+directly from the retained camera entity.
+
+Twelve paired Windows MSVC Release runs used synthetic sections on one
+logical CPU of an Intel Core i9-10900F. The submission timer covered
+selection and batching up to a controlled stop at the first graphics
+call. Selected section order and batch list IDs matched. The distance
+timer used changing camera coordinates and verified matching result bits.
+
+| Workload | Before (ns per section) | After (ns per section) |
+| --- | ---: | ---: |
+| One section, one batch | 344.12 | 321.44 |
+| 128 sections, one batch | 47.55 | 41.65 |
+| 128 sections, four batches | 73.49 | 51.25 |
+| 1,024 sections, four batches | 69.67 | 47.66 |
+| Occlusion distance calculation | 19.56 | 6.46 |
+
+Seven focused checks passed on Windows and WSL2 with Clang ASan and UBSan.
+Windows exercised all 35 terrain submission rows. Software OpenGL on WSL2
+exercised 30 rows. The CPU fixture checks that distance uses updated camera
+coordinates and reports a missing camera at the expected point.
+[Terrain submission code and regression checks](https://github.com/frankischilling/minecraft-c/commit/2c46157590b8be5c9dc256c0b7fd40acf1c85960)
+
 ## Shared tile occurrence validation
 
 Chunk compilation verifies ownership before compacting the shared tile entity
