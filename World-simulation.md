@@ -83,6 +83,18 @@ mixed results. Three pairs with both paths in the same executable lowered
 p99 in every pair.
 [Spawning profile and frame measurements](https://github.com/frankischilling/minecraft-c/blob/e4fc8b884f54e1bff270fef5a2e25d99c1840bd6/docs/performance/client-frame-baseline.md#mob-spawning-position-reads)
 
+## Single-point Biome lookups
+
+A one-point octave fill samples directly and still clears the whole reused
+climate buffer. With 256-element buffers, 867 chunk Biome lookups took
+0.411 ms before and 0.372 ms after at the median. The climate values and
+Biome kinds matched in every fixed workload.
+
+Four settled Far pairs reduced median frame p99 from 7.65 to 7.24 ms.
+Two repeats with normal CMake libraries reduced it from 7.62 to 7.52 ms.
+FPS was nearly level in the first cohort and slightly lower in the repeats.
+[Biome and Far frame measurements](https://github.com/frankischilling/minecraft-c/blob/9530fac58d5a316df1661426f1d7bca90110eb2a/docs/performance/client-frame-baseline.md#single-point-biome-sampling)
+
 ## Saved light during propagation
 
 Once Chunk acquisition returns, the saved-light query checks the Store
