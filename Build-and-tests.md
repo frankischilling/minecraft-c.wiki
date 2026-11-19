@@ -1,5 +1,23 @@
 # Build and tests
 
+## Chunk storage fixture checks
+
+The validator applies its existing 256-byte lookup table with Python's bulk
+byte translation. Four alternating Windows pairs ran all 35 Python checks
+with the same fixtures. The median fell from 16.517 to 15.833 seconds, a
+4.1% reduction. Those timings cover the Python checks.
+
+| Pair | Before (s) | After (s) |
+| ---: | ---: | ---: |
+| 1 | 16.611 | 15.582 |
+| 2 | 16.635 | 15.944 |
+| 3 | 16.422 | 16.014 |
+| 4 | 16.204 | 15.722 |
+
+The full CTest passed on Windows and WSL2, including all 268 native
+comparisons and seven malformed-input guards.
+[Chunk storage validator](https://github.com/frankischilling/minecraft-c/commit/7f3cd6c424d60479108b17c4356e0bbd0270cde2)
+
 ## Region writer fixture checks
 
 The checker validates numeric types and compares the padding and other bytes

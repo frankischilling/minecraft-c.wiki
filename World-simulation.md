@@ -1,5 +1,33 @@
 # World simulation
 
+## Terrain selection
+
+Terrain submission classifies each section once per pass. The opaque pass
+uses that decision for both statistics and selection. The first failing array
+or pass check still reports the same diagnostic and preserves earlier counts
+and selected sections.
+
+Twelve alternating Windows MSVC Release pairs timed 256 batches of 6,144
+synthetic sections per process after 64 warm-up batches. The tests pinned one
+logical CPU and compared ordered section hashes, selected counts, and render
+counters. All matched. The harness stops before batching or issuing GPU work.
+Gameplay FPS remains unmeasured.
+
+| Sections | Pass | Before (ns per section) | After (ns per section) | Reduction | Selected per batch |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Empty | Opaque | 15.67 | 10.23 | 34.7% | 0 |
+| Empty | Translucent | 6.66 | 6.37 | 4.4% | 0 |
+| Mixed | Opaque | 31.24 | 17.40 | 44.3% | 1,882 |
+| Mixed | Translucent | 18.44 | 13.80 | 25.2% | 1,900 |
+| Populated | Opaque | 47.61 | 20.74 | 56.4% | 6,144 |
+| Populated | Translucent | 29.96 | 16.68 | 44.3% | 6,144 |
+
+Windows matched all 35 terrain device rows. The WSL2 sanitizer run matched
+the 30 ordinary rows on Mesa 25.2.8. Its context lacked the extension for the
+five remaining occlusion rows. The separate CPU occlusion and World-frame
+checks passed on both hosts.
+[Terrain submission and diagnostic contract](https://github.com/frankischilling/minecraft-c/blob/60f00d6ebea26695e6c813918661d0a1f23f9b77/docs/client/terrain-submission.md#subsets-and-tg-buffers)
+
 ## Tessellator vertex writes
 
 The tessellator validates the destination span and floating-point environment
