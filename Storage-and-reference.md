@@ -1,5 +1,13 @@
 # Storage and original references
 
+## Chunk fixture validation
+
+The validator reuses compiled helper code by filename and exact bytes, and
+uses the verified stream fingerprint when checking artifact inventories.
+Four Windows pairs reduced the complete wrapper's median from 19.44 to 16.98
+seconds. Each run completed all 268 native replay checks.
+[Measurements and checks](https://github.com/frankischilling/minecraft-c/blob/2be0f7aa1095072e9ff23e4dfe366a8c20f2a1de/docs/reference/storage.md#public-chunk-fixture-validation).
+
 ## Region header I/O
 
 Region opens now read the location and timestamp tables in two 4 KiB reads.
