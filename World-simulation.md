@@ -1,5 +1,16 @@
 # World simulation
 
+## Vertex buffer eviction index
+
+The eviction index updates changed groups and their ancestors in a binary
+tree. It adds 512 bytes of CPU storage and preserves eviction priority and
+slot order. In twelve WSL2 pairs with stubbed GL, regular cache pressure
+fell from 41.20 to 34.11 ms and mixed pressure from 39.61 to 33.66 ms.
+Both builds issued the same uploads and ordered deletions and ended with
+matching cache hashes. Seven focused tests passed per platform, including
+real OpenGL replay on Windows and Clang ASan/UBSan on WSL2.
+[Cache policy and pressure measurements](https://github.com/frankischilling/minecraft-c/blob/98ab13b83626dfaa0b8ebe50cc4d39ba30ee7b5f/docs/client/world-renderer.md#vertex-cache-evictions)
+
 ## One-quad vertex caching
 
 The cache now holds unlit batches as small as one expanded quad. The
