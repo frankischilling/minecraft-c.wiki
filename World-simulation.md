@@ -57,6 +57,19 @@ this scene. It checks the actual warmup duration and then measures ten
 seconds of ordinary gameplay with the fixed camera.
 [Far phase measurements and benchmark command](https://github.com/frankischilling/minecraft-c/blob/a8dfa3c6f88008c1d85da90e527ce8f7c151352c/docs/performance/client-frame-baseline.md#far-draw-display-swap-and-pacing)
 
+## Random block tick cost at Far distance
+
+Random block samples read the live tick flag directly when the Block
+registry is ready and idle. Registry initialization and failed reads use
+the checked path. Median random tick time fell from 2.20 to 1.61 ms for
+authored air and from 2.34 to 1.59 ms for stone. Fifteen World controls
+matched the native transcripts and all 75 observation hashes.
+
+On the settled Far scene, four pairs went from 407.88 to 415.59 FPS at
+the median and from 7.94 to 6.78 ms at frame p99. Three production pairs
+also lowered p99. Median frame time rose slightly in both cohorts.
+[Far frame and tick measurements](https://github.com/frankischilling/minecraft-c/blob/585897da6aa6aad873556fd15fbb6426753abe19/docs/performance/client-frame-baseline.md#random-block-ticks-after-far-settles)
+
 ## Saved light during propagation
 
 Once Chunk acquisition returns, the saved-light query checks the Store
