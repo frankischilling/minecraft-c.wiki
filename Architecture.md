@@ -1,5 +1,13 @@
 # Systems and subsystems
 
+## Settled Far culling and random display
+
+The culling loop reuses each validated section through the bounds test.
+The random-display sampler clears its diagnostic detail when a child
+or failure needs it. In four stationary Far pairs after the section queue
+drained, median FPS rose from 424.65 to 439.47 and p99 fell from 6.35 to
+6.11 ms. All eight runs completed 200 World ticks. [Frame and culling measurements](https://github.com/frankischilling/minecraft-c/blob/561571f5865c4375e90bc0e7e1afbe9d4968a02f/docs/performance/chunk-rendering.md#settled-far-culling-and-terrain-selection) · [Random-display measurements](https://github.com/frankischilling/minecraft-c/blob/561571f5865c4375e90bc0e7e1afbe9d4968a02f/docs/performance/random-display.md#detail-storage-on-block-dispatch).
+
 ## Cached Block reads
 
 The cache reports the reached success site to public callers. Internal
