@@ -1,5 +1,47 @@
 # World simulation
 
+## Tessellator vertex writes
+
+The tessellator validates the destination span and floating-point environment
+once for a complete vertex. The checked path preserves the first failing
+access and any attribute words written before that failure. Native controls
+cover a seven-word buffer, a short buffer, and rejected floating-point state.
+
+Twelve alternating Windows MSVC Release pairs called the public vertex APIs
+on one pinned logical CPU. Each timed run submitted 1,048,576 vertices in
+2,048-vertex batches after warming up. Both workloads emitted 3,072 vertices
+per batch. Vertex buffer hashes matched in every pair. These timings cover
+CPU submission without GPU draws. Gameplay FPS remains unmeasured.
+
+| Vertex attributes | Before (ns per vertex) | After (ns per vertex) | Reduction | Buffer hash |
+| --- | ---: | ---: | ---: | --- |
+| Position, UV, color, normal | 108.82 | 93.46 | 14.1% | `d797ee197e3ee325` |
+| Position only | 89.94 | 85.21 | 5.3% | `a991a6c6a437a325` |
+
+The pairs below are in run order. Within each pair, values show before and
+after in nanoseconds per submitted vertex.
+
+| Pair | All attributes | Position only |
+| ---: | --- | --- |
+| 1 | 107.7292 / 93.1886 | 88.1031 / 84.6679 |
+| 2 | 111.9787 / 93.7008 | 90.2047 / 85.7198 |
+| 3 | 108.3891 / 93.1807 | 89.8535 / 85.2996 |
+| 4 | 109.0014 / 92.7405 | 89.0636 / 87.7904 |
+| 5 | 111.2546 / 91.5698 | 92.1049 / 85.9017 |
+| 6 | 108.0620 / 93.5353 | 89.4267 / 85.1303 |
+| 7 | 109.8019 / 93.8875 | 90.0254 / 84.6648 |
+| 8 | 109.1478 / 93.3924 | 91.6159 / 86.1202 |
+| 9 | 107.9350 / 94.0662 | 90.5093 / 83.7524 |
+| 10 | 108.6307 / 100.6920 | 89.8579 / 84.4010 |
+| 11 | 109.3847 / 91.4949 | 89.4084 / 83.4998 |
+| 12 | 108.0421 / 95.4498 | 90.4277 / 86.8402 |
+
+Seven focused checks passed on Windows MSVC Release and seven passed on
+WSL2 Clang with ASan and UBSan using Mesa 25.2.8. WSL2's system Mesa
+26.0.8 failed the OpenGL floating-point test, whose executable links only
+the Display and its dependencies.
+[Tessellator change and regression checks](https://github.com/frankischilling/minecraft-c/commit/f679cd86a5e1d8b49d992493d3960b3634c3e723)
+
 ## Frustum diagnostics during rendering
 
 Chunk and Entity drawing request frustum diagnostics only on failure.
