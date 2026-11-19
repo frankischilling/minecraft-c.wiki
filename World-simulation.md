@@ -1,5 +1,18 @@
 # World simulation
 
+## Lit display-list uniforms
+
+Later draws in the same lit replay skip 12 texture, alpha and fog
+uniform uploads when the sampled texture clamps match. Each lit draw
+still uploads its lighting state and normal matrix. A real OpenGL test
+checks dispatch counts, distinct normal matrices and framebuffer output.
+
+In the authored RTX 3060 replay with 900 lit draws per frame, median
+frame time fell from 9.21 to 9.11 ms and from 19.65 to 19.37 ms across
+two profiles. The 95th percentile rose in both profiles. Framebuffer
+hashes and list order matched in every pair.
+[Benchmark and device checks](https://github.com/frankischilling/minecraft-c/blob/3e6dfb073496aac4948afb863d2ea40b9e140442/docs/client/world-renderer.md#lit-display-list-uniforms)
+
 ## Sparse vertex cache groups
 
 The eviction index reads occupied slots directly when a group is at
