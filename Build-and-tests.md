@@ -1,5 +1,17 @@
 # Build and tests
 
+## Region header validation
+
+The region writer checker decodes signed header words directly and
+validates their exact types and range in bulk. Retained owners use
+dictionary equality after their fields pass type validation.
+
+The 39 Python guards took 19.67 seconds on Windows, down from 23.70
+across four pairs. All five focused storage CTests passed on native
+Windows and WSL2 with Clang ASan/UBSan. The WSL2 guards also passed with
+optimized Python.
+[Paired timings and coverage](https://github.com/frankischilling/minecraft-c/blob/df313d48c60e635b5e5e6d98e544f9422e177a65/docs/performance/reference-readers.md#header-decoding-and-retained-owners)
+
 ## Linux locale for native replays
 
 The held-item attack and plant lifecycle drivers use the built-in C locale
