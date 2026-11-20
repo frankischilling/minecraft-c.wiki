@@ -2358,3 +2358,18 @@ the finite observation does not isolate this lookup change's contribution or
 establish sustained play, statistical significance or original-game FPS parity.
 See the [fixed-work record](https://github.com/frankischilling/minecraft-c/blob/986ca4f2719a597f7010c9e769656f0814890449/tests/benchmarks/provider_cache_scope_windows.json)
 and [native frame record](https://github.com/frankischilling/minecraft-c/blob/986ca4f2719a597f7010c9e769656f0814890449/tests/benchmarks/provider_cache_scope_frames_windows.json).
+
+## World scheduler timing in settled play
+
+A Windows Release profile collected 200 World ticks in the authored Far scene.
+The World scheduler's median was 3.18 ms, including 1.56 ms for spawning and
+1.54 ms for random block ticks. Spawn candidate collection accounted for
+0.046 ms of spawning at the median. The timers include their own overhead.
+
+A trial reused one Chunk capture across visits within a random-tick call. It
+improved the fixed Stone workload median by 9%, while both fixed workloads
+had higher p95. Frame p99 rose in two of three qualified Far pairs. The fourth
+pair contained a paused baseline and the full cohort failed qualification.
+The runtime trial was dropped. The phase timings, fixed-work figures and
+individual frame comparisons are in the
+[performance record](https://github.com/frankischilling/minecraft-c/blob/2a90460042112993ecb641bda5ddbf6ed825fb7e/docs/performance/client-frame-baseline.md#world-scheduler-costs-in-the-settled-far-scene).
