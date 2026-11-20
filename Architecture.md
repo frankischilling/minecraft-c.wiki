@@ -8,6 +8,12 @@ between callbacks and cover the same elapsed time used to compute FPS. The
 report counts intervals over the 60 Hz and 30 Hz frame budgets.
 [Frame measurement scope](https://github.com/frankischilling/minecraft-c/blob/a39eaab23256e2c10a025ab3adb796dc0b0ba9e1/docs/performance/client-frame-baseline.md#complete-frames-with-authored-assets)
 
+The frame report parser reuses the split capture and sorts each sample once.
+Replaying eight captures fell from 391 to 304 ms at the median across fourteen
+pairs. Every report matched. The separate World-frame storage trial was
+dropped after p99 increased in all four matched Far-distance pairs.
+[Parsing measurements](https://github.com/frankischilling/minecraft-c/blob/a07c5aee0917900fecb545b7c15634dc82d0bb2e/docs/performance/client-frame-baseline.md#frame-report-parsing)
+
 ## Registry checks during section compilation
 
 The first non-air Block records the Registry result. Later Blocks use the
