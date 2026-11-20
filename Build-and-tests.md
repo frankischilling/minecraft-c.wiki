@@ -3030,3 +3030,21 @@ requests matched exit status and both output streams. Six focused Linux
 ASan/UBSan tests passed. The Windows Debug run covered 1,382 tests, including
 four successful reruns after selecting JDK 17.
 [Performance record](https://github.com/frankischilling/minecraft-c/blob/da780b830412a8dd726305931fdd0479bd5b9910/docs/performance/ci-storage.md)
+
+## Section rebuild checks during movement
+
+On the authored Far route at 854×480, the normal Windows Release client
+moved 42.91 blocks, advanced 200 World ticks and saved through the menu.
+The ten-second calibration recorded 76.35 FPS and a host frame p99 of
+15.65 ms. Two instrumented repeats matched the movement, simulation
+counters and saved Player state.
+
+Each repeat replaced 624 populated display lists. The vertex cache held
+none of the old draws at replacement time, so reusing their old vertex
+buffers offered no gain on this route.
+
+Six pairs of fixed-work runs tested combining the minimum-brightness
+light table operations. The median for 65,536 calls went from 3.2567 to
+3.3025 ms. Untouched getters also took longer in the trial executable.
+The evidence did not support keeping the change. Both ChunkCache and
+Chunk compilation tests passed before and after reverting it.
