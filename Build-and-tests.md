@@ -3160,3 +3160,18 @@ rose in all four pairs. Its median moved from 2.557 to 2.633 ms.
 The two moving pairs matched 200 World ticks and 42.91 blocks of
 movement. Median FPS fell from 77.03 to 76.36, and interval p99
 moved from 15.317 to 15.294 ms. The runtime trial was reverted.
+
+### Display swap and render-thread dispatch
+
+A two-minute settled Far capture included 59,653 frames without a
+tick. Swap had the largest increase over its usual time in 443 of
+the slowest 597 frames. Median swap time rose from 0.116 ms across
+all frames without a tick to 0.893 ms in that group.
+
+A one-minute follow-up timed Win32 `SwapBuffers` inside SDL. All
+2,375 context switches counted in the SDL swap span across the
+slowest 303 frames without a tick occurred inside the Win32 call.
+
+The longest frame without a tick in that follow-up took 6.527 ms,
+including 5.559 ms in World draw with zero switches there. The
+earlier 16.213 ms spike remains unclassified by these measurements.
