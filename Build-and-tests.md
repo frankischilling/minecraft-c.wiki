@@ -3048,3 +3048,22 @@ light table operations. The median for 65,536 calls went from 3.2567 to
 3.3025 ms. Untouched getters also took longer in the trial executable.
 The evidence did not support keeping the change. Both ChunkCache and
 Chunk compilation tests passed before and after reverting it.
+
+## Floating-point checks in the Block renderer
+
+The Block renderer can inline its check of the live MXCSR control bits.
+Eight Windows Release pairs per lighting mode matched vertex hashes, draw
+counts, Chunk planes and World bindings. The filled ambient-occlusion
+median fell from 4.919 to 4.845 ms and the surface median fell from
+0.698 to 0.677 ms. Both flat-lighting medians also fell.
+
+Eight moving pairs at Far distance matched 200 World ticks, movement,
+simulation counters and saved Player state. The median paired FPS change
+was −0.13. Frame interval p99 took 0.07 ms longer at the median paired
+difference. Some runs improved each metric. The compile savings were
+repeatable across these fixed workloads.
+
+
+All five focused tests passed on Windows MSVC Release and Linux Clang Debug
+with ASan and UBSan.
+[Performance record](https://github.com/frankischilling/minecraft-c/blob/9abbff7ce8e548f037d9cd9197c482d0ba487430/docs/performance/chunk-rendering.md#floating-point-checks-during-block-rendering)
