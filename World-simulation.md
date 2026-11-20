@@ -2386,3 +2386,16 @@ Two ordinary settled Far pairs improved FPS and frame interval p99. The
 median p99 went from 5.833 to 5.754 ms, while the longest-frame and tick-batch
 medians rose slightly. Windows Release and Linux ASan/UBSan checks passed.
 [Performance record](https://github.com/frankischilling/minecraft-c/blob/ea689b7d470344cde4435ad8f9801cecae4d7e9c/docs/performance/client-frame-baseline.md#constant-bound-random-draws)
+
+### World save validation and compression
+
+World saves reuse cache validation until the next callback, and the save
+compressors let zlib initialize its workspace. Eight paired Windows Release
+runs reduced the clean 784-Chunk save from 30.30 to 14.46 µs without disk
+I/O. Short resident region rewrites fell from 46.04 to 26.27 µs. The region
+outputs matched outside the wall-clock timestamp table.
+
+Two instrumented Far pairs measured 15 autosaves per run. Median save time
+fell from 2.161 to 2.141 ms. The longest save-bearing frame grew in both
+pairs. Ten Windows Release and nine Linux ASan/UBSan checks passed.
+[Performance record](https://github.com/frankischilling/minecraft-c/blob/8075358f4f884d9a82af72819d914bcc8d2ba2dc/docs/performance/client-frame-baseline.md#world-save-validation-and-compression)
