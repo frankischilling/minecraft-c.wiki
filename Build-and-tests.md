@@ -3130,3 +3130,20 @@ all eight pairs. The trial was reverted.
 Display swap took 0.116 ms at the median and 0.874 ms in the slowest
 1% of frames without a tick. The longest such frame was 4.195 ms and
 spent 3.693 ms in World draw.
+
+### Upload and cloud pass trials
+
+In two alternating pairs at 854×480 and Far distance, replacing the
+vertex buffer storage on every immediate upload reduced median FPS from
+529.01 to 487.87. Appending uploads into a larger buffer reduced it to
+493.44. Both variants raised frame interval p99 in both orders.
+
+Converted vertices matched in all 5,940 sampled pairs of cloud draws.
+A guarded reuse trial brought median conversion time from 32.25 to
+26.90 µs per frame without a tick. Median FPS across two instrumented
+pairs rose from 498.52 to 507.88. All reuse lookups hit in this scene.
+Runtime integration still needs coverage for cache lifetime and misses.
+
+The clocks already recorded in the earlier 16.213 ms spike place
+16.051 ms between the end of the tick block and the pre-HUD timestamp.
+That span covers the early display update and World draw.
