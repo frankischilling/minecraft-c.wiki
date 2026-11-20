@@ -3175,3 +3175,17 @@ slowest 303 frames without a tick occurred inside the Win32 call.
 The longest frame without a tick in that follow-up took 6.527 ms,
 including 5.559 ms in World draw with zero switches there. The
 earlier 16.213 ms spike remains unclassified by these measurements.
+
+### Terrain selection and frustum trials
+
+The terrain trial shortened two fixed CPU scans by 8.1% and 11.5%.
+Across four valid settled Far pairs, median FPS fell from 526.42 to
+519.64 and interval p95 rose from 2.519 to 2.598 ms. All four pairs
+had a higher p95. The runtime trial was reverted and the wrapped
+list ID regression test was kept.
+
+Packed frustum subtraction and the single-control-check trial both
+slowed the steady-camera workload. Both were reverted. A second frame without a tick
+lasted 16.278 ms and spent 16.113 ms in the pre-HUD span.
+The individual call responsible remains unresolved.
+[Terrain measurements](https://github.com/frankischilling/minecraft-c/blob/471fd328c5beba25c25439e191a943323d1bc426/docs/performance/chunk-rendering.md#terrain-section-selection-trial) and [frustum measurements](https://github.com/frankischilling/minecraft-c/blob/471fd328c5beba25c25439e191a943323d1bc426/docs/performance/client-frame-baseline.md#frustum-cpu-trials)
