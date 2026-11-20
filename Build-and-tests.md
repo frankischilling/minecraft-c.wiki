@@ -3136,7 +3136,9 @@ spent 3.693 ms in World draw.
 In two alternating pairs at 854×480 and Far distance, replacing the
 vertex buffer storage on every immediate upload reduced median FPS from
 529.01 to 487.87. Appending uploads into a larger buffer reduced it to
-493.44. Both variants raised frame interval p99 in both orders.
+493.44. A compiler ran during the first append measurement. In the
+reverse order, append reached 506.44 FPS and 5.839 ms p99, compared with
+529.28 FPS and 5.561 ms p99 for the current path.
 
 Converted vertices matched in all 5,940 sampled pairs of cloud draws.
 A guarded reuse trial brought median conversion time from 32.25 to
