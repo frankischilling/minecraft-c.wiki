@@ -3111,3 +3111,22 @@ during its first capture. The two moving pairs split on FPS and p99.
 All 13 focused Windows tests and six Linux Clang tests passed. Linux
 used ASan and UBSan.
 [Performance record](https://github.com/frankischilling/minecraft-c/blob/8466e3a4710e7476d2ac9cbe5c45ed8007c890ae/docs/performance/client-frame-baseline.md#weighted-spawn-selection-and-client-tick-setup)
+
+## Settled render phase timing
+
+A 30-second Windows Release capture at 854×480 and Far distance
+included 14,909 settled frames without a World tick. Clouds took
+0.595 ms at the median, including 0.361 ms in draw calls. Each frame
+submitted 6,432 cloud vertices in 72 draws.
+
+A separate capture timed the cloud draw calls in more detail. The buffer
+bindings and upload path took 0.118 ms per frame at the median, the
+native draw call took 0.109 ms, and vertex allocation and conversion
+took 0.033 ms. These are elapsed times on the client thread. Reusing
+packed attribute conversions for adjacent vertices made little
+difference with repeated NVIDIA inputs and slowed varied inputs in
+all eight pairs. The trial was reverted.
+
+Display swap took 0.116 ms at the median and 0.874 ms in the slowest
+1% of frames without a tick. The longest such frame was 4.195 ms and
+spent 3.693 ms in World draw.
