@@ -3149,3 +3149,14 @@ Runtime integration still needs coverage for cache lifetime and misses.
 The clocks already recorded in the earlier 16.213 ms spike place
 16.051 ms between the end of the tick block and the pre-HUD timestamp.
 That span covers the early display update and World draw.
+
+### Runtime cloud cache trial
+
+The Display-owned cache passed 12 focused Windows Release tests.
+Four uninstrumented settled Far pairs put median FPS at 526.70 before
+and 522.57 with the trial. Host frame p99 on frames without a tick
+rose in all four pairs. Its median moved from 2.557 to 2.633 ms.
+
+The two moving pairs matched 200 World ticks and 42.91 blocks of
+movement. Median FPS fell from 77.03 to 76.36, and interval p99
+moved from 15.317 to 15.294 ms. The runtime trial was reverted.
