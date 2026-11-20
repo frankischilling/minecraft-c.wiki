@@ -1,5 +1,13 @@
 # Build and tests
 
+## Linux test linking
+
+The current client branch uses LLVM lld for Linux CI executable links and
+keeps address and undefined-behavior sanitizers with compressed debug data.
+A local five-target link batch went from 1.30 to 0.43 seconds at the median
+across eight pairs. Hosted job timing also includes compilation and setup.
+[Link measurements](https://github.com/frankischilling/minecraft-c/blob/a39eaab23256e2c10a025ab3adb796dc0b0ba9e1/docs/performance/ci-storage.md#linking-sanitizer-executables)
+
 ## Player sleep packet checks
 
 The mutation tests now decode a fresh tree from one serialized JSON packet.

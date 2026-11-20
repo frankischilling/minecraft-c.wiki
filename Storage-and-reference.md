@@ -1,5 +1,14 @@
 # Storage and original references
 
+## Region commit writes
+
+Region commits write each four-byte length, offset and timestamp in one
+request. Twelve matched Windows pairs reduced median commit time from 116.12
+to 100.89 ms for 1,024 slots and from 180.06 to 138.97 ms for 3,000 rewrites.
+Payloads and offsets matched. The save controls also check the timestamp
+sector, transferred bytes and native write counts.
+[Measurements and test scope](https://github.com/frankischilling/minecraft-c/blob/a39eaab23256e2c10a025ab3adb796dc0b0ba9e1/docs/world/region-output.md#batched-integer-writes)
+
 ## Chunk fixture validation
 
 The validator reuses compiled helper code by filename and exact bytes, and

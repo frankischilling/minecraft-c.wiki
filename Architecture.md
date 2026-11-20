@@ -1,5 +1,13 @@
 # Systems and subsystems
 
+## Client frame timing
+
+The Windows observer reports time between completed frames alongside the
+time inside each frame callback. The completed-frame intervals include gaps
+between callbacks and cover the same elapsed time used to compute FPS. The
+report counts intervals over the 60 Hz and 30 Hz frame budgets.
+[Frame measurement scope](https://github.com/frankischilling/minecraft-c/blob/a39eaab23256e2c10a025ab3adb796dc0b0ba9e1/docs/performance/client-frame-baseline.md#complete-frames-with-authored-assets)
+
 ## Registry checks during section compilation
 
 The first non-air Block records the Registry result. Later Blocks use the
