@@ -3088,3 +3088,26 @@ moved from 526.88 to 527.04. Overall frame interval p99 rose from
 Six focused tests passed on both Windows Release and Linux Clang
 with ASan and UBSan.
 [Performance record](https://github.com/frankischilling/minecraft-c/blob/68a4c97c43c276184ef16f1d5bcd91eb7598a316/docs/performance/random-display.md#random-draws-and-block-selection)
+
+## Weighted spawning and client tick setup
+
+Weighted spawning now reads the live list's entries directly for one
+pick. The client tick clears its diagnostics around the inactive Entity
+child payload. The tests cover wrapping weights, live entry replacement,
+admission refusal and retained Entity cleanup.
+
+Eight fixed-work Windows Release pairs improved the two-entry pick from
+47.30 to 24.69 ns and the six-entry pick from 74.11 to 34.24 ns at the
+median. A World-less client tick went from 10.52 to 3.66 µs. All fixed
+pairs matched their observable state.
+
+Four qualified settled Far pairs improved FPS in every pair. Median FPS
+was 524.23 before and 528.71 after. Median host p99 for frames with a
+World tick fell from 7.824 to 7.732 ms. Overall interval p99 moved from
+5.613 to 5.669 ms and the median longest interval rose from 8.721 to
+10.767 ms. One settled pair was repeated after a pinned helper changed
+during its first capture. The two moving pairs split on FPS and p99.
+
+All 13 focused Windows tests and six Linux Clang tests passed. Linux
+used ASan and UBSan.
+[Performance record](https://github.com/frankischilling/minecraft-c/blob/8466e3a4710e7476d2ac9cbe5c45ed8007c890ae/docs/performance/client-frame-baseline.md#weighted-spawn-selection-and-client-tick-setup)
