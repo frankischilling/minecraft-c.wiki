@@ -3067,3 +3067,24 @@ repeatable across these fixed workloads.
 All five focused tests passed on Windows MSVC Release and Linux Clang Debug
 with ASan and UBSan.
 [Performance record](https://github.com/frankischilling/minecraft-c/blob/9abbff7ce8e548f037d9cd9197c482d0ba487430/docs/performance/chunk-rendering.md#floating-point-checks-during-block-rendering)
+
+## World display sampling
+
+The display sampler now specializes the constant-bound Random draws and
+uses the live Block array directly when the Registry is ready. Cold and
+refused reads still follow the checked diagnostic path. The callback
+test checks the active source position and empty child diagnostics.
+
+Eight paired Windows Release runs per workload improved median sampler
+time from 0.1217 to 0.0960 ms for Air and from 0.1755 to 0.1172 ms for
+Stone. In one instrumented client pair, the median sampler body time
+fell from 0.1178 to 0.0734 ms across 200 calls per build.
+
+Four settled Far pairs matched 200 World ticks per run. Median FPS
+moved from 526.88 to 527.04. Overall frame interval p99 rose from
+5.650 to 5.741 ms. Host frame p99 on frames that ran a tick fell from
+8.136 to 7.894 ms and improved in all four pairs.
+
+Six focused tests passed on both Windows Release and Linux Clang
+with ASan and UBSan.
+[Performance record](https://github.com/frankischilling/minecraft-c/blob/68a4c97c43c276184ef16f1d5bcd91eb7598a316/docs/performance/random-display.md#random-draws-and-block-selection)
