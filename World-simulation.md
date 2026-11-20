@@ -2373,3 +2373,16 @@ pair contained a paused baseline and the full cohort failed qualification.
 The runtime trial was dropped. The phase timings, fixed-work figures and
 individual frame comparisons are in the
 [performance record](https://github.com/frankischilling/minecraft-c/blob/2a90460042112993ecb641bda5ddbf6ed825fb7e/docs/performance/client-frame-baseline.md#world-scheduler-costs-in-the-settled-far-scene).
+
+### Constant-bound random draws
+
+World spawning uses the same bounded generator as the public function with
+its constant bounds visible to the compiler. A fixed-work comparison measured
+2.748 to 1.389 ns per draw, with matching output sums, final state and Gaussian
+cache. An instrumented Far comparison measured 49.58 to 43.53 ns for a group
+of six draws and coordinate updates.
+
+Two ordinary settled Far pairs improved FPS and frame interval p99. The
+median p99 went from 5.833 to 5.754 ms, while the longest-frame and tick-batch
+medians rose slightly. Windows Release and Linux ASan/UBSan checks passed.
+[Performance record](https://github.com/frankischilling/minecraft-c/blob/ea689b7d470344cde4435ad8f9801cecae4d7e9c/docs/performance/client-frame-baseline.md#constant-bound-random-draws)
