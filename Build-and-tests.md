@@ -22,6 +22,11 @@ ordinals before comparing the complete graphs. On the same stored boundary,
 the copy-and-compare step fell from 156.03 to 4.55 ms across six Windows pairs.
 The full replay passed its eight corruption controls. [Test scope and timing](https://github.com/frankischilling/minecraft-c/blob/d08ef54c8b9580980f5fe38b009c039df2f40bee/docs/testing.md#population-fixture-validation-time).
 
+Repeated class names now use direct string comparisons during named-data
+fixture validation. The 28-test Windows suite took 21.57 seconds at the
+median, down from 22.77 seconds across two alternating pairs.
+[Test scope and timing](https://github.com/frankischilling/minecraft-c/blob/1261ef80ae4b13d57a094b7bc9d4e8cfef26c41b/docs/testing.md#population-fixture-validation-time)
+
 ## Callback helper compilation
 
 Each callback validation reads and fingerprints all six helper sources
