@@ -3194,3 +3194,17 @@ slowed the steady-camera workload. Both were reverted. A second frame without a 
 lasted 16.278 ms and spent 16.113 ms in the pre-HUD span.
 The individual call responsible remains unresolved.
 [Terrain measurements](https://github.com/frankischilling/minecraft-c/blob/471fd328c5beba25c25439e191a943323d1bc426/docs/performance/chunk-rendering.md#terrain-section-selection-trial) and [frustum measurements](https://github.com/frankischilling/minecraft-c/blob/471fd328c5beba25c25439e191a943323d1bc426/docs/performance/client-frame-baseline.md#frustum-cpu-trials)
+
+## Raw chunk reads during random block ticks
+
+The scheduler now performs the shared raw Chunk read inside its sampling
+loop. On Windows Release, medians fell by 4% to 11% across the two pinned
+and unpinned workloads. Tail times improved in the pinned run and rose
+in the unpinned run. Foreground loss paused the World during the Far
+comparison, so that capture could not establish a frame-time gain.
+
+The same change fixes two client ownership errors. Sign allocation rejects
+an occupied output, and dirty-range marking rejects sections owned by
+another renderer. Six focused tests passed on Windows and Linux. The
+Linux run used ASan and UBSan.
+[Benchmark and test details](https://github.com/frankischilling/minecraft-c/blob/a0291b2facf1c98eadb18d486b3195fc1c04dcdf/docs/performance/world-queries.md#scheduler-raw-reads)
