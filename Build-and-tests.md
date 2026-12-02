@@ -29,6 +29,14 @@ Linux passed 15 direct checks with Clang 21.1.8 sanitizers and a separate
 the recorded Mesa 25.2.8 software renderer with LLVM 20.1.2.
 [Build and test notes](https://github.com/frankischilling/minecraft-c/blob/3a3d2a4b4c7dd105d7130e6c0919c9e40caafd89/docs/wiki/Build-and-tests.md)
 
+The hosted matrix passed 1,383 Windows MSVC tests and 1,443 each with Linux GCC
+and Clang on the same commit. Three consecutive Windows runs passed the four
+creature scenes. A separate test spawned a size-one Slime three blocks higher.
+One frame searched only air and drew no shadow. The next frame drew a shadow.
+The normal executable was unchanged.
+[Hosted matrix](https://github.com/frankischilling/minecraft-c/actions/runs/46933322036)
+and [shadow checks](https://github.com/frankischilling/minecraft-c/blob/7f459ad30f8efa73def43761e643a2be784467c8/tests/client/startup/test_world_selection_loop.c#L2983)
+
 ## Linux test linking
 
 The current client branch uses LLVM lld for Linux CI executable links and
