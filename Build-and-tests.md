@@ -2,6 +2,13 @@
 
 ## Single-player checks and frame timings
 
+The Windows client placed a wooden Door, opened and closed it, saved the
+World and reopened the Door after reselecting the save. The first save held
+metadata 1/9 and the second held 5/13. The iron placement and upper-cell
+obstruction also produced the expected saved blocks and inventory.
+Windows and Linux compared 59 placement calls and 25 activation calls
+against the original Java client. [Door gameplay and source comparisons](https://github.com/frankischilling/minecraft-c/blob/b7af8e36b0a25d57d076bbcf74879b9a424da60f/docs/world/doors.md)
+
 An update that changed 1,536 sky-light cells took 8–11% fewer median thread
 cycles in two sets of eight Windows pairs. The client advanced different
 numbers of ticks in two Far-view gameplay pairs. Average FPS rose from
