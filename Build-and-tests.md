@@ -1,5 +1,17 @@
 # Build and tests
 
+## Single-player checks and frame timings
+
+Stone Button placement, activation, release and neighbor changes matched
+480 cases from the original game. Three consecutive Windows client runs
+placed the Button, powered redstone dust and reloaded the released circuit.
+[Stone Button checks](https://github.com/frankischilling/minecraft-c/blob/31d314ab6112ab5909892997462675a93a9c3881/docs/world/buttons.md)
+
+Across four Windows runs per build at Far view distance, median FPS rose
+from 51.45 to 56.89. In the three pairs with equal tick counts, the median
+99th-percentile frame interval rose from 29.20 to 31.73 ms.
+[Measurements and individual runs](https://github.com/frankischilling/minecraft-c/blob/31d314ab6112ab5909892997462675a93a9c3881/docs/performance/noise-sampling.md#integrated-client-frames)
+
 ## Linux test linking
 
 The current client branch uses LLVM lld for Linux CI executable links and

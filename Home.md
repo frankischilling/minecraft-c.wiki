@@ -7,26 +7,22 @@ Account authentication is excluded. The approved [native identity
 profile](Native-object-identity) preserves lazy hashing and collection rules
 while allowing concrete hashes and traversal order to differ from a JVM launch.
 
-[Loaded, unpowered Dispensers](Dispensers) now connect inventory access, slot
-clicks, screen closing, menu saving and World reselection. The finite Windows
-monitor-2 scene uses authored SDK input. Placement, orientation, random slot
-selection and powered firing remain unfinished.
+The single-player client can place Stone Buttons, power redstone dust with
+either mouse button, and save and reload the released circuit. Charged
+Creepers draw their scrolling shell. Size-one Slimes can touch the Player
+without interrupting play. Larger Slimes still need their contact attack.
+[Buttons](https://github.com/frankischilling/minecraft-c/blob/31d314ab6112ab5909892997462675a93a9c3881/docs/world/buttons.md)
+and [charged Creepers](https://github.com/frankischilling/minecraft-c/blob/31d314ab6112ab5909892997462675a93a9c3881/docs/client/powered-creeper.md)
 
-[Signs](Loaded-Signs) support placement, the four-line editor, preview and Done.
-[Chests](Chest-access), [Furnaces](Furnaces) and [Pistons](Pistons) have separate
-gameplay and persistence scenarios. Each subsystem page records its remaining
-dependencies and the boundary between native tests and original observations.
-Sustained play, save drift, original pixels and gameplay FPS remain unqualified.
+[Dispensers](Dispensers) support placement, orientation and nine-slot
+inventory access. Powered firing and removal drops remain open.
+[Signs](Loaded-Signs) support placement, editing and preview.
+[Chests](Chest-access), [Furnaces](Furnaces) and [Pistons](Pistons) have
+separate gameplay and persistence tests.
 
-Current Dispenser revision: `d770aa916b7903b7f514db1cae83adbb5cda326a`.
-
-Full Windows validation: All 1,394 configured tests pass in 516.09 seconds; all 703 native products remain unchanged.
-
-Hosted validation: [All four jobs pass](https://github.com/frankischilling/minecraft-c/actions/runs/44100548281): Windows 1,370 tests, GCC and Clang 1,429 each, and 2,569 formatted files.
-
-[Build and tests](Build-and-tests) keeps the current results separate from
-historical checkpoints, including the qualified hosted matrix at `cf8cb269`
-and its failed local GCC execution-view run.
+The [parity matrix](https://github.com/frankischilling/minecraft-c/blob/31d314ab6112ab5909892997462675a93a9c3881/docs/parity.md)
+records each original comparison and the limits of the scenarios tested.
+[Build and tests](Build-and-tests) retains earlier validation results.
 
 ## Start here
 

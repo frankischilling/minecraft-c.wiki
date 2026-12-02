@@ -54,8 +54,11 @@ selected results and the retained earlier full-suite failure separately.
 
 ## Remaining work
 
-Placement, orientation, powered firing, random slot selection, removal drops
-and dedicated-server behavior remain unfinished. The recorded gameplay scene
+A later Windows scene covers placement, facing direction and the saved empty inventory.
+[Dispenser placement and storage](https://github.com/frankischilling/minecraft-c/blob/31d314ab6112ab5909892997462675a93a9c3881/docs/client/dispensers.md)
+
+Powered firing, random slot selection, removal drops and dedicated-server
+behavior remain unfinished. The recorded gameplay scene
 starts from authored copied saves and supplies SDK events. It establishes no
 ordinary item acquisition, physical input timing, original full-frame equality,
 sustained play, FPS improvement or complete Dispenser parity.
