@@ -2,6 +2,12 @@
 
 ## Single-player checks and frame timings
 
+An update that changed 1,536 sky-light cells took 8–11% fewer median thread
+cycles in two sets of eight Windows pairs. The client advanced different
+numbers of ticks in two Far-view gameplay pairs. Average FPS rose from
+46.64 to 46.79 and from 46.54 to 47.57. Frame p99 fell in the first pair
+and rose in the second. [Light updates and client frames](https://github.com/frankischilling/minecraft-c/blob/7f812a9abba745dacc497b9710b69d680c5a10fc/docs/performance/light-callbacks.md)
+
 The Bow comparison matched 28 calls to the original client, including five
 exceptions. Two Windows scenes used a right-click aimed at the sky. A shot
 spent one of two Arrows and saved a new Arrow with the pickup flag set.
