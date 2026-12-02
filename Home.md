@@ -9,10 +9,11 @@ while allowing concrete hashes and traversal order to differ from a JVM launch.
 
 The single-player client can place Stone Buttons, power redstone dust with
 either mouse button, and save and reload the released circuit. Charged
-Creepers draw their scrolling shell. Size-one Slimes can touch the Player
-without interrupting play. Larger Slimes still need their contact attack.
+Creepers draw their scrolling shell. Small Slimes can bump into the Player.
+Larger Slimes can hurt the Player when they have a clear view and are in reach.
 [Buttons](https://github.com/frankischilling/minecraft-c/blob/31d314ab6112ab5909892997462675a93a9c3881/docs/world/buttons.md)
-and [charged Creepers](https://github.com/frankischilling/minecraft-c/blob/31d314ab6112ab5909892997462675a93a9c3881/docs/client/powered-creeper.md)
+[charged Creepers](https://github.com/frankischilling/minecraft-c/blob/31d314ab6112ab5909892997462675a93a9c3881/docs/client/powered-creeper.md)
+and [Slime contact](https://github.com/frankischilling/minecraft-c/blob/2a7f64012d03525cbfda1608f325b734f4762625/docs/entity/player-action.md#slime-contact)
 
 [Dispensers](Dispensers) support placement, orientation and nine-slot
 inventory access. Powered firing and removal drops remain open.
@@ -20,7 +21,7 @@ inventory access. Powered firing and removal drops remain open.
 [Chests](Chest-access), [Furnaces](Furnaces) and [Pistons](Pistons) have
 separate gameplay and persistence tests.
 
-The [parity matrix](https://github.com/frankischilling/minecraft-c/blob/31d314ab6112ab5909892997462675a93a9c3881/docs/parity.md)
+The [parity matrix](https://github.com/frankischilling/minecraft-c/blob/2a7f64012d03525cbfda1608f325b734f4762625/docs/parity.md)
 records each original comparison and the limits of the scenarios tested.
 [Build and tests](Build-and-tests) retains earlier validation results.
 

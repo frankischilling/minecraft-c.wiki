@@ -2,6 +2,18 @@
 
 ## Single-player checks and frame timings
 
+Three Windows runs loaded a saved Slime and checked health in both the HUD
+and the next save. A nearby size-two Slime reduced health from 20 to 18.
+The nearby size-one Slime and a size-two Slime out of reach left health at 20.
+The component comparison covered 32 calls against the original client.
+[Slime contact checks](https://github.com/frankischilling/minecraft-c/blob/2a7f64012d03525cbfda1608f325b734f4762625/docs/entity/player-action.md#slime-contact)
+
+Perlin gradient selection took 16.8% fewer median CPU cycles per generated
+Chunk across eight matched pairs. In two Far-view pairs generating terrain
+during play, one ran faster and one slower. Median FPS went from 31.67 to
+31.10, and median frame p99 went from 98.59 to 137.80 ms. All four runs
+had 98–99% host CPU load. [Cycle and frame measurements](https://github.com/frankischilling/minecraft-c/blob/2a7f64012d03525cbfda1608f325b734f4762625/docs/performance/noise-sampling.md#perlin-gradient-selection)
+
 Stone Button placement, activation, release and neighbor changes matched
 480 cases from the original game. Three consecutive Windows client runs
 placed the Button, powered redstone dust and reloaded the released circuit.
