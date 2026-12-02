@@ -7,6 +7,9 @@ Account authentication is excluded. The approved [native identity
 profile](Native-object-identity) preserves lazy hashing and collection rules
 while allowing concrete hashes and traversal order to differ from a JVM launch.
 
+A Bow fires immediately when the Player right-clicks with an Arrow in the
+main inventory. With no ammunition, it stays quiet. [Bow use and save checks](https://github.com/frankischilling/minecraft-c/blob/99fb221e68b32fd2923a6acf77d2a9571fc63dd0/docs/item/bow-use.md)
+
 The single-player client can place Stone Buttons, power redstone dust with
 either mouse button, and save and reload the released circuit. Charged
 Creepers draw their scrolling shell. Small Slimes can bump into the Player.
@@ -21,7 +24,7 @@ inventory access. Powered firing and removal drops remain open.
 [Chests](Chest-access), [Furnaces](Furnaces) and [Pistons](Pistons) have
 separate gameplay and persistence tests.
 
-The [parity matrix](https://github.com/frankischilling/minecraft-c/blob/2a7f64012d03525cbfda1608f325b734f4762625/docs/parity.md)
+The [parity matrix](https://github.com/frankischilling/minecraft-c/blob/99fb221e68b32fd2923a6acf77d2a9571fc63dd0/docs/parity.md)
 records each original comparison and the limits of the scenarios tested.
 [Build and tests](Build-and-tests) retains earlier validation results.
 

@@ -2,6 +2,12 @@
 
 ## Single-player checks and frame timings
 
+The Bow comparison matched 28 calls to the original client, including five
+exceptions. Two Windows scenes used a right-click aimed at the sky. A shot
+spent one of two Arrows and saved a new Arrow with the pickup flag set.
+An empty Bow produced no firing sound or Arrow. Both scenes checked the
+saved Player inventory. [Bow reference and graphical checks](https://github.com/frankischilling/minecraft-c/blob/99fb221e68b32fd2923a6acf77d2a9571fc63dd0/docs/item/bow-use.md)
+
 Three Windows runs loaded a saved Slime and checked health in both the HUD
 and the next save. A nearby size-two Slime reduced health from 20 to 18.
 The nearby size-one Slime and a size-two Slime out of reach left health at 20.
