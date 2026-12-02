@@ -7,10 +7,15 @@ Stone Button placement, activation, release and neighbor changes matched
 placed the Button, powered redstone dust and reloaded the released circuit.
 [Stone Button checks](https://github.com/frankischilling/minecraft-c/blob/31d314ab6112ab5909892997462675a93a9c3881/docs/world/buttons.md)
 
-Across four Windows runs per build at Far view distance, median FPS rose
-from 51.45 to 56.89. In the three pairs with equal tick counts, the median
+At Far view distance, every run continued loading Chunks after the 30-second
+warmup. Median FPS across four Windows runs per build rose from 51.45 to 56.89. In the three pairs with equal tick counts, the median
 99th-percentile frame interval rose from 29.20 to 31.73 ms.
-[Measurements and individual runs](https://github.com/frankischilling/minecraft-c/blob/31d314ab6112ab5909892997462675a93a9c3881/docs/performance/noise-sampling.md#integrated-client-frames)
+[Measurements and individual runs](https://github.com/frankischilling/minecraft-c/blob/363c975dc0d3010401c40b6fe3fae2d956cbbe51/docs/performance/noise-sampling.md#integrated-client-frames)
+
+Four original and native Monster attack cases cover distances close to two
+blocks. Rounding each coordinate change to float can change whether the Monster
+attacks. Both Java interpreter settings agreed with the ordinary native mob tick.
+[Creature attack distance](https://github.com/frankischilling/minecraft-c/blob/363c975dc0d3010401c40b6fe3fae2d956cbbe51/tests/reference/entity/creature_distance/README.md)
 
 ## Linux test linking
 
@@ -184,8 +189,8 @@ which invalidated that comparison. All eight cameras in that cohort stayed
 fixed. [Frame benchmark and results](https://github.com/frankischilling/minecraft-c/blob/33c505100daf87c7022f05024434df99177a0933/docs/performance/client-frame-baseline.md#fixed-input-observer).
 
 Two fixed-work Windows comparisons measured 42 samples per build and query.
-Median brightness query time fell by 42–56% and minimum-brightness query time
-fell by 41–43%. Material-query medians rose and several other getters varied
+Median brightness query time fell by 42Ã¢â‚¬â€œ56% and minimum-brightness query time
+fell by 41Ã¢â‚¬â€œ43%. Material-query medians rose and several other getters varied
 between runs. All 24 benchmark processes passed their state and ownership checks.
 
 Four of six frame runs lost the fixed camera pose, invalidating the FPS
@@ -407,7 +412,7 @@ files and 689 native products** stayed unchanged through the sweep. The prior
 local suite used four workers, so elapsed times are not a performance
 comparison.
 
-[Hosted run 44016329965](https://github.com/frankischilling/minecraft-c/actions/runs/44016329965), attempt 1, passes all four jobs for `26e634d33f95e552936d40f3ec14f2d9183a9417`: **Windows 1,356/1,356 in 598.97 seconds**, **GCC 1,415/1,415 in 550.24 seconds**, **Clang 1,415/1,415 in 546.52 seconds**, and formatting of **2,528 files**. All preceding test names remain plus exactly eight additions, with complete unique ordinals/IDs/names and Start/completion joins and no skips or unrun tests. Source bindings, controller mirrors and lifecycle checks pass. The actual merge checkout `8a0568bf` has the same tree as the published head; independent API records verify the corrective head → `d572d6dc` → `4a550e57` lineage and the eight-file test/provenance/docs delta. Successful hosted jobs do not publish JUnit XML; no local XML is credited as hosted evidence.
+[Hosted run 44016329965](https://github.com/frankischilling/minecraft-c/actions/runs/44016329965), attempt 1, passes all four jobs for `26e634d33f95e552936d40f3ec14f2d9183a9417`: **Windows 1,356/1,356 in 598.97 seconds**, **GCC 1,415/1,415 in 550.24 seconds**, **Clang 1,415/1,415 in 546.52 seconds**, and formatting of **2,528 files**. All preceding test names remain plus exactly eight additions, with complete unique ordinals/IDs/names and Start/completion joins and no skips or unrun tests. Source bindings, controller mirrors and lifecycle checks pass. The actual merge checkout `8a0568bf` has the same tree as the published head; independent API records verify the corrective head Ã¢â€ â€™ `d572d6dc` Ã¢â€ â€™ `4a550e57` lineage and the eight-file test/provenance/docs delta. Successful hosted jobs do not publish JUnit XML; no local XML is credited as hosted evidence.
 The hosted `4a550e57` results below belong to the preceding identity checkpoint.
 Placement and editing were outside that earlier checkpoint; full parity, sustained play and gameplay FPS remain open.
 The [main repository record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/world/signs.md)
@@ -3050,7 +3055,7 @@ four successful reruns after selecting JDK 17.
 
 ## Section rebuild checks during movement
 
-On the authored Far route at 854×480, the normal Windows Release client
+On the authored Far route at 854Ãƒâ€”480, the normal Windows Release client
 moved 42.91 blocks, advanced 200 World ticks and saved through the menu.
 The ten-second calibration recorded 76.35 FPS and a host frame p99 of
 15.65 ms. Two instrumented repeats matched the movement, simulation
@@ -3076,7 +3081,7 @@ median fell from 4.919 to 4.845 ms and the surface median fell from
 
 Eight moving pairs at Far distance matched 200 World ticks, movement,
 simulation counters and saved Player state. The median paired FPS change
-was −0.13. Frame interval p99 took 0.07 ms longer at the median paired
+was Ã¢Ë†â€™0.13. Frame interval p99 took 0.07 ms longer at the median paired
 difference. Some runs improved each metric. The compile savings were
 repeatable across these fixed workloads.
 
@@ -3115,7 +3120,7 @@ admission refusal and retained Entity cleanup.
 
 Eight fixed-work Windows Release pairs improved the two-entry pick from
 47.30 to 24.69 ns and the six-entry pick from 74.11 to 34.24 ns at the
-median. A World-less client tick went from 10.52 to 3.66 µs. All fixed
+median. A World-less client tick went from 10.52 to 3.66 Ã‚Âµs. All fixed
 pairs matched their observable state.
 
 Four qualified settled Far pairs improved FPS in every pair. Median FPS
@@ -3131,7 +3136,7 @@ used ASan and UBSan.
 
 ## Settled render phase timing
 
-A 30-second Windows Release capture at 854×480 and Far distance
+A 30-second Windows Release capture at 854Ãƒâ€”480 and Far distance
 included 14,909 settled frames without a World tick. Clouds took
 0.595 ms at the median, including 0.361 ms in draw calls. Each frame
 submitted 6,432 cloud vertices in 72 draws.
@@ -3150,7 +3155,7 @@ spent 3.693 ms in World draw.
 
 ### Upload and cloud pass trials
 
-In two alternating pairs at 854×480 and Far distance, replacing the
+In two alternating pairs at 854Ãƒâ€”480 and Far distance, replacing the
 vertex buffer storage on every immediate upload reduced median FPS from
 529.01 to 487.87. Appending uploads into a larger buffer reduced it to
 493.44. A compiler ran during the first append measurement. In the
@@ -3159,7 +3164,7 @@ reverse order, append reached 506.44 FPS and 5.839 ms p99, compared with
 
 Converted vertices matched in all 5,940 sampled pairs of cloud draws.
 A guarded reuse trial brought median conversion time from 32.25 to
-26.90 µs per frame without a tick. Median FPS across two instrumented
+26.90 Ã‚Âµs per frame without a tick. Median FPS across two instrumented
 pairs rose from 498.52 to 507.88. All reuse lookups hit in this scene.
 Runtime integration still needs coverage for cache lifetime and misses.
 
