@@ -18,6 +18,17 @@ blocks. Rounding each coordinate change to float can change whether the Monster
 attacks. Both Java interpreter settings agreed with the ordinary native mob tick.
 [Creature attack distance](https://github.com/frankischilling/minecraft-c/blob/363c975dc0d3010401c40b6fe3fae2d956cbbe51/tests/reference/entity/creature_distance/README.md)
 
+Two fully warmed pairs held 784 cached Chunks and exactly 200 World ticks
+without loading or compiling another Chunk. Median FPS rose from 122.42 to
+133.73. The 99th-percentile frame interval fell from 21.31 to 17.98 ms.
+All four intervals ran under high host CPU load.
+[Per-process timings and build fingerprints](https://github.com/frankischilling/minecraft-c/blob/3a3d2a4b4c7dd105d7130e6c0919c9e40caafd89/docs/performance/noise-sampling.md#fully-warmed-client-frames)
+
+Linux passed 15 direct checks with Clang 21.1.8 sanitizers and a separate
+114,631-check mob tick. Eight additional lighting comparisons passed against
+the recorded Mesa 25.2.8 software renderer with LLVM 20.1.2.
+[Build and test notes](https://github.com/frankischilling/minecraft-c/blob/3a3d2a4b4c7dd105d7130e6c0919c9e40caafd89/docs/wiki/Build-and-tests.md)
+
 ## Linux test linking
 
 The current client branch uses LLVM lld for Linux CI executable links and
