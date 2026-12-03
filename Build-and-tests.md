@@ -18,6 +18,13 @@ payload hashes and non-Air counts. [Saved terrain measurements](https://github.c
 
 ## Single-player checks and frame timings
 
+A crowded vertex cache set can now use a spare buffer slot elsewhere.
+In eight matched warm terrain runs, the median frame fell from 13.07 to
+6.23 ms and the median timed run went from 160 MiB of cached vertex uploads
+to zero. Framebuffer and submitted work hashes matched. On a second
+workload with uploads forced every frame, the median fell from 31.55 to
+28.76 ms at the same upload volume. [Terrain cache measurements](https://github.com/frankischilling/minecraft-c/blob/8941b18f4472a0f7a5903e27d83985a5dfeedc09/docs/client/world-renderer.md#spare-slots-and-vertex-copies)
+
 Cached unlit vertex buffers now use 36 bytes per vertex, down from 48.
 On an RTX 3060, eight paired textured terrain runs put the larger scene
 within the 64 MiB cache budget. Its median frame time dropped from 88.61
