@@ -41,14 +41,17 @@ All 16 jobs passed on ee71da8a. Each Linux compiler ran the same 1,475 tests
 and MSVC ran the same 1,414. Test names and results matched in every shard,
 with zero skips. [Build plans](https://github.com/frankischilling/minecraft-c/blob/ee71da8a6a5dc77b03a025c586c3ac7d6fc99c22/docs/performance/ci-storage.md#executables-per-shard) · [Baseline](https://github.com/frankischilling/minecraft-c/actions/runs/47193432391) · [Sharded builds](https://github.com/frankischilling/minecraft-c/actions/runs/47197466746)
 
-## Cloud replay on WSL
+## Graphics replays on WSL
 
-The cloud fixture runs OpenAL Soft's null mixer at normal priority. On a
-WSL host without RTKit, the previous wrapper rejected a scheduling warning
-after the native test returned successfully. The updated wrapper passed on
-the same ASan and UBSan executable. The 72 state rows and 72 vertex batches
-matched in both runs. The expected no-capture warning remained visible.
-All 16 hosted jobs passed. [Cloud fixture](https://github.com/frankischilling/minecraft-c/blob/8b43214aeb9c0c3a8f016a77009562b53deb9841/docs/client/clouds.md) · [Hosted CI](https://github.com/frankischilling/minecraft-c/actions/runs/47203826995)
+The cloud, first-person hand, HUD and chat display fixtures run OpenAL Soft's
+null mixer at normal priority. The previous wrappers rejected a scheduling
+warning on WSL without RTKit. All four display checks and the CPU chat check
+passed with ASan and UBSan while the parent environment requested real-time
+priority. Before and after the cloud fix, the same executable produced
+identical 72 state rows and 72 vertex batches. The fixture still admits the
+expected no-capture warning and rejects unexpected stderr.
+
+All 16 hosted jobs passed. [Fixture configuration](https://github.com/frankischilling/minecraft-c/blob/0fa8c91722cf877997bde33ce95261a4b8b5986e/docs/client/clouds.md) · [Hosted CI](https://github.com/frankischilling/minecraft-c/actions/runs/47208103880)
 
 ## Single-player checks and frame timings
 
