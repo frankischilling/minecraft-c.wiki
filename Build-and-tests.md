@@ -22,6 +22,13 @@ payload hashes and non-Air counts. [Saved terrain measurements](https://github.c
 
 ## Single-player checks and frame timings
 
+The 289-Chunk startup grid ran 20,992 ore placements and 12 accepted clay
+placements in each timed run. Median placement time fell from 1.478 to
+1.414 seconds. Creating and retiring a resident 3×3 ChunkCache fell from
+1.843 to 1.804 µs at the median. Both builds produced the same framebuffer
+and region headers in all three application captures.
+[Population and cache measurements](https://github.com/frankischilling/minecraft-c/blob/2aa65abbccafad7f262d777722197a91150c4a5b/docs/performance/far-terrain-frames.md#population-arithmetic-and-renderer-cache-bindings)
+
 The 289-Chunk startup grid with the source-owned cache active took 5.51
 seconds at the Windows Release median, down from 5.78 in eight follow-up
 pairs. Seven pairs improved. The four Chunk snapshots and all 801 light
