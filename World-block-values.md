@@ -9,11 +9,18 @@ its defining Chunk code sites plus a fresh required acquisition result. The
 reader checks that current ownership before source fields, pairs its own native
 World call, and leaves that exact World on every entered return.
 
-The actual query retains the original bounds, provider validation, one get,
-normal/Blank dispatch and block or Nibble read. It loads World.w after the get,
-leases the actual Store/state pair and releases that same pair before publishing
-the scalar. Existing box, state-shape and contribution callers keep their held
-route. Public error layouts and Entity fields are unchanged.
+The query checks the bounds and provider, gets the Chunk, checks its concrete
+kind, then reads the block ID or metadata. The shared reader now validates and
+borrows the Store's Chunk in one operation. The borrow ends at the last
+payload read. The same path serves material checks, collision probes and
+owned queries.
+
+In six Windows Release pairs, median scalar read time fell from 103.38 to
+66.76 ns with matching read digests. Four live Far pairs at 854×480 went
+from 43.25 to 45.06 median FPS and from 55.09 to 48.23 ms median p99 frame
+time. Whole entity tick results were mixed across mob cohorts.
+[Read costs and native controls](https://github.com/frankischilling/minecraft-c/blob/ee60ef362133b21d4915c27485eba50856b5aaa3/docs/world/collision/block-values.md)
+and [mob and Far results](https://github.com/frankischilling/minecraft-c/blob/ee60ef362133b21d4915c27485eba50856b5aaa3/docs/performance/mob-tick-diagnostics.md#scalar-block-reads)
 
 ## Loader results and source order
 
