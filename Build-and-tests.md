@@ -22,6 +22,12 @@ payload hashes and non-Air counts. [Saved terrain measurements](https://github.c
 
 ## Single-player checks and frame timings
 
+The 289-Chunk startup grid with the source-owned cache active took 5.51
+seconds at the Windows Release median, down from 5.78 in eight follow-up
+pairs. Seven pairs improved. The four Chunk snapshots and all 801 light
+drain calls matched.
+[Chunk cache measurements](https://github.com/frankischilling/minecraft-c/blob/421bf416593729522844ad6d81f2e26fe8899369/docs/performance/provider-cache-scopes.md#nearby-chunk-validation-and-repeated-lookups)
+
 A crowded vertex cache set can now use a spare buffer slot elsewhere.
 In eight matched warm terrain runs, the median frame fell from 13.07 to
 6.23 ms and the median timed run went from 160 MiB of cached vertex uploads
