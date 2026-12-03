@@ -22,6 +22,18 @@ payload hashes and non-Air counts. [Saved terrain measurements](https://github.c
 
 ## Single-player checks and frame timings
 
+The pinned x86-64 zlib build compares 16 bytes at a time with SSE2.
+Median paired compression time fell 6.1% on 256 client-generated Chunk
+records. In twelve pairs, the first full 512-Chunk save fell from 352.62
+to 318.45 ms at the median. The saved region bytes matched outside the
+timestamp sectors. [Compression and save measurements](https://github.com/frankischilling/minecraft-c/blob/62e00835b6b0a06e7997c33acf4dec138e8a0921/docs/storage/compression.md#native-match-comparison)
+
+Six Far pairs used one unchanged executable and switched only the match
+comparison. Median time on frames that crossed the 40-tick autosave
+boundary fell from 47.95 to 40.77 ms. Across all frames, FPS went from
+49.62 to 49.21, p95 fell from 36.86 to 36.08 ms, and p99 rose from 50.92
+to 53.88 ms. Each path completed 1,200 World ticks.
+
 The Store checks open save handles without walking all retained Chunks.
 With one save open in a 512-Chunk Store, checking the last handle fell
 from 2.20 µs to 24 ns at the median. Full writes stayed near 0.33 seconds
