@@ -77,6 +77,20 @@ and resize. The regression exercises repeated lookups and flushes across
 matched the Java 17 map traversal for the fixture.
 [Region cache checks](https://github.com/frankischilling/minecraft-c/blob/d218e4b33eed40047db928a98c906b6f44be29e3/docs/reference/region.md#colliding-file-keys)
 
+Compact Chunk neighborhoods now use one bitmap pass above 512 entries.
+Eighteen interleaved Windows Release samples put 4,096-entry validation at
+15.14 µs, down from 392.09 µs. Dispersed controls varied by size and
+continue to use the bounded hash validator when a key falls outside the
+window.
+[Cache validation measurements](https://github.com/frankischilling/minecraft-c/blob/b52dd9adf64b07a2d41c1988a8fcd36214d3f659/docs/performance/world-queries.md#compact-neighborhoods-above-512-entries)
+
+Windows stream admission uses the CRT's handle query for regular disk
+files and keeps the CRT check for other results. The Far-view trace
+counted one session check per save and two per Chunk. All 49 checks still
+run when a 24-Chunk save completes. Median classification time in the
+fixed-file benchmark fell from 10.40 to 6.97 µs.
+[Session input measurements](https://github.com/frankischilling/minecraft-c/blob/b52dd9adf64b07a2d41c1988a8fcd36214d3f659/docs/world/save-handler.md#windows-input-classification)
+
 The Store checks open save handles without walking all retained Chunks.
 With one save open in a 512-Chunk Store, checking the last handle fell
 from 2.20 µs to 24 ns at the median. Full writes stayed near 0.33 seconds
