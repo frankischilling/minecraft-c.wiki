@@ -1,5 +1,35 @@
 # World simulation
 
+## Compact terrain uploads and lighting diagnostics
+
+Cached unlit draws with a current normal decode directly into the
+packed VBO layout. The first six-pair Windows Release cohort reduced median
+frame time from 5.37 to 4.56 ms with 450 visible sections per pass and from
+15.04 to 13.87 ms with 882. These fixtures changed the current color every
+frame to force uploads. The framebuffer, section order and submitted work
+matched. [Vertex conversion](https://github.com/frankischilling/minecraft-c/blob/c18953b09f3c75c15bcdf87a8a962d427ce163f0/docs/client/world-renderer.md#direct-compact-vertex-conversion)
+
+An eight-pair repeat measured 2.58 to 2.50 ms on the smaller workload
+and 8.41 to 7.75 ms on the denser one. The candidate was faster in five
+and seven pairs respectively. The smaller workload's median longest
+frame rose from 4.00 to 4.38 ms.
+
+A Tessellator lookup can reuse an empty graphics diagnostic left by the
+preceding scene operation. Median time went from 18.96 to 10.24 ns per
+lookup in six alternating pairs. Light submission requests only the
+failure fields it uses. A changed-light drain went from 7.41 to 6.19 ms,
+with identical light planes, 43,465 GETs and 1,536 callbacks. The generated
+startup grid matched all four snapshots and emptied its queue in 801
+drains. [Tessellator lookup](https://github.com/frankischilling/minecraft-c/blob/c18953b09f3c75c15bcdf87a8a962d427ce163f0/docs/performance/chunk-rendering.md#tessellator-lookup-during-section-compilation) · [Light diagnostics](https://github.com/frankischilling/minecraft-c/blob/c18953b09f3c75c15bcdf87a8a962d427ce163f0/docs/performance/provider-cache-scopes.md#height-and-light-diagnostics-in-chunk-mutations)
+
+All eight combined Far-view captures at 854×480 returned 200 or 201
+World ticks after a two-second warmup. Median FPS rose from
+67.39 to 70.04 across four pairs. Median frame p95
+went from 17.44 to 17.19 ms and median p99
+rose from 20.00 to 20.68 ms. FPS improved
+in 3 pairs. Frame p99 fell in 1 pair.
+The number of Chunk updates varied across runs.
+
 ## Random block diagnostics and frustum culling
 
 Inactive random block samples record their diagnostics at callbacks, failures
