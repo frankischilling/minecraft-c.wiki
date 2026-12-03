@@ -22,6 +22,19 @@ payload hashes and non-Air counts. [Saved terrain measurements](https://github.c
 
 ## Single-player checks and frame timings
 
+Immediate fluid ticks now use 424 bytes of local stack in Windows Release,
+down from 5,464. The 125-cell water column and 1,089-Chunk startup finish
+with the standard stack and match the enlarged-stack baseline controls.
+The median paired time for the isolated Client cascade fell 15.0% across
+twelve pairs. [Fluid regression and measurements](https://github.com/frankischilling/minecraft-c/blob/6c78168b5b64da159ac974d7207fad87242ba7d1/docs/world/fluids.md#reference-mapping-and-validation-limits)
+
+Across six Far terrain-generation pairs, median FPS rose from 47.50 to
+50.18, p95 fell from 40.06 to 37.67 ms, and p99 rose from 51.93 to 54.11 ms.
+Four reversed-order pairs moved from 47.28 to 48.68 FPS, 41.10 to 40.03 ms
+at p95, and 55.66 to 53.20 ms at p99. The builds retained different
+numbers of generated Chunks. All three standalone framebuffer and region
+header comparisons matched.
+
 The provider validates live Chunk entries while filling its index. In eight
 Windows Release pairs, the median paired rebuild took 32.0% less time at
 289 entries, 44.5% at 784, and 66.0% at 1,369. Both builds took about 5.40
