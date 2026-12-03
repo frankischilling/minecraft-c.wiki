@@ -1,5 +1,27 @@
 # World simulation
 
+## Random block diagnostics and frustum culling
+
+Inactive random block samples record their diagnostics at callbacks, failures
+or loop exit. Across six Windows Release pairs, median scheduler time went
+from 5.53 to 3.94 ms on air and from 5.23 to 4.17 ms on stone. Every call
+sampled 28,880 positions, and all 75 control observation hashes matched.
+[Random block timing and controls](https://github.com/frankischilling/minecraft-c/blob/eaa0841f59d6d343c6764b0f4639bfc4ed412c44/docs/performance/world-queries.md#random-block-sample-diagnostics)
+
+Frustum culling reuses arithmetic in corner order. The regression checks
+visibility and floating-point flags, including an unreached signaling NaN
+and a late corner that would raise precision. Median paired cull times
+fell by 7.4% with a steady camera and 4.7% with a sweeping camera.
+[Frustum checks and culling timing](https://github.com/frankischilling/minecraft-c/blob/eaa0841f59d6d343c6764b0f4639bfc4ed412c44/docs/performance/chunk-rendering.md#frustum-corner-order)
+
+All six focused Far-view runs advanced 200 or 201 World ticks after a
+25-second warmup at 854×480. Two of three pairs improved. Median FPS
+went from 55.92 to 54.15, and median frame p99 rose from 27.88 to
+32.25 ms. In the slower candidate pair, aggregate host CPU usage reached
+99.99%. Section rebuild rates varied across runs. The first measurement
+cohort was rejected because a test formatting edit changed a source hash
+during the final capture.
+
 ## Complete frames with authored assets
 
 The native benchmark runs gameplay ticks, draws the World and HUD, and
