@@ -22,6 +22,12 @@ payload hashes and non-Air counts. [Saved terrain measurements](https://github.c
 
 ## Single-player checks and frame timings
 
+Culling publishes diagnostic progress when the walk finishes, including on
+failure. Across twelve Windows Release pairs over 5,408 sections, median
+paired time fell 4.8% with a fixed camera and 6.9% while sweeping. Visibility
+and counts matched. Three standalone framebuffer and save captures also
+matched. [Culling measurements](https://github.com/frankischilling/minecraft-c/blob/120501c0765a7d6d86fa0ceb3ce2f6f54c069a65/docs/performance/chunk-rendering.md#local-culling-counters)
+
 The 289-Chunk startup grid ran 20,992 ore placements and 12 accepted clay
 placements in each timed run. Median placement time fell from 1.478 to
 1.414 seconds. Creating and retiring a resident 3×3 ChunkCache fell from
