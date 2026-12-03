@@ -20,6 +20,15 @@ On WSL, validation of three generated terrain saves fell from 519–626 ms
 to 94–108 ms. The scans returned identical Chunk coordinates, compressed
 payload hashes and non-Air counts. [Saved terrain measurements](https://github.com/frankischilling/minecraft-c/blob/53fd4f9c75d07e7af6f729a2208eb943de88d78e/docs/performance/reference-readers.md#saved-terrain-validation)
 
+## Windows test builds
+
+Each Windows shard builds the native programs used by its tests. The five
+plans together cover the complete default build. These jobs each linked
+171–195 executables, down from 742 per job. The median hosted Windows build
+step went from 3:16 to 2:10 across the two runs. Exact test names and results
+matched across all 1,414 tests, with zero skips. All 16 jobs passed on
+d6db4260. [Build rules](https://github.com/frankischilling/minecraft-c/blob/d6db42602ae0bd0406f61cf006b3a262e4b2bb15/docs/testing.md#windows-test-build-targets) · [Baseline](https://github.com/frankischilling/minecraft-c/actions/runs/47174905773) · [Sharded builds](https://github.com/frankischilling/minecraft-c/actions/runs/47178893951)
+
 ## Single-player checks and frame timings
 
 During the 289-point source-owned startup replay, median time in light
