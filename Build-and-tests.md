@@ -29,6 +29,18 @@ step went from 3:16 to 2:10 across the two runs. Exact test names and results
 matched across all 1,414 tests, with zero skips. All 16 jobs passed on
 d6db4260. [Build rules](https://github.com/frankischilling/minecraft-c/blob/d6db42602ae0bd0406f61cf006b3a262e4b2bb15/docs/testing.md#windows-test-build-targets) · [Baseline](https://github.com/frankischilling/minecraft-c/actions/runs/47174905773) · [Sharded builds](https://github.com/frankischilling/minecraft-c/actions/runs/47178893951)
 
+## Linux test builds
+
+Linux jobs now build the executables used by their CTest shard. Ninja's linker
+rules identify them, and the five plans together cover the full default build.
+Each hosted Linux job linked 178–195 executables, down from 741. The median
+GCC build step fell from 231 to 66 seconds and Clang fell from 195 to 47 seconds.
+Across the two runs, total workflow time went from 8m 46s to 7m 20s.
+
+All 16 jobs passed on ee71da8a. Each Linux compiler ran the same 1,475 tests
+and MSVC ran the same 1,414. Test names and results matched in every shard,
+with zero skips. [Build plans](https://github.com/frankischilling/minecraft-c/blob/ee71da8a6a5dc77b03a025c586c3ac7d6fc99c22/docs/performance/ci-storage.md#executables-per-shard) · [Baseline](https://github.com/frankischilling/minecraft-c/actions/runs/47193432391) · [Sharded builds](https://github.com/frankischilling/minecraft-c/actions/runs/47197466746)
+
 ## Single-player checks and frame timings
 
 During the 289-point source-owned startup replay, median time in light
