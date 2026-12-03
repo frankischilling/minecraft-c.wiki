@@ -47,6 +47,9 @@ ID, world coordinates and any retained block-renderer child. The observer also
 reports native failures during world entry. In the authored Windows control,
 block 51 at (1, 65, -1) stopped world entry and the process cleaned up
 normally. The companion scene completed the focused measurement.
+An extended Far replay also stopped during warmup on block 51 at
+(-126, 64, -28). The saved records before and after the run both contained
+Air at that cell.
 [Client frame diagnostics](https://github.com/frankischilling/minecraft-c/blob/cfdae6883b4adbb936b7fa040fc3fbf5352ee8ad/tests/benchmarks/client_frames.md#saved-world-client-frames)
 
 The pinned x86-64 zlib build compares 16 bytes at a time with SSE2.
