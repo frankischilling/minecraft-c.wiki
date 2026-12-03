@@ -22,6 +22,14 @@ payload hashes and non-Air counts. [Saved terrain measurements](https://github.c
 
 ## Single-player checks and frame timings
 
+The Store checks open save handles without walking all retained Chunks.
+With one save open in a 512-Chunk Store, checking the last handle fell
+from 2.20 µs to 24 ns at the median. Full writes stayed near 0.33 seconds
+for 512 Chunks. Region bytes matched outside the timestamp sectors.
+Separate measurements attributed about 63% of elapsed time in that fixture
+to zlib compression and 2.3% to copying the NBT tree.
+[Save-handle measurements](https://github.com/frankischilling/minecraft-c/blob/4e1d85cbf31a5041e58d4fa822b0626bb79a453e/docs/world/saving.md#open-save-handles)
+
 Immediate fluid ticks now use 424 bytes of local stack in Windows Release,
 down from 5,464. The 125-cell water column and 1,089-Chunk startup finish
 with the standard stack and match the enlarged-stack baseline controls.
