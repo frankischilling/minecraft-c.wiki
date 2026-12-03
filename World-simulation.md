@@ -1,5 +1,28 @@
 # World simulation
 
+## Deferred section marking and ambient occlusion checks
+
+RenderGlobal now skips clearing its nested diagnostic for successful
+WorldAccess callbacks when all affected sections are already dirty. An
+append or failure can still populate the full diagnostic. Repeated
+ambient-occlusion shading calls use the Registry's inline availability check.
+
+On Windows Release, 200,000 already-dirty cell callbacks took 302.9M → 151.3M
+median thread cycles and improved in all eight pairs. The nine-Chunk light
+drain matched its callback order, light arrays and 43,465 Chunk reads.
+Its median paired cycle change was within 1%. The filled ambient-occlusion
+section compiled in 7.726 → 7.099 ms at the median and matched the
+vertex bytes, commands and World bindings in every pair.
+
+Four valid Far-view pairs generated terrain at 854×480. Median average FPS
+moved from 51.95 to 52.60. Median frame p99 rose from 45.88 to 50.25 ms.
+Each candidate interval generated more Chunks. A focus loss invalidated
+one baseline window, and a fresh pair replaced it.
+Of the four slowest candidate frames, three spent 36.79 to 71.06 ms in
+simulation ticks. The other spent 59.29 ms before the HUD and ran no tick.
+[Lighting measurements](https://github.com/frankischilling/minecraft-c/blob/12a4e7f594b394785578584b7669b533d7927add/docs/performance/light-callbacks.md#deferred-marking-diagnostics)
+[Section compilation measurements](https://github.com/frankischilling/minecraft-c/blob/12a4e7f594b394785578584b7669b533d7927add/docs/performance/chunk-rendering.md#repeated-ambient-occlusion-registry-checks)
+
 ## Compact terrain uploads and lighting diagnostics
 
 Cached unlit draws with a current normal decode directly into the
