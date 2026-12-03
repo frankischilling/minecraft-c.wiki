@@ -30,7 +30,13 @@ matched. [Lighting measurements](https://github.com/frankischilling/minecraft-c/
 Reusing Z coordinates in the 16×1×16 gravel noise grid reduced median time
 from 18.65 to 12.17 µs per call in eight Windows pairs. Median unpublished
 Overworld generation moved from 1.750 to 1.684 ms. Chunk output hashes and
-Random states matched. [Noise measurements](https://github.com/frankischilling/minecraft-c/blob/0e8389e3cdaf47c05d7a345e29b809ae66ba592b/docs/performance/noise-sampling.md#gravel-surface-sampling)
+Random states matched. The exact revision also matched 867 numerical
+requests against each supplied original JAR. [Noise measurements](https://github.com/frankischilling/minecraft-c/blob/0e8389e3cdaf47c05d7a345e29b809ae66ba592b/docs/performance/noise-sampling.md#gravel-surface-sampling)
+
+Four Far-view pairs using both changes completed their focused intervals.
+Median FPS moved from 53.39 to 54.18 and frame p99 rose from 41.89 to
+43.00 ms. Each candidate generated fewer Chunks. The fixed-work tests
+give the CPU measurements for the two paths.
 
 Far terrain generation reached the old 64 MiB vertex cache limit and
 reuploaded about 65 MiB in each of two slow frames. With a 128 MiB limit,
