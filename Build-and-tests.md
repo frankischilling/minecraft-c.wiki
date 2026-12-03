@@ -2,6 +2,12 @@
 
 ## Build validation
 
+Linux runners with at least 80 GiB free link sanitizer executables with
+uncompressed debug sections. Across eight WSL2 pairs, relinking 16
+executables took 5.96 seconds at the median, down from 6.65. Total output
+grew from 1,351 to 1,478 MB. Decoded debug data and source file, line and
+column lookups matched. [Linux linker measurements](https://github.com/frankischilling/minecraft-c/blob/87e35fa4788fb9bf88139315bb0fa83c2d55d321/docs/performance/ci-storage.md#debug-section-compression)
+
 Reusing verified source paths reduced median validation time from 6.71 to
 4.16 seconds across six Windows pairs. The same manifest entries and
 file digests passed. [Source binding measurements](https://github.com/frankischilling/minecraft-c/blob/53fd4f9c75d07e7af6f729a2208eb943de88d78e/docs/performance/ci-storage.md#source-binding-checks)
