@@ -51,6 +51,14 @@ A Windows Far-distance run on an authored floor completed 75 seconds and
 and saved through the normal menu. A new process loaded a copy of that save
 and advanced another 200 ticks. [Far travel and save evidence](https://github.com/frankischilling/minecraft-c/blob/bb76aeb72e01761e8e8af6b2006e35f508bee9a0/docs/client/renderer-frames.md#resident-chunk-capacity-during-far-travel)
 
+## Closing the client
+
+Closing the window normally saves the active local World and Player. Open
+containers complete their usual close first so the cursor and crafting
+items are included as World Items. A Windows test checked an unsaved block
+change, both dropped stacks, and the Player's tool in the finished save.
+[Exit save and test scope](https://github.com/frankischilling/minecraft-c/blob/9039ac02d158d4beb10e87dfaa63dbf003a258e4/docs/client/menu-runtime.md#saving-on-window-close)
+
 ## Remaining work
 
 The client remains pre-playable. General tools, combat, Inventory UI, remaining

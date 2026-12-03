@@ -118,6 +118,14 @@ After a native callback reenters the context, the next list draw restores
 the program, vertex bindings and uniforms. Tests verify the streamed and
 cached paths with real GL objects. [Performance measurements](https://github.com/frankischilling/minecraft-c/blob/1fe7af675104d6ed5b019220fd4d8ffe79f45c75/docs/performance/chunk-rendering.md#tessellator-error-initialization) · [Replay checks](https://github.com/frankischilling/minecraft-c/blob/1fe7af675104d6ed5b019220fd4d8ffe79f45c75/docs/client/renderer-frames.md#native-replay-after-context-reentry).
 
+## Scene graphics diagnostics
+
+Scene color and vertex calls reuse an empty graphics error after a no-draw
+success. Six Windows pairs matched the complete vertex buffers. Median cost
+fell from 63.54 to 39.27 ns per triangle vertex and from 64.56 to 37.98 ns per
+quad vertex. Four Far pairs had mixed FPS results and a lower median p99.
+[Vertex and frame measurements](https://github.com/frankischilling/minecraft-c/blob/9039ac02d158d4beb10e87dfaa63dbf003a258e4/docs/performance/chunk-rendering.md#reusing-the-scene-graphics-error)
+
 ## Display guards and normal arrays
 
 Context acquisition reads the active flags from the Display's SDK input
