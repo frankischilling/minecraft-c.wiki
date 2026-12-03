@@ -12,6 +12,13 @@ payload hashes and non-Air counts. [Saved terrain measurements](https://github.c
 
 ## Single-player checks and frame timings
 
+Cached unlit vertex buffers now use 36 bytes per vertex, down from 48.
+On an RTX 3060, eight paired textured terrain runs put the larger scene
+within the 64 MiB cache budget. Its median frame time dropped from 88.61
+to 15.36 ms, and p95 dropped from 122.68 to 23.46 ms. The median run went
+from 56,304 budget evictions to zero. Framebuffer and submitted work hashes
+matched across the pairs. [Textured terrain measurements](https://github.com/frankischilling/minecraft-c/blob/98c05922ed900e32a0169b56c65defa9e570a1fc/docs/client/world-renderer.md#compact-unlit-buffers)
+
 In an authored terrain scene that exceeded the vertex cache budget, median frame time fell from 77.90 to 74.27 ms and median p95 from 102.23 to 89.13 ms across eight Windows Release pairs. Framebuffer and work hashes matched. Three smaller scenes gave mixed results. [Vertex cache measurements](https://github.com/frankischilling/minecraft-c/blob/7e7f51f8b415219f11176b79768f5ce4ee24eae1/docs/client/world-renderer.md#size-tiers-under-eviction-pressure)
 
 Windows and Linux both placed a Wooden Door, opened and closed it, saved the World and reopened it after loading the save. The two saves held metadata 1/9 and 5/13. An Iron Door occupied both cells after placement. Blocking the upper cell kept the item in the hotbar. [Door behavior and comparisons](https://github.com/frankischilling/minecraft-c/blob/0bcc4cbbfb56de20c4337d37c6395feaeb6a9bf0/docs/world/doors.md)
