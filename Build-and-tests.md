@@ -41,12 +41,27 @@ All 16 jobs passed on ee71da8a. Each Linux compiler ran the same 1,475 tests
 and MSVC ran the same 1,414. Test names and results matched in every shard,
 with zero skips. [Build plans](https://github.com/frankischilling/minecraft-c/blob/ee71da8a6a5dc77b03a025c586c3ac7d6fc99c22/docs/performance/ci-storage.md#executables-per-shard) · [Baseline](https://github.com/frankischilling/minecraft-c/actions/runs/47193432391) · [Sharded builds](https://github.com/frankischilling/minecraft-c/actions/runs/47197466746)
 
+## Cloud replay on WSL
+
+The cloud fixture runs OpenAL Soft's null mixer at normal priority. On a
+WSL host without RTKit, the previous wrapper rejected a scheduling warning
+after the native test returned successfully. The updated wrapper passed on
+the same ASan and UBSan executable. The 72 state rows and 72 vertex batches
+matched in both runs. The expected no-capture warning remained visible.
+All 16 hosted jobs passed. [Cloud fixture](https://github.com/frankischilling/minecraft-c/blob/8b43214aeb9c0c3a8f016a77009562b53deb9841/docs/client/clouds.md) · [Hosted CI](https://github.com/frankischilling/minecraft-c/actions/runs/47203826995)
+
 ## Single-player checks and frame timings
 
 During the 289-point source-owned startup replay, median time in light
 drains fell from 1.795 to 1.760 seconds. Five of eight pairs were faster.
 The four saved snapshots, light queue, 801 drain calls and provider counters
 matched. [Lighting measurements](https://github.com/frankischilling/minecraft-c/blob/0e8389e3cdaf47c05d7a345e29b809ae66ba592b/docs/performance/far-terrain-frames.md#light-propagation-neighbor-reads)
+
+Two later Windows Release trials were dropped. Borrowing a Chunk for
+read-only lighting increased the fixed-drain median from 5.05 to 5.49 ms.
+Reusing positive presence lookups increased median saved-light time across
+a Chunk boundary from 141.38 to 146.33 ns. Both trials matched their checked
+work and results. [Trial measurements](https://github.com/frankischilling/minecraft-c/blob/8b43214aeb9c0c3a8f016a77009562b53deb9841/docs/performance/far-terrain-frames.md#chunk-owner-access-trials)
 
 Reusing Z coordinates in the 16×1×16 gravel noise grid reduced median time
 from 18.65 to 12.17 µs per call in eight Windows pairs. Median unpublished
