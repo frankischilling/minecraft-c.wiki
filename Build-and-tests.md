@@ -2,6 +2,10 @@
 
 ## Build validation
 
+The optional 289-Chunk lighting check replays 40 recorded constructor clock
+inputs. Windows and WSL runs matched all four Chunk snapshots and emptied
+the startup-grid light queue in 801 drain calls. [Startup-grid snapshots](https://github.com/frankischilling/minecraft-c/blob/5af1523c62670b418d1eae41a146a810f03d19cf/docs/world/light-propagation.md#repeatable-startup-grid-snapshots)
+
 Linux runners with at least 80 GiB free link sanitizer executables with
 uncompressed debug sections. Across eight WSL2 pairs, relinking 16
 executables took 5.96 seconds at the median, down from 6.65. Total output
