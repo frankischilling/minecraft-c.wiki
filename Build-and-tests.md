@@ -42,6 +42,13 @@ Player, Mob, Item or Falling Sand tick failure can now include the Entity
 method, error status and failing operation. The runner still rejects the
 interval. [Observer checks](https://github.com/frankischilling/minecraft-c/blob/aa299bcda0c222077687310f3c3b030df970de81/tests/benchmarks/client_frames.md)
 
+Render update failures now report the chunk compile site, render pass, block
+ID, world coordinates and any retained block-renderer child. The observer also
+reports native failures during world entry. In the authored Windows control,
+block 51 at (1, 65, -1) stopped world entry and the process cleaned up
+normally. The companion scene completed the focused measurement.
+[Client frame diagnostics](https://github.com/frankischilling/minecraft-c/blob/cfdae6883b4adbb936b7fa040fc3fbf5352ee8ad/tests/benchmarks/client_frames.md#saved-world-client-frames)
+
 The pinned x86-64 zlib build compares 16 bytes at a time with SSE2.
 Median paired compression time fell 6.1% on 256 client-generated Chunk
 records. In twelve pairs, the first full 512-Chunk save fell from 352.62
