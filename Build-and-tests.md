@@ -30,6 +30,12 @@ Across four uninstrumented Windows pairs, median FPS rose from 30.83 to
 check matched framebuffer and draw-work hashes at both limits.
 [Far terrain measurements](https://github.com/frankischilling/minecraft-c/blob/a72c2fee8cb880e92591e73070b7b569e42acb32/docs/performance/far-terrain-frames.md#opaque-terrain-vertex-cache)
 
+The retained display-list command limit is now 256 MiB. The earlier cap
+stopped a Far run with 127.9 MiB of live commands. The rebuilt client passed
+a ten-second interval after 65 seconds of warmup, advanced 200 World ticks
+and generated 69 Chunks during measurement.
+[Command storage checks](https://github.com/frankischilling/minecraft-c/blob/749deaa24d025d69ba571e87d8c9e68f365366f2/docs/performance/far-terrain-frames.md#retained-display-list-commands)
+
 When a native frame observer exits unsuccessfully, the runner keeps both
 raw streams and reports the exit status and any recorded frame error. A
 Player, Mob, Item or Falling Sand tick failure can now include the Entity
