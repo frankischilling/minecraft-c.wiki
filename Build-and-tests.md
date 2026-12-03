@@ -22,6 +22,14 @@ payload hashes and non-Air counts. [Saved terrain measurements](https://github.c
 
 ## Single-player checks and frame timings
 
+Far terrain generation reached the old 64 MiB vertex cache limit and
+reuploaded about 65 MiB in each of two slow frames. With a 128 MiB limit,
+the instrumented runs peaked at 99.7 MiB resident and recorded zero evictions.
+Across four uninstrumented Windows pairs, median FPS rose from 30.83 to
+45.31 and p99 frame time fell from 143.82 to 46.97 ms. The fixed device
+check matched framebuffer and draw-work hashes at both limits.
+[Far terrain measurements](https://github.com/frankischilling/minecraft-c/blob/a72c2fee8cb880e92591e73070b7b569e42acb32/docs/performance/far-terrain-frames.md#opaque-terrain-vertex-cache)
+
 When a native frame observer exits unsuccessfully, the runner keeps both
 raw streams and reports the exit status and any recorded frame error. A
 Player, Mob, Item or Falling Sand tick failure can now include the Entity
