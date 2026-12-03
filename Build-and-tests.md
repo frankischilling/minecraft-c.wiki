@@ -22,6 +22,17 @@ payload hashes and non-Air counts. [Saved terrain measurements](https://github.c
 
 ## Single-player checks and frame timings
 
+The provider validates live Chunk entries while filling its index. In eight
+Windows Release pairs, the median paired rebuild took 32.0% less time at
+289 entries, 44.5% at 784, and 66.0% at 1,369. Both builds took about 5.40
+seconds for the 289-Chunk startup replay and matched all four Chunk
+snapshots. [Index rebuild measurements](https://github.com/frankischilling/minecraft-c/blob/653d2c3923e35e1beb38c9bde1efb8643b432830/docs/performance/provider-cache-scopes.md#build-the-index-during-validation)
+
+In six Far terrain-generation pairs, median FPS fell from 48.43 to 46.80 and
+p99 fell from 57.39 to 56.25 ms. In four repeat pairs, FPS rose from 48.42
+to 48.97, p95 fell from 40.55 to 37.23 ms, and p99 rose from 50.08 to
+50.99 ms. The runs retained different numbers of generated Chunks.
+
 Brightness reuses the checked Chunk and block index when the Registry
 keeps the light sample at the same coordinates. Median paired brightness
 time fell 10.2% and minimum-brightness time fell 8.0% over eight pinned
