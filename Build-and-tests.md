@@ -54,6 +54,21 @@ boundary fell from 47.95 to 40.77 ms. Across all frames, FPS went from
 49.62 to 49.21, p95 fell from 36.86 to 36.08 ms, and p99 rose from 50.92
 to 53.88 ms. Each path completed 1,200 World ticks.
 
+A later Far trace measured five autosaves after 90 seconds of warmup.
+Deflate took 29–43 ms per save and accounted for 56% of total save time.
+The revised x86-64 codec reduced median paired compression time by 9.7%
+on 423 Chunk records from that run. It matched stock zlib on all 5,127
+streams. Full 512-Chunk writes and first rewrites took 6.2% and 8.4% less
+time at the paired median. The second rewrite was 2.9% slower, with six
+wins and six losses. Region bytes matched outside timestamp sectors.
+[Compression checks](https://github.com/frankischilling/minecraft-c/blob/d218e4b33eed40047db928a98c906b6f44be29e3/docs/storage/compression.md#hash-chain-filtering-and-sliding)
+
+Dense region-cache buckets now complete reads and writes through growth
+and resize. The regression exercises repeated lookups and flushes across
+56 colliding and ordinary File keys. All 112 native close positions
+matched the Java 17 map traversal for the fixture.
+[Region cache checks](https://github.com/frankischilling/minecraft-c/blob/d218e4b33eed40047db928a98c906b6f44be29e3/docs/reference/region.md#colliding-file-keys)
+
 The Store checks open save handles without walking all retained Chunks.
 With one save open in a 512-Chunk Store, checking the last handle fell
 from 2.20 µs to 24 ns at the median. Full writes stayed near 0.33 seconds
