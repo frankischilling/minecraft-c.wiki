@@ -1,5 +1,15 @@
 # Build and tests
 
+## Build validation
+
+Reusing verified source paths reduced median validation time from 6.71 to
+4.16 seconds across six Windows pairs. The same manifest entries and
+file digests passed. [Source binding measurements](https://github.com/frankischilling/minecraft-c/blob/53fd4f9c75d07e7af6f729a2208eb943de88d78e/docs/performance/ci-storage.md#source-binding-checks)
+
+On WSL, validation of three generated terrain saves fell from 519–626 ms
+to 94–108 ms. The scans returned identical Chunk coordinates, compressed
+payload hashes and non-Air counts. [Saved terrain measurements](https://github.com/frankischilling/minecraft-c/blob/53fd4f9c75d07e7af6f729a2208eb943de88d78e/docs/performance/reference-readers.md#saved-terrain-validation)
+
 ## Single-player checks and frame timings
 
 Windows and Linux both placed a Wooden Door, opened and closed it, saved the World and reopened it after loading the save. The two saves held metadata 1/9 and 5/13. An Iron Door occupied both cells after placement. Blocking the upper cell kept the item in the hotbar. [Door behavior and comparisons](https://github.com/frankischilling/minecraft-c/blob/0bcc4cbbfb56de20c4337d37c6395feaeb6a9bf0/docs/world/doors.md)
