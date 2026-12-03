@@ -1,5 +1,23 @@
 # World simulation
 
+## Population diagnostics on successful placements
+
+Overworld population reuses its active child record when constructing clay
+features or placing ore and clay. Public calls still report complete
+failures and canonical success diagnostics.
+
+Four fixed Windows Release comparisons ran 36 population calls and
+matched the four Chunk snapshots, population return order and constructor
+clock prefix. Median cycles fell by 2.1% for whole population calls and
+48.5% for clay placement. The clay samples include early material-check
+returns. Median elapsed population time rose from 1.866 to 2.024 seconds.
+The full 289-position startup check matched 801 light drains, four Chunk
+snapshots and all 3,395 controls.
+
+Four generated-terrain Far-view pairs at 854×480 had a median p99 of
+87.03 → 80.35 ms and median FPS of 37.35 → 36.16. World ticks and generated
+Chunk counts varied across runs. [Population and frame measurements](https://github.com/frankischilling/minecraft-c/blob/1c637a13b695eb78319f2026d087d08492aaa2da/docs/performance/far-terrain-frames.md#population-diagnostics-on-successful-placements)
+
 ## Deferred section marking and ambient occlusion checks
 
 RenderGlobal now skips clearing its nested diagnostic for successful
