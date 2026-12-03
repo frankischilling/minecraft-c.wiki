@@ -22,6 +22,20 @@ payload hashes and non-Air counts. [Saved terrain measurements](https://github.c
 
 ## Single-player checks and frame timings
 
+Brightness reuses the checked Chunk and block index when the Registry
+keeps the light sample at the same coordinates. Median paired brightness
+time fell 10.2% and minimum-brightness time fell 8.0% over eight pinned
+Windows Release pairs. The 950 ChunkCache reference rows and three
+standalone framebuffer and save captures matched.
+[ChunkCache measurements](https://github.com/frankischilling/minecraft-c/blob/afbfe79da1f004cade8ff3479cdf3ae4eb5a1e57/docs/performance/world-queries.md#reuse-the-block-location-for-brightness)
+
+In two settled Far pairs, median FPS rose from 175.35 to 179.07, with
+200 World ticks and zero Chunk updates in every run. Median p95 fell from
+12.32 to 11.97 ms and p99 fell from 16.44 to 16.06 ms. Tail times improved
+in one pair. Four terrain-generation pairs stayed near 48.3 FPS. Median p95
+fell from 39.50 to 38.69 ms and p99 rose from 54.41 to 54.95 ms. The runs
+retained different numbers of generated Chunks.
+
 Culling publishes diagnostic progress when the walk finishes, including on
 failure. Across twelve Windows Release pairs over 5,408 sections, median
 paired time fell 4.8% with a fixed camera and 6.9% while sweeping. Visibility
