@@ -22,6 +22,16 @@ payload hashes and non-Air counts. [Saved terrain measurements](https://github.c
 
 ## Single-player checks and frame timings
 
+During the 289-point source-owned startup replay, median time in light
+drains fell from 1.795 to 1.760 seconds. Five of eight pairs were faster.
+The four saved snapshots, light queue, 801 drain calls and provider counters
+matched. [Lighting measurements](https://github.com/frankischilling/minecraft-c/blob/0e8389e3cdaf47c05d7a345e29b809ae66ba592b/docs/performance/far-terrain-frames.md#light-propagation-neighbor-reads)
+
+Reusing Z coordinates in the 16×1×16 gravel noise grid reduced median time
+from 18.65 to 12.17 µs per call in eight Windows pairs. Median unpublished
+Overworld generation moved from 1.750 to 1.684 ms. Chunk output hashes and
+Random states matched. [Noise measurements](https://github.com/frankischilling/minecraft-c/blob/0e8389e3cdaf47c05d7a345e29b809ae66ba592b/docs/performance/noise-sampling.md#gravel-surface-sampling)
+
 Far terrain generation reached the old 64 MiB vertex cache limit and
 reuploaded about 65 MiB in each of two slow frames. With a 128 MiB limit,
 the instrumented runs peaked at 99.7 MiB resident and recorded zero evictions.
