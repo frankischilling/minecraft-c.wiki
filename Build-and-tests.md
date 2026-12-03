@@ -63,6 +63,14 @@ time at the paired median. The second rewrite was 2.9% slower, with six
 wins and six losses. Region bytes matched outside timestamp sectors.
 [Compression checks](https://github.com/frankischilling/minecraft-c/blob/d218e4b33eed40047db928a98c906b6f44be29e3/docs/storage/compression.md#hash-chain-filtering-and-sliding)
 
+Four Windows pairs linked both codec versions in the same position and
+replayed copies of the same save. At four matched World times per run,
+each autosave wrote 24 Chunks. Median autosave time fell from 38.68 to
+33.34 ms and median deflate time fell from 24.94 to 21.43 ms. Median FPS
+moved from 38.21 to 39.02 and p99 frame time fell from 65.88 to 58.59 ms.
+An earlier three-pair replay with different link layouts also measured
+shorter saves, with lower FPS and higher p99.
+
 Dense region-cache buckets now complete reads and writes through growth
 and resize. The regression exercises repeated lookups and flushes across
 56 colliding and ordinary File keys. All 112 native close positions
