@@ -28,6 +28,11 @@ paired time fell 4.8% with a fixed camera and 6.9% while sweeping. Visibility
 and counts matched. Three standalone framebuffer and save captures also
 matched. [Culling measurements](https://github.com/frankischilling/minecraft-c/blob/120501c0765a7d6d86fa0ceb3ce2f6f54c069a65/docs/performance/chunk-rendering.md#local-culling-counters)
 
+Two Far pairs after a 68-second warmup completed 200 World ticks per
+run with zero Chunk updates. Median FPS rose from 188.30 to 197.30.
+Median p95 fell from 11.415 to 11.040 ms, and p99 fell from 15.05
+to 14.42 ms. Both pairs improved. [Build and test run](https://github.com/frankischilling/minecraft-c/actions/runs/47107193548)
+
 The 289-Chunk startup grid ran 20,992 ore placements and 12 accepted clay
 placements in each timed run. Median placement time fell from 1.478 to
 1.414 seconds. Creating and retiring a resident 3×3 ChunkCache fell from
