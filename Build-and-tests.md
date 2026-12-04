@@ -120,6 +120,14 @@ median p99 moving from 57.20 to 54.66 ms. Host CPU use ranged from 75–86% in
 the first cohort and 50–74% in the repeat. Generated Chunk counts varied
 within the pairs.
 
+Two Far-view traces at c90e1544 showed different causes for the longest
+frames. One spent 33.84 ms in terrain population. The other combined a
+28.92 ms autosave with a 40.76 ms light drain. The lighting arithmetic trial
+matched the output checks, and the pinned repeats showed no clear gain. The
+fully rebuilt client had lower FPS in three of four pairs, so the trial was
+reverted. The benchmark now rejects an invalid executable path before starting
+the run. [Timings and work counts](https://github.com/frankischilling/minecraft-c/blob/19865659e689bcf00fbd477cabf66d3f6f820565/docs/performance/far-terrain-frames.md#world-tick-attribution-after-the-generation-changes)
+
 Far terrain generation reached the old 64 MiB vertex cache limit and
 reuploaded about 65 MiB in each of two slow frames. With a 128 MiB limit,
 the instrumented runs peaked at 99.7 MiB resident and recorded zero evictions.
