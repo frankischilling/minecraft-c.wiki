@@ -229,6 +229,17 @@ In four ordinary Far-view pairs, median p99 frame time moved from
 41.08 to 38.97 ms, with a lower p99 in three pairs. Median FPS
 moved from 53.68 to 53.92. Generated Chunk counts varied.
 
+Quiet block writes can reuse a canonical retained diagnostic when the
+reached hooks and height check preserve it. The rebuilt Windows Release
+code used 5.0% fewer thread cycles at the paired median and improved in all
+six 289-Chunk startup replays. Each replay matched 3,395 checks, 801 light
+drains and four Chunk snapshots.
+
+Four live Far-view pairs moved median p99 from 37.88 to 36.08 ms and median
+FPS from 54.47 to 54.41. Median p95 fell from 29.60 to 28.61 ms and was lower
+in every pair. All 16 hosted jobs passed on the verified draft merge tree.
+[Benchmark and test details](https://github.com/frankischilling/minecraft-c/blob/32df909e4f6959741e98dcb3edf083f31bd70a21/docs/performance/far-terrain-frames.md#retained-diagnostics-during-population) [Hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/47315512460)
+
 Packing small NBT allocations into blocks cut parser CPU cycles by 15–19%
 on saved Chunk records without the inflater and by 4.1% through the
 zlib port. Loading 511 saved Chunks through the native World used 2.8%
