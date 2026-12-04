@@ -3395,6 +3395,13 @@ Windows passes 1,270/1,270 in 525.01 seconds with no skips or duplicate names; i
 The failed V1 compile, V2 baseline smoke and original path-confounded qualification remain recorded. Existing wiki validation above retains its original checkpoint and scope. See [Quiet setter acquisition](Quiet-setter-acquisition) for the new controls and reproduction limits.
 
 
+Lake placement now reuses the feature's mutation diagnostic for quiet
+writes. Ten paired Windows Release runs used 29.3% fewer thread cycles at
+the median across accepted placements, with nine pairs faster. All 6,315
+World query checks passed in every process. Chunk data, lighting queues,
+Random states and Region payloads matched.
+[Lake placement measurements](https://github.com/frankischilling/minecraft-c/blob/f50325b90207df98a6b404501e4e0497d7deab52/docs/performance/far-terrain-frames.md#quiet-lake-writes)
+
 ## Completed quiet-setter hosted qualification
 
 Published head [`607c5ad1`](https://github.com/frankischilling/minecraft-c/commit/607c5ad1e66e60317f164ce6923253b1ee4fcc35) passes [run 43727259540](https://github.com/frankischilling/minecraft-c/actions/runs/43727259540): **Windows 1,288/1,288** in 462.70 seconds, **Clang 1,347/1,347** in 562.59 seconds, **GCC 1,347/1,347** in 582.46 seconds, and formatting of **2,410 files**. Every Passed name/ordinal is unique and complete; there are no skips or unrun names. All three actual test checkouts use merge `baa3623d0a602ee50ebf2f049c142e9d8dde574d`, whose tree `0e89d5c767c5fc570ee5ce327f5d278310cdfff5` equals the published head. The in-progress status above records publication time; this is its terminal result.
@@ -3423,6 +3430,12 @@ requests matched exit status and both output streams. Six focused Linux
 ASan/UBSan tests passed. The Windows Debug run covered 1,382 tests, including
 four successful reruns after selecting JDK 17.
 [Performance record](https://github.com/frankischilling/minecraft-c/blob/da780b830412a8dd726305931fdd0479bd5b9910/docs/performance/ci-storage.md)
+
+Client screenshot checks now copy unfiltered PNG rows directly from the
+bounded deflate output. On Windows, the median paired reduction was 33.0%
+for World inspection and 46.8% for client startup. All 60 captures used
+filter-zero RGBA rows, and every paired pixel digest matched.
+[Capture test measurements](https://github.com/frankischilling/minecraft-c/blob/f50325b90207df98a6b404501e4e0497d7deab52/docs/performance/ci-storage.md#screenshot-pixel-validation)
 
 ## Section rebuild checks during movement
 
