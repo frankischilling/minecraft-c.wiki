@@ -366,6 +366,12 @@ Windows Release pairs. The complete sample stayed within repeat-run variation.
 The lookup checks include exact table cells and the original quiet-NaN
 floating-point flags. [Sampling method and timings](https://github.com/frankischilling/minecraft-c/blob/8d95afb5dbe08f07199930f78ff0ecefee14dc47/docs/performance/client-frame-baseline.md#warm-biome-table-lookups)
 
+During the settled Far-view spawning trace, 115,600 of 173,400
+point samples reused raw climate (66.7%). The traced sequence took 54.7%
+fewer CPU cycles with one-element buffers and 48.4% fewer with reused
+256-element buffers across six Windows Release pairs. All runs matched
+returned Biomes, climate bits and array suffixes. [Trace and timings](https://github.com/frankischilling/minecraft-c/blob/5a20ade3c7c126e65ae301c1dd1df3c60621dcec/docs/performance/client-frame-baseline.md#cost-within-spawning)
+
 Packing small NBT allocations into blocks cut parser CPU cycles by 15–19%
 on saved Chunk records without the inflater and by 4.1% through the
 zlib port. Loading 511 saved Chunks through the native World used 2.8%
