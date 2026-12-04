@@ -294,6 +294,30 @@ in both run orders. Median FPS moved from 340.57 to 343.68,
 frame p99 from 8.30 to 7.65 ms, and tick-bearing p99 from
 12.82 to 11.38 ms. The initial pair had lower FPS and lower p99.
 
+World material lookup now reads the current ready Block table after the
+actual Block lookup. The ordinary call initializes the complete diagnostic
+when it returns. In six Windows Release pairs over 289 resident Chunks,
+the paired median used 16.5% fewer cycles on air, 25.2% on stone and
+18.2% on mixed Blocks. The point-Biome change stayed within
+the observed same-binary variation. [Measurements](https://github.com/frankischilling/minecraft-c/blob/1957b306409ca5665b7991189a965398a85f1fc2/tests/benchmarks/world_material_lookup_windows.json)
+
+The first Far-view pair had 240.77 and 193.63 FPS at
+57.3% and 74.3% host CPU
+use with WSL testing active. Two follow-up pairs ran in opposite orders after the local tests ended. The medians were
+295.26 and 293.97 FPS, with frame p99 at 8.61
+and 8.66 ms and tick-bearing p99 at 11.63
+and 11.43 ms. Host CPU use was 42.8% and 44.5%.
+Both pairs held the same 784 Chunks with zero terrain work. The first candidate interval
+contained 201 World ticks and the other three contained 200. Frame p99 moved in opposite
+directions across the pairs. Tick-bearing p99 decreased by 0.32 ms and 0.09 ms.
+These runs leave an overall FPS gain unconfirmed.
+
+The 18 focused sanitizer tests reused the same WSL binaries and passed
+in 24.73 seconds after their source inputs were copied to the Linux
+filesystem and checked against the worktree's SHA-256 hashes. The
+material-success case took 5.36 seconds there and 175.87 seconds when
+its source inputs were read from the mounted Windows drive.
+
 Packing small NBT allocations into blocks cut parser CPU cycles by 15–19%
 on saved Chunk records without the inflater and by 4.1% through the
 zlib port. Loading 511 saved Chunks through the native World used 2.8%
