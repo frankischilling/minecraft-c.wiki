@@ -274,6 +274,26 @@ median across six pairs. The same-binary control varied by 0.6%.
 A linked Far-view pair with 784 resident Chunks and 200 and 201 World ticks
 reduced timed index rebuilds from 205 to 5. [Measurement and link receipts](https://github.com/frankischilling/minecraft-c/blob/384f5d04c99baba5b2df0840e8ceeac4acdf9c2a/tests/benchmarks/settled_frame_maintenance_windows.json)
 
+In a settled 784-Chunk Far-view profile, spawning took 2.14 ms per tick
+at the median and random Block ticks took 1.71 ms. World drawing
+took 2.64 ms at the median per frame. The client advanced 200 World ticks
+with 5,776,000 random Block samples and zero section compiles.
+
+The scheduler now reuses checked arrays across inactive Block samples,
+publishes the read count and position before a callback, then reacquires
+both bindings. A native regression swaps the arrays during a Block tick.
+Six Windows Release pairs on the mixed 361-Chunk snapshot used 28.1%
+fewer thread cycles at the paired median. The same-binary control varied
+by 9.6%. Air median time moved from 2.32
+to 1.64 ms and stone from 2.19
+to 1.49 ms. Results describe the scheduler
+workloads. [Frame and scheduler measurements](https://github.com/frankischilling/minecraft-c/blob/7a661dd9eb04a4778c80061683274c8eabf23eae/tests/benchmarks/random_sample_batches_windows.json)
+
+Two follow-up pairs used the same 784 resident Chunks and 200 World ticks
+in both run orders. Median FPS moved from 340.57 to 343.68,
+frame p99 from 8.30 to 7.65 ms, and tick-bearing p99 from
+12.82 to 11.38 ms. The initial pair had lower FPS and lower p99.
+
 Packing small NBT allocations into blocks cut parser CPU cycles by 15–19%
 on saved Chunk records without the inflater and by 4.1% through the
 zlib port. Loading 511 saved Chunks through the native World used 2.8%
