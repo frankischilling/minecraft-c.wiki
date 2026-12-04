@@ -106,6 +106,20 @@ improved in 2 of four pairs. The median longest frame rose from 94.97 to
 109.15 ms. The generated Chunk counts per pair were 22 → 25, 21 → 20, 33 →
 30, 25 → 34.
 
+Ready Block reads and captured water IDs reduced thread cycles by 19.5%
+in eight Windows pairs of 289 native Chunk generations. WSL Clang Release
+used 28.3% less thread time for the same generation workload. Chunk arrays,
+density and Random state matched.
+[Generation measurements](https://github.com/frankischilling/minecraft-c/blob/c90e15447da4b800b94c2dafc5f0294dcbb5ef86/docs/performance/far-terrain-frames.md#ready-block-reads-during-chunk-generation)
+
+Both Far-view cohorts completed all eight runs from the same authored save
+and camera. The first moved from 43.15 to 40.92 FPS at the median, with
+median p99 moving from 63.67 to 72.11 ms. With matching link order and
+reversed starting order, the repeat moved from 47.54 to 48.61 FPS with
+median p99 moving from 57.20 to 54.66 ms. Host CPU use ranged from 75–86% in
+the first cohort and 50–74% in the repeat. Generated Chunk counts varied
+within the pairs.
+
 Far terrain generation reached the old 64 MiB vertex cache limit and
 reuploaded about 65 MiB in each of two slow frames. With a 128 MiB limit,
 the instrumented runs peaked at 99.7 MiB resident and recorded zero evictions.
