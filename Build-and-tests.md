@@ -77,6 +77,12 @@ Median FPS moved from 53.39 to 54.18 and frame p99 rose from 41.89 to
 43.00 ms. Each candidate generated fewer Chunks. The fixed-work tests
 give the CPU measurements for the two paths.
 
+Inlining surface Random draws and current-row base terrain cursor steps
+reduced thread cycles by 4.2–6.7% for 289 native ChunkProvider generations
+in two Windows Release cohorts. The 500-Chunk numerical benchmark used
+12.0–14.1% fewer cycles. Chunk arrays, density and Random state matched.
+[Terrain generation measurements](https://github.com/frankischilling/minecraft-c/blob/25e7d48866fae112f3929dc44acb44da33c6ff7b/docs/performance/far-terrain-frames.md#surface-draws-and-base-terrain-cursor)
+
 Far terrain generation reached the old 64 MiB vertex cache limit and
 reuploaded about 65 MiB in each of two slow frames. With a 128 MiB limit,
 the instrumented runs peaked at 99.7 MiB resident and recorded zero evictions.
