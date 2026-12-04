@@ -218,6 +218,17 @@ median from 16.37 to 14.79 ms. The longest candidate autosave took
 53.50 and p99 went from 47.71 to 46.93 ms. Frame results varied
 between runs as host load and active terrain work changed.
 
+In two Far-view profiles, ore placement used about 60% of terrain
+population time. Height and light queries now reuse the provider's validated
+recent Chunk. Ore and clay prepare mutation diagnostics on
+writes and failures. The 289-Chunk startup replay used 4.1% fewer
+thread cycles at the paired median, with all eight pairs faster.
+[Timing and replay data](https://github.com/frankischilling/minecraft-c/blob/cef4c6bc91a91af0f6283c9f4d6043af69f025ee/docs/performance/far-terrain-frames.md#height-and-lighting-queries-during-ore-writes)
+
+In four ordinary Far-view pairs, median p99 frame time moved from
+41.08 to 38.97 ms, with a lower p99 in three pairs. Median FPS
+moved from 53.68 to 53.92. Generated Chunk counts varied.
+
 Packing small NBT allocations into blocks cut parser CPU cycles by 15–19%
 on saved Chunk records without the inflater and by 4.1% through the
 zlib port. Loading 511 saved Chunks through the native World used 2.8%
