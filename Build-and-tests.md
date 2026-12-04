@@ -204,6 +204,20 @@ Profiled autosaves used 4.8% fewer main-thread cycles at the paired median.
 One autosave still took 78.29 ms.
 [Save and frame measurements](https://github.com/frankischilling/minecraft-c/blob/65d4a8b36c7cae86c5d39fc676b7c66cccd23b12/docs/storage/compression.md#hash-updates-for-repeated-bytes)
 
+Batching constant-byte runs inside other zlib matches reduced encode cycles
+by 31.2% on 423 settled Far-view Chunk records. A two-byte check skips
+probes on nonconstant matches. Periodic-input cycles were 8.3% below the
+pre-batching encoder in the final paired run. The 512-Chunk write and
+two rewrites used 15.8% to 21.8% fewer cycles. Windows Release and WSL
+Clang with sanitizers each matched 16,287 compressed streams against
+stock zlib. [Codec and save measurements](https://github.com/frankischilling/minecraft-c/blob/e1d568ba55b4c40c4058cf14e637dfb9ff953562/docs/storage/compression.md#constant-byte-runs-inside-other-matches)
+
+On the final build, 30 profiled autosaves of 24 Chunks reduced the elapsed
+median from 16.37 to 14.79 ms. The longest candidate autosave took
+20.88 ms. In four ordinary Far-view pairs, median FPS went from 51.82 to
+53.50 and p99 went from 47.71 to 46.93 ms. Frame results varied
+between runs as host load and active terrain work changed.
+
 Packing small NBT allocations into blocks cut parser CPU cycles by 15–19%
 on saved Chunk records without the inflater and by 4.1% through the
 zlib port. Loading 511 saved Chunks through the native World used 2.8%
