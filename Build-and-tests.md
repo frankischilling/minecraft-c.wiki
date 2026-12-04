@@ -136,6 +136,12 @@ moved from 38.21 to 39.02 and p99 frame time fell from 65.88 to 58.59 ms.
 An earlier three-pair replay with different link layouts also measured
 shorter saves, with lower FPS and higher p99.
 
+SSE2 Adler-32 reduced zlib decode time by 23–27% across three sets of
+Chunk records. Full 512-Chunk writes and rewrites took 4.4–4.7% less
+time at the paired median. Scalar and SSE2 streams matched on each
+platform, and saved region bytes matched outside timestamp sectors.
+[Checksum and save measurements](https://github.com/frankischilling/minecraft-c/blob/a1d978539dc29790b18e86440f3457485b7eb823/docs/storage/compression.md#adler-32-checksums)
+
 Dense region-cache buckets now complete reads and writes through growth
 and resize. The regression exercises repeated lookups and flushes across
 56 colliding and ordinary File keys. All 112 native close positions
