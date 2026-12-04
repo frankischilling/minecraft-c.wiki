@@ -193,6 +193,17 @@ time at the paired median. Scalar and SSE2 streams matched on each
 platform, and saved region bytes matched outside timestamp sectors.
 [Checksum and save measurements](https://github.com/frankischilling/minecraft-c/blob/a1d978539dc29790b18e86440f3457485b7eb823/docs/storage/compression.md#adler-32-checksums)
 
+Batched hash links for repeated bytes cut encode cycles by 20.7% on 423
+settled Far-view Chunk records. Three full 512-Chunk save passes took
+26.9% to 30.3% less time at the paired median. Windows Release and
+WSL Clang with sanitizers matched 9,687 streams against stock zlib.
+
+Median Far-view FPS moved from 37.31 to 39.74 and median p99 from 86.82 to
+73.80 ms over four pairs. Generated Chunk counts and host CPU use varied.
+Profiled autosaves used 4.8% fewer main-thread cycles at the paired median.
+One autosave still took 78.29 ms.
+[Save and frame measurements](https://github.com/frankischilling/minecraft-c/blob/65d4a8b36c7cae86c5d39fc676b7c66cccd23b12/docs/storage/compression.md#hash-updates-for-repeated-bytes)
+
 Packing small NBT allocations into blocks cut parser CPU cycles by 15–19%
 on saved Chunk records without the inflater and by 4.1% through the
 zlib port. Loading 511 saved Chunks through the native World used 2.8%
