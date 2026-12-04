@@ -332,6 +332,20 @@ The Windows and Linux sanitizer checks cover the genuine frame prefix
 and complete hand path. Windows also runs four aimed block profiles
 and a loaded frame with no hit.
 
+Flat and fancy clouds share one tessellator admission for each quad
+that fits before an automatic flush. The existing draw boundaries and
+duplicated backing words are preserved. The Windows Release fixed test
+used 64.4% fewer thread cycles across six paired process
+groups. Each sample wrote 786,432 quads without drawing. [Measurements](https://github.com/frankischilling/minecraft-c/blob/43e46f9ecdea68ad816534232c786a00ae9b1407/tests/benchmarks/cloud_quad_windows.json)
+
+In the authored offscreen fixture, timing the complete cloud call gave an 11.4% reduction for fancy clouds across all six pairs and a 17.9% paired median reduction for flat clouds, with four of six faster. All 18 runs matched the 72 original state and final-batch records.
+
+Two settled Far-view pairs ran in opposite orders and held the same 784 resident Chunks with zero new terrain work. Each interval ran 200 World ticks. Median FPS went from 310.24 to 314.18, frame p99 from 8.73 to 8.83 ms, and tick-bearing p99 from 11.66 to 14.49 ms. Host CPU use rose from 35.3% to 37.1%. The pairwise FPS changes were -0.34 and +8.21 and frame p99 changes were +0.195 and +0.017 ms.
+
+Five focused tests passed in Windows Release and under Clang
+sanitizers in WSL. The cloud comparison matched 72 states and 72
+final batches.
+
 Packing small NBT allocations into blocks cut parser CPU cycles by 15–19%
 on saved Chunk records without the inflater and by 4.1% through the
 zlib port. Loading 511 saved Chunks through the native World used 2.8%
