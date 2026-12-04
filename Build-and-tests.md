@@ -248,6 +248,13 @@ Median Far-view p99 moved from 52.74 to 51.33 ms over four live
 pairs. All 16 hosted jobs passed on the verified draft merge tree.
 [Benchmark details](https://github.com/frankischilling/minecraft-c/blob/ec996f35f773cb369100897bede2b42b21242dd5/docs/performance/far-terrain-frames.md#recent-chunk-lookups-during-block-reads) [Hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/47322803889)
 
+Checking an empty pending Chunk descriptor directly used 35.6% fewer cycles
+at the paired median in the isolated Windows validator. In four authored
+Far-view pairs, median FPS moved from 43.63 to 45.10 and median p99 frame
+time from 59.17 to 55.79 ms. The 289-Chunk replay matched all four snapshots.
+Startup timing remained within the measured same-binary variation.
+[Benchmark details](https://github.com/frankischilling/minecraft-c/blob/2156da16e0e8237ef4afc55905be338321e133af/docs/performance/far-terrain-frames.md#empty-pending-chunk-validation) [Hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/47327270634)
+
 Packing small NBT allocations into blocks cut parser CPU cycles by 15–19%
 on saved Chunk records without the inflater and by 4.1% through the
 zlib port. Loading 511 saved Chunks through the native World used 2.8%
