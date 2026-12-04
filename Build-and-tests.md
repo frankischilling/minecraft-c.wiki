@@ -372,6 +372,12 @@ fewer CPU cycles with one-element buffers and 48.4% fewer with reused
 256-element buffers across six Windows Release pairs. All runs matched
 returned Biomes, climate bits and array suffixes. [Trace and timings](https://github.com/frankischilling/minecraft-c/blob/5a20ade3c7c126e65ae301c1dd1df3c60621dcec/docs/performance/client-frame-baseline.md#cost-within-spawning)
 
+Upper-sky native draws fell from 169 to 2 in the settled Far scene. Total native draws fell from 505 to 338 per frame. The Display submits the first draw normally and packs the remaining independent triangles in source order. The original list commands remain available for inspection and fallback.
+
+Alternating both paths within one Far process, the median upper-sky call went from 0.160 to 0.017 ms. The batched call was faster in 85 of 85 groups. Median host-frame time without a World tick went from 3.017 to 2.862 ms in that diagnostic run. The two uninstrumented FPS pairs moved by âˆ’62.51 and +30.26 with different host CPU loads. [Frame timings and draw counts](https://github.com/frankischilling/minecraft-c/blob/1ca25acf5448b603072a16e75a7ec4ae0fa13052/docs/performance/client-frame-baseline.md#upper-sky-draw-submission)
+
+The authored framebuffer matched byte for byte. The full sky call matched all 48 recorded states with authored textures. Six focused tests passed in Windows Release and under WSL Clang sanitizers, and all 16 hosted jobs passed. [Measurements](https://github.com/frankischilling/minecraft-c/blob/1ca25acf5448b603072a16e75a7ec4ae0fa13052/tests/benchmarks/upper_sky_submission_windows.json) [Hosted checks](https://github.com/frankischilling/minecraft-c/actions/runs/47382792407)
+
 Packing small NBT allocations into blocks cut parser CPU cycles by 15–19%
 on saved Chunk records without the inflater and by 4.1% through the
 zlib port. Loading 511 saved Chunks through the native World used 2.8%
