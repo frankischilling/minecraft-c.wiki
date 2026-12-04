@@ -346,6 +346,20 @@ Five focused tests passed in Windows Release and under Clang
 sanitizers in WSL. The cloud comparison matched 72 states and 72
 final batches.
 
+First-person draw admission initializes the ordinary 2,064-byte parent
+record. Child operations write the remaining 552,544 bytes of diagnostics
+as needed. In six paired offscreen Windows Release runs, the full arm and
+overlay pass used 20.5% fewer thread cycles and a dry overlay
+with the GUI hidden used 60.8% fewer. Both workloads improved
+in all six pairs. [Measurements](https://github.com/frankischilling/minecraft-c/blob/9b3faae80a9b8ee90d895eaf32fff2c0690ffebf/tests/benchmarks/first_person_diagnostics_windows.json)
+
+All eight intervals held the same 784 resident Chunks with zero new terrain work. The first two Far-view pairs had unequal host load. CPU use across the host was 48.7 to 75.5%, while the observer used 9.81 to 10.03 process CPU seconds in the baseline and 9.13 to 9.39 in the candidate. Median FPS was 272.26 to 192.81 and frame p99 was 10.39 to 19.24 ms. Each interval ran 200 World ticks.
+
+The repeat ran in opposite execution orders with 200 World ticks per interval. Median FPS was 271.11 to 303.30, frame p99 was 10.39 to 9.79 ms, and tick-bearing p99 was 12.98 to 13.14 ms. Host CPU use was 51.8 to 46.0%. The pairwise FPS changes were +12.74 and +51.63 and frame p99 changes were -0.047 and -1.158 ms. The closest-load pair measured 254.32 to 267.06 FPS at 57.9% and 57.7% host CPU.
+
+Windows and Clang sanitizer tests cover the public detailed outputs
+and a retained child failure through refused cleanup and retry.
+
 Packing small NBT allocations into blocks cut parser CPU cycles by 15–19%
 on saved Chunk records without the inflater and by 4.1% through the
 zlib port. Loading 511 saved Chunks through the native World used 2.8%
