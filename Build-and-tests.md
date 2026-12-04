@@ -83,6 +83,12 @@ in two Windows Release cohorts. The 500-Chunk numerical benchmark used
 12.0–14.1% fewer cycles. Chunk arrays, density and Random state matched.
 [Terrain generation measurements](https://github.com/frankischilling/minecraft-c/blob/25e7d48866fae112f3929dc44acb44da33c6ff7b/docs/performance/far-terrain-frames.md#surface-draws-and-base-terrain-cursor)
 
+Borrowing the ready Block opacity array and the Chunk's Block bytes
+during local heightmap and skylight setup reduced native generation thread
+cycles by 19.4% in eight Windows Release pairs of 289 Chunks. Chunk output
+matched. The instrumented local pass moved from 177 to 33 ms at the median.
+[Chunk finishing measurements](https://github.com/frankischilling/minecraft-c/blob/e50dbd38e80300a8d56b9c5307a45adf0b15be28/docs/performance/far-terrain-frames.md#opacity-reads-during-chunk-finishing)
+
 Far terrain generation reached the old 64 MiB vertex cache limit and
 reuploaded about 65 MiB in each of two slow frames. With a 128 MiB limit,
 the instrumented runs peaked at 99.7 MiB resident and recorded zero evictions.
