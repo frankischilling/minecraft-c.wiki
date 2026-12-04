@@ -569,6 +569,13 @@ comparison. A separate save/reselection scenario passed 1,775 checks across 49
 frames on `DISPLAY2`. The focused Windows and Linux selections passed 11 and
 eight tests, respectively. [Measurements and reproduction](https://github.com/frankischilling/minecraft-c/blob/02c285e92284c2e130050e858f4cbf3b4331ab78/docs/performance/chunk-rendering.md#packed-light-and-registry-lookups).
 
+The source-owned provider now uses one validated recent entry for a saved-
+light presence check and GET. Pinned Windows Release drains used 25.1%
+fewer thread cycles for unchanged lighting and 16.8% fewer with changed
+lighting. All 1,536 callbacks per changed sample matched. The existing
+generic path handles mutable scopes, raw exports and misses.
+[Resident saved-light measurements](https://github.com/frankischilling/minecraft-c/blob/bcdb6bb788a664150faa4c6ab7c9fc86ee11722c/docs/performance/far-terrain-frames.md#saved-light-reads-from-the-resident-chunk)
+
 ## Loaded, unpowered Dispensers
 
 Revision: `d770aa916b7903b7f514db1cae83adbb5cda326a`.
