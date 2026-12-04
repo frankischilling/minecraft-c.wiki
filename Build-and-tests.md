@@ -516,6 +516,13 @@ median from 27.27 to 10.58 seconds. All 104 valid streams stayed byte-identical.
 All ten test groups passed on Windows and Linux in both Python modes.
 [Reader checks](https://github.com/frankischilling/minecraft-c/blob/458c7cf7a995f499cdb64c8729dc7701871c0c8a/docs/testing.md#flint-and-steel-use).
 
+Lake and spring placement reuse the population loop's diagnostic record.
+The mutation child is prepared at the first write or when an earlier
+failure needs the complete diagnostic. Eight pinned Windows Release pairs
+timed 8,192 no-write spring attempts per process. The paired median cycle
+reduction was 92.4%, with the same Chunk data and queued work.
+[Placement diagnostics measurements](https://github.com/frankischilling/minecraft-c/blob/af49f253ae84e3e0cafdec1db7ec70e31b6d823b/docs/performance/far-terrain-frames.md#lake-and-spring-placement-diagnostics)
+
 ## Ore placement timing
 
 In 32 fixed-work Windows processes, both diagnostic changes together cut
