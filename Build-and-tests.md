@@ -318,6 +318,20 @@ filesystem and checked against the worktree's SHA-256 hashes. The
 material-success case took 5.36 seconds there and 175.87 seconds when
 its source inputs were read from the mounted Windows drive.
 
+World-frame admission clears each selection record at its reached pass,
+saving 64,976 bytes of clearing on frames with no selection. The
+empty-hand pose drops its 280,376-byte temporary allocation.
+Six Windows Release pairs used 37.0% fewer cycles for frame
+admission and retirement with a missing Display and 98.1% fewer
+for hand pose through model-draw namespace refusal. Both fixed
+measurements end before drawing. [Measurements](https://github.com/frankischilling/minecraft-c/blob/c68c6c32b24e28cb23f5c2a3d654feec9b96c386/tests/benchmarks/client_frame_storage_windows.json)
+
+Two settled Far-view pairs ran in opposite orders with the same 784 resident Chunks and zero new terrain work. Each interval ran 200 World ticks and sampled 5,776,000 block positions. Median FPS was 234.91 to 235.83, frame p99 was 11.30 to 11.64 ms, tick-bearing p99 was 15.87 to 16.96 ms, and p99 on frames without a World tick was 7.24 to 6.98 ms. Tick-bearing p99 rose in both pairs and p99 without a World tick fell in both. Host CPU use was 62.1% and 61.3%. The individual FPS changes were -2.67 and +4.51 and the frame p99 changes were +0.871 and -0.193 ms.
+
+The Windows and Linux sanitizer checks cover the genuine frame prefix
+and complete hand path. Windows also runs four aimed block profiles
+and a loaded frame with no hit.
+
 Packing small NBT allocations into blocks cut parser CPU cycles by 15–19%
 on saved Chunk records without the inflater and by 4.1% through the
 zlib port. Loading 511 saved Chunks through the native World used 2.8%
