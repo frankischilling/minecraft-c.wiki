@@ -2509,3 +2509,13 @@ Two instrumented Far pairs measured 15 autosaves per run. Median save time
 fell from 2.161 to 2.141 ms. The longest save-bearing frame grew in both
 pairs. Ten Windows Release and nine Linux ASan/UBSan checks passed.
 [Performance record](https://github.com/frankischilling/minecraft-c/blob/8075358f4f884d9a82af72819d914bcc8d2ba2dc/docs/performance/client-frame-baseline.md#world-save-validation-and-compression)
+
+## Landing with a passenger
+
+A mounted Spider landing on a solid Block could stop the World tick when
+movement reached its Skeleton passenger. The fall now calls the passenger's
+handler before completing the mount's own fall. The World and client
+fixtures complete both Entity ticks, reset the Spider's fall distance and
+verify that the pair stays mounted. The controls also cover a three-Entity
+chain, a refused passenger hold, a cycle and a base mount reporting damage
+to its passenger. [Movement and validation notes](https://github.com/frankischilling/minecraft-c/blob/43464a6daadefaddc0a4de31c139561fa290e626/docs/entity/mounting.md#landing-with-a-passenger)
