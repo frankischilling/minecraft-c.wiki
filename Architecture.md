@@ -200,6 +200,17 @@ fell from 9.46 to 7.48 ns in six matched Windows pairs. During section builds,
 the Far scene moved from 72.83 to 73.43 median FPS across four pairs. After
 settling, median FPS was 431.67 before and 431.35 after. [Timing details](https://github.com/frankischilling/minecraft-c/blob/d08ef54c8b9580980f5fe38b009c039df2f40bee/docs/performance/chunk-rendering.md#direct-block-reads-during-section-compilation).
 
+## Terrain display-list storage
+
+The Display reserves consecutive names and allocates list descriptors in
+64-name pages as definitions arrive. The 786,432-name terrain range used
+0.47 MiB of list metadata in an authored Far run, down from the previous
+24 MiB array. Creation and retirement of an empty range took 0.023 ms at
+the median in the fixed Windows Release workload, down from 22.218 ms.
+Rendered terrain matched the framebuffer and draw-order checks. The long
+gameplay pairs did not qualify for an FPS comparison.
+[Measurements and reproduction](https://github.com/frankischilling/minecraft-c/blob/c628792dfdafb2fef4013a8337c6802eedb51d03/docs/performance/far-terrain-frames.md#display-list-descriptor-pages)
+
 ## Renderer grid retirement
 
 Repeated Tiny/Far changes exhausted the 8 MiB renderer arena on the sixth
