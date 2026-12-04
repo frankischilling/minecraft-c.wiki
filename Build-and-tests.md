@@ -89,6 +89,11 @@ cycles by 19.4% in eight Windows Release pairs of 289 Chunks. Chunk output
 matched. The instrumented local pass moved from 177 to 33 ms at the median.
 [Chunk finishing measurements](https://github.com/frankischilling/minecraft-c/blob/e50dbd38e80300a8d56b9c5307a45adf0b15be28/docs/performance/far-terrain-frames.md#opacity-reads-during-chunk-finishing)
 
+Four Far-view pairs used the same save and two seconds of warmup.
+Median FPS was 40.26 before and 40.31 after.
+Median p99 moved from 72.72 to 70.64 ms, with
+two pairs improving. Generated Chunk counts varied within each pair.
+
 Far terrain generation reached the old 64 MiB vertex cache limit and
 reuploaded about 65 MiB in each of two slow frames. With a 128 MiB limit,
 the instrumented runs peaked at 99.7 MiB resident and recorded zero evictions.
