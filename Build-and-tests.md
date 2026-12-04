@@ -360,6 +360,12 @@ The repeat ran in opposite execution orders with 200 World ticks per interval. M
 Windows and Clang sanitizer tests cover the public detailed outputs
 and a retained child failure through refused cleanup and retry.
 
+Warm Biome table lookup used 55.8% fewer CPU cycles for one-element climate
+input and 57.7% fewer for input from reused 256-element arrays across six
+Windows Release pairs. The complete sample stayed within repeat-run variation.
+The lookup checks include exact table cells and the original quiet-NaN
+floating-point flags. [Sampling method and timings](https://github.com/frankischilling/minecraft-c/blob/8d95afb5dbe08f07199930f78ff0ecefee14dc47/docs/performance/client-frame-baseline.md#warm-biome-table-lookups)
+
 Packing small NBT allocations into blocks cut parser CPU cycles by 15–19%
 on saved Chunk records without the inflater and by 4.1% through the
 zlib port. Loading 511 saved Chunks through the native World used 2.8%
