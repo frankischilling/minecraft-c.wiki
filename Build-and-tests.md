@@ -378,6 +378,12 @@ Alternating both paths within one Far process, the median upper-sky call went fr
 
 The authored framebuffer matched byte for byte. The full sky call matched all 48 recorded states with authored textures. Six focused tests passed in Windows Release and under WSL Clang sanitizers, and all 16 hosted jobs passed. [Measurements](https://github.com/frankischilling/minecraft-c/blob/1ca25acf5448b603072a16e75a7ec4ae0fa13052/tests/benchmarks/upper_sky_submission_windows.json) [Hosted checks](https://github.com/frankischilling/minecraft-c/actions/runs/47382792407)
 
+Source matrix replay now evaluates finite rows with SSE2 and uses the existing scalar arithmetic for nonfinite operands. The guard preserves NaN payload selection. Matrix stacks and native draw order follow the same paths.
+
+Six Windows Release pairs of authored section transforms used 44.4% fewer thread cycles at a fixed camera and 43.1% fewer with changing camera coordinates. Matrix bytes and floating-point flags matched. The live terrain replay median went from 0.478 to 0.472 ms, with 33 of 71 groups faster. Across the two uninstrumented Far pairs, FPS changed by -7.96 and +31.70, and frame p99 changed by +0.59 and -1.21 ms. [Method and results](https://github.com/frankischilling/minecraft-c/blob/fbbe3e64a50a4fec6e613c17caa0e0fd8ec90588/docs/performance/chunk-rendering.md#packed-matrix-replay)
+
+Seven focused checks passed on Windows and under WSL Clang sanitizers. The authored device tests matched framebuffer bytes and 48 recorded sky states. All 16 hosted jobs passed. [Measurements](https://github.com/frankischilling/minecraft-c/blob/fbbe3e64a50a4fec6e613c17caa0e0fd8ec90588/tests/benchmarks/source_matrix_replay_windows.json) [Hosted checks](https://github.com/frankischilling/minecraft-c/actions/runs/47388481456)
+
 Packing small NBT allocations into blocks cut parser CPU cycles by 15–19%
 on saved Chunk records without the inflater and by 4.1% through the
 zlib port. Loading 511 saved Chunks through the native World used 2.8%
