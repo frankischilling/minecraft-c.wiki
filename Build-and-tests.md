@@ -258,6 +258,22 @@ with the same light planes and callback order. Both Far-view cohorts
 and the 289-Chunk startup replay are recorded in the benchmark.
 [Benchmark and test details](https://github.com/frankischilling/minecraft-c/blob/e0b0cc752834418262527ed20ae185dd80430339/docs/performance/far-terrain-frames.md#consecutive-saved-light-and-block-reads) [Hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/47332595885)
 
+Settled Far-view observations require the same resident Chunk keys, stable
+map and insertion counts, and zero new misses, load attempts and generation
+attempts during sampling. A two-second warmup rejected 177 saved Chunk
+loads. The saved view qualified with 784 resident Chunks after 65 seconds,
+and the generating view qualified with those keys after 90 seconds. Two
+settled saved runs of the same binary measured 340.05 and 261.89 FPS at
+30.9% and 47.4% host CPU use.
+
+When native client maintenance has an empty pending set, the tick and
+world preparation paths can retain the owned Chunk index after validating
+the lifecycle and making both native calls. The Windows Release replay
+with 289 resident Chunks used 44.2% fewer thread cycles at the paired
+median across six pairs. The same-binary control varied by 0.6%.
+A linked Far-view pair with 784 resident Chunks and 200 and 201 World ticks
+reduced timed index rebuilds from 205 to 5. [Measurement and link receipts](https://github.com/frankischilling/minecraft-c/blob/384f5d04c99baba5b2df0840e8ceeac4acdf9c2a/tests/benchmarks/settled_frame_maintenance_windows.json)
+
 Packing small NBT allocations into blocks cut parser CPU cycles by 15–19%
 on saved Chunk records without the inflater and by 4.1% through the
 zlib port. Loading 511 saved Chunks through the native World used 2.8%
