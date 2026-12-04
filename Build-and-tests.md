@@ -94,6 +94,18 @@ Median FPS was 40.26 before and 40.31 after.
 Median p99 moved from 72.72 to 70.64 ms, with
 two pairs improving. Generated Chunk counts varied within each pair.
 
+Selecting signs directly for general Perlin gradients reduced median
+paired Windows thread cycles by 46.6% for density grids and 14.8% for
+native Chunk generation. All checked outputs matched across the pairs.
+WSL Release density time fell by 10.4% with Clang and 54.1% with GCC.
+[Density measurements](https://github.com/frankischilling/minecraft-c/blob/37a0e5ca9eff9ca718c9e080c20b1bb989f27975/docs/performance/noise-sampling.md#gradient-signs-in-general-perlin-grids)
+
+Four Far-view pairs completed from the same authored save and camera. Median
+FPS moved from 39.47 to 39.57, and median p99 from 77.86 to 73.25 ms. p99
+improved in 2 of four pairs. The median longest frame rose from 94.97 to
+109.15 ms. The generated Chunk counts per pair were 22 → 25, 21 → 20, 33 →
+30, 25 → 34.
+
 Far terrain generation reached the old 64 MiB vertex cache limit and
 reuploaded about 65 MiB in each of two slow frames. With a 128 MiB limit,
 the instrumented runs peaked at 99.7 MiB resident and recorded zero evictions.
