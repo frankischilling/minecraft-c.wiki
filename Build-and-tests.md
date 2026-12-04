@@ -142,6 +142,12 @@ time at the paired median. Scalar and SSE2 streams matched on each
 platform, and saved region bytes matched outside timestamp sectors.
 [Checksum and save measurements](https://github.com/frankischilling/minecraft-c/blob/a1d978539dc29790b18e86440f3457485b7eb823/docs/storage/compression.md#adler-32-checksums)
 
+Packing small NBT allocations into blocks cut parser CPU cycles by 15–19%
+on saved Chunk records without the inflater and by 4.1% through the
+zlib port. Loading 511 saved Chunks through the native World used 2.8%
+fewer thread cycles at the paired median. Elapsed times varied.
+[Load and parser measurements](https://github.com/frankischilling/minecraft-c/blob/d4e3db4fd75589838a70e9ba54bec2222a0b353a/docs/storage/nbt.md#small-allocation-blocks)
+
 Dense region-cache buckets now complete reads and writes through growth
 and resize. The regression exercises repeated lookups and flushes across
 56 colliding and ordinary File keys. All 112 native close positions
