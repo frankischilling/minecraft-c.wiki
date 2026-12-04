@@ -240,6 +240,14 @@ FPS from 54.47 to 54.41. Median p95 fell from 29.60 to 28.61 ms and was lower
 in every pair. All 16 hosted jobs passed on the verified draft merge tree.
 [Benchmark and test details](https://github.com/frankischilling/minecraft-c/blob/32df909e4f6959741e98dcb3edf083f31bd70a21/docs/performance/far-terrain-frames.md#retained-diagnostics-during-population) [Hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/47315512460)
 
+Block GETs during an active acquisition can reuse its World hold if the
+provider validates the recent Chunk. The rebuilt Windows Release startup
+replay used 6.7% fewer cycles at the paired median. The replay
+matched 3,395 checks, 801 light drains and four Chunk snapshots per process.
+Median Far-view p99 moved from 52.74 to 51.33 ms over four live
+pairs. All 16 hosted jobs passed on the verified draft merge tree.
+[Benchmark details](https://github.com/frankischilling/minecraft-c/blob/ec996f35f773cb369100897bede2b42b21242dd5/docs/performance/far-terrain-frames.md#recent-chunk-lookups-during-block-reads) [Hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/47322803889)
+
 Packing small NBT allocations into blocks cut parser CPU cycles by 15–19%
 on saved Chunk records without the inflater and by 4.1% through the
 zlib port. Loading 511 saved Chunks through the native World used 2.8%
