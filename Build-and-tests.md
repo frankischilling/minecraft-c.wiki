@@ -240,20 +240,23 @@ FPS from 54.47 to 54.41. Median p95 fell from 29.60 to 28.61 ms and was lower
 in every pair. All 16 hosted jobs passed on the verified draft merge tree.
 [Benchmark and test details](https://github.com/frankischilling/minecraft-c/blob/32df909e4f6959741e98dcb3edf083f31bd70a21/docs/performance/far-terrain-frames.md#retained-diagnostics-during-population) [Hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/47315512460)
 
-Block GETs during an active acquisition can reuse its World hold if the
-provider validates the recent Chunk. The rebuilt Windows Release startup
-replay used 6.7% fewer cycles at the paired median. The replay
-matched 3,395 checks, 801 light drains and four Chunk snapshots per process.
-Median Far-view p99 moved from 52.74 to 51.33 ms over four live
-pairs. All 16 hosted jobs passed on the verified draft merge tree.
-[Benchmark details](https://github.com/frankischilling/minecraft-c/blob/ec996f35f773cb369100897bede2b42b21242dd5/docs/performance/far-terrain-frames.md#recent-chunk-lookups-during-block-reads) [Hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/47322803889)
+Block GETs inside an active acquisition can reuse its World hold.
+The fixed startup replay used 6.7% fewer cycles at the paired median.
+The earlier rebuilt live comparison linked the frozen baseline archive
+in both arms. The verified Far-view rerun measured median p99 of
+47.90 and 56.90 ms as host load and generated work varied.
+[Verified benchmark details](https://github.com/frankischilling/minecraft-c/blob/e0b0cc752834418262527ed20ae185dd80430339/docs/performance/far-terrain-frames.md#recent-chunk-lookups-during-block-reads)
 
-Checking an empty pending Chunk descriptor directly used 35.6% fewer cycles
-at the paired median in the isolated Windows validator. In four authored
-Far-view pairs, median FPS moved from 43.63 to 45.10 and median p99 frame
-time from 59.17 to 55.79 ms. The 289-Chunk replay matched all four snapshots.
-Startup timing remained within the measured same-binary variation.
-[Benchmark details](https://github.com/frankischilling/minecraft-c/blob/2156da16e0e8237ef4afc55905be338321e133af/docs/performance/far-terrain-frames.md#empty-pending-chunk-validation) [Hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/47327270634)
+The isolated empty pending Chunk check used 35.6% fewer cycles at the
+paired median. The corrected Far-view comparison measured 46.45
+and 49.02 median FPS, with p99 of 56.90 and 50.27 ms.
+[Verified benchmark details](https://github.com/frankischilling/minecraft-c/blob/e0b0cc752834418262527ed20ae185dd80430339/docs/performance/far-terrain-frames.md#empty-pending-chunk-validation)
+
+Light propagation now reuses the Chunk resolved by saved light for the
+immediate Block read. The changed-light drain used 25.7% fewer cycles
+with the same light planes and callback order. Both Far-view cohorts
+and the 289-Chunk startup replay are recorded in the benchmark.
+[Benchmark and test details](https://github.com/frankischilling/minecraft-c/blob/e0b0cc752834418262527ed20ae185dd80430339/docs/performance/far-terrain-frames.md#consecutive-saved-light-and-block-reads) [Hosted run](https://github.com/frankischilling/minecraft-c/actions/runs/47332595885)
 
 Packing small NBT allocations into blocks cut parser CPU cycles by 15–19%
 on saved Chunk records without the inflater and by 4.1% through the
