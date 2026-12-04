@@ -242,6 +242,11 @@ matched across the pairs. [Textured terrain measurements](https://github.com/fra
 
 In an authored terrain scene that exceeded the vertex cache budget, median frame time fell from 77.90 to 74.27 ms and median p95 from 102.23 to 89.13 ms across eight Windows Release pairs. Framebuffer and work hashes matched. Three smaller scenes gave mixed results. [Vertex cache measurements](https://github.com/frankischilling/minecraft-c/blob/7e7f51f8b415219f11176b79768f5ce4ee24eae1/docs/client/world-renderer.md#size-tiers-under-eviction-pressure)
 
+A compact vertex cache index cut CPU time by 26–43% in the runs that
+repeatedly rescanned the oldest slot. The touch-only control took 3–7%
+longer. RTX 3060 frame times varied by scene, and all framebuffer and
+submitted-work checks matched. [Vertex cache measurements](https://github.com/frankischilling/minecraft-c/blob/b8d4e8897c649152205dc960f922806dd48f643b/docs/client/world-renderer.md#timestamp-layout-under-eviction-pressure)
+
 Windows and Linux both placed a Wooden Door, opened and closed it, saved the World and reopened it after loading the save. The two saves held metadata 1/9 and 5/13. An Iron Door occupied both cells after placement. Blocking the upper cell kept the item in the hotbar. [Door behavior and comparisons](https://github.com/frankischilling/minecraft-c/blob/0bcc4cbbfb56de20c4337d37c6395feaeb6a9bf0/docs/world/doors.md)
 
 A Button on Wooden Planks opened an Iron Door. In the Linux Release scene the scheduled update closed it at World time 23. In a separate Windows scene a random tick closed it at time 5, while the same scheduled entry stayed queued until time 22. Both runs saved and reloaded the closed Door. [Button circuit](https://github.com/frankischilling/minecraft-c/blob/0bcc4cbbfb56de20c4337d37c6395feaeb6a9bf0/docs/client/iron-door-pulse.md)
