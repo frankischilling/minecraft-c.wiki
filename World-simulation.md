@@ -1,5 +1,22 @@
 # World simulation
 
+## Quiet setter acquisition diagnostics
+
+Quiet setters project a complete acquisition failure from the existing
+Chunk GET frame. The successful resident path avoids a full temporary
+diagnostic. MSVC Release reserves 168 bytes in the helper's stack prologue,
+down from 5,088, excluding saved registers.
+
+In the second set of eight Windows pairs, 8,192 quiet setters on 256
+resident Chunks used 54.70M → 51.43M median thread cycles at provider depth
+zero and 52.16M → 47.59M at depth one. Six pairs used fewer cycles at each
+depth. The 289-position startup check matched four Chunk snapshots and
+801 light drains.
+
+The benchmark compares 23,278 bytes of the current diagnostic and excludes
+1,650 verified padding bytes. The native smoke test checks that mask.
+[Quiet setter measurements](https://github.com/frankischilling/minecraft-c/blob/7b08c112e07a98ed5172dc6c74b147f786217bb1/docs/performance/quiet-setter-diagnostics.md#acquisition-diagnostics-on-quiet-setters)
+
 ## Population diagnostics on successful placements
 
 Overworld population reuses its active child record when constructing clay
