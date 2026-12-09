@@ -175,6 +175,13 @@ same 37,924 GETs. The changed-light boundary case matched all 1,536
 ordered callbacks and was 0.61% slower at the paired median.
 [Lighting measurements](https://github.com/frankischilling/minecraft-c/blob/f982d1b4b9297e2404cd1b607fc744fa164263e6/docs/performance/far-terrain-frames.md#interior-saved-light-neighbors)
 
+Reusing NBT validation scratch reduced fixed validation time by 18.2% and
+paired Region write time by 0.65%. Region bytes matched outside the timestamp
+sectors. Keeping successful Chunk acquisition diagnostics reduced median
+random Block tick time from 0.973 to 0.831 ms on air and from 0.918 to
+0.837 ms on stone. The two executables passed the same 15 native controls.
+[Save validation](https://github.com/frankischilling/minecraft-c/blob/f053f57aeadedd12cc68dcc1b29846f49aa2d010/docs/storage/nbt.md#compound-name-validation) · [Random Block ticks](https://github.com/frankischilling/minecraft-c/blob/f053f57aeadedd12cc68dcc1b29846f49aa2d010/docs/performance/far-terrain-frames.md#chunk-acquisition-diagnostics-during-random-block-ticks)
+
 The retained display-list command limit is now 256 MiB. The earlier cap
 stopped a Far run with 127.9 MiB of live commands. The rebuilt client passed
 a ten-second interval after 65 seconds of warmup, advanced 200 World ticks
