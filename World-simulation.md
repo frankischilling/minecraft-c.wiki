@@ -2513,6 +2513,16 @@ The runtime trial was dropped. The phase timings, fixed-work figures and
 individual frame comparisons are in the
 [performance record](https://github.com/frankischilling/minecraft-c/blob/2a90460042112993ecb641bda5ddbf6ed825fb7e/docs/performance/client-frame-baseline.md#world-scheduler-costs-in-the-settled-far-scene).
 
+### Random-tick benchmark audits
+
+The audit now reads new timing reports and checks every row against the
+same Random, generator and work states. Median audit time over 512 rows
+fell from 1,548.8 to 100.6 ms. A separate runtime trial moved the Block
+sample generator into local storage and slowed both fixed-work medians,
+so the production scheduler kept its existing writes. The callback test
+now checks that sampling uses a replacement generator state.
+[Measurements and validation](https://github.com/frankischilling/minecraft-c/blob/c4a9673b94f0cf1a710cdf1a66006f6fc0e95165/docs/performance/far-terrain-frames.md#random-generator-state-storage-trial)
+
 ### Constant-bound random draws
 
 World spawning uses the same bounded generator as the public function with
