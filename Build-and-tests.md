@@ -193,6 +193,14 @@ crossing and cleanup in `run.json`. Three previously captured route failures
 replayed through the driver retained 561, 599 and 619 ticks.
 [Frame observer diagnostics](https://github.com/frankischilling/minecraft-c/blob/d1f4792a0d6c322bf31e039933719eaab8ab03b7/tests/benchmarks/client_frames.md#saved-world-client-frames)
 
+On llvmpipe, the saved-world client spent 5.87 ms in Display.update,
+including 5.73 ms in swap. A diagnostic finish moved 5.44 ms of waiting
+ahead of swap. The event transport now skips native dispatch scans when
+it has no listener work. With 2,048 unread records, the fixed-work
+retention test went from 7.88 to 0.029 microseconds per empty call.
+Frame/Canvas retry, SDK transport and four Iron Door runs passed.
+[Display timing and event queue results](https://github.com/frankischilling/minecraft-c/blob/946b05f1592b60ce904d5080180b702fc2bf7082/docs/performance/saved-world-frames.md#where-displayupdate-spends-its-time)
+
 Mesa llvmpipe now uses ordinary terrain replay to avoid the late first
 grouped terrain draw, which took 150–158 ms in the saved-world test.
 Settled FPS rose from 84.45 to 89.67, and frame interval p99 fell from
