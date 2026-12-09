@@ -2513,6 +2513,15 @@ The runtime trial was dropped. The phase timings, fixed-work figures and
 individual frame comparisons are in the
 [performance record](https://github.com/frankischilling/minecraft-c/blob/2a90460042112993ecb641bda5ddbf6ed825fb7e/docs/performance/client-frame-baseline.md#world-scheduler-costs-in-the-settled-far-scene).
 
+### Spawn candidate grid trial
+
+Direct indexing of the first Player's grid saved 1.5% of thread cycles
+in the rejection cases. Publication took slightly longer and the four
+settled Far pairs split on FPS. The scheduler kept its ledger scan. The
+fixture now covers packed-coordinate wrap and second-Player candidates,
+and its Block sample generator starts at a fixed state.
+[Measurements and test results](https://github.com/frankischilling/minecraft-c/blob/98477652f592633c48c8b30db5de0813ae79092b/docs/performance/client-frame-baseline.md#direct-indexing-of-the-first-spawn-grid)
+
 ### Random-tick benchmark audits
 
 The audit now reads new timing reports and checks every row against the
