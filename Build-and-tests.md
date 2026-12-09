@@ -163,6 +163,12 @@ crossing and cleanup in `run.json`. Three previously captured route failures
 replayed through the driver retained 561, 599 and 619 ticks.
 [Frame observer diagnostics](https://github.com/frankischilling/minecraft-c/blob/d1f4792a0d6c322bf31e039933719eaab8ab03b7/tests/benchmarks/client_frames.md#saved-world-client-frames)
 
+Two terrain replay cache trials matched the framebuffer and submission
+checks, with mixed frame times. Both were reverted. On the restored renderer,
+an authored 20-second Far run crossed water and completed all 400 World
+ticks at 58.89 FPS. A 60-second attempt stopped at the Spider attack path
+after 584 ticks. [Terrain replay measurements](https://github.com/frankischilling/minecraft-c/blob/6874f622bc4e8a937dc84671ee3d20fa89dcdca7/docs/performance/chunk-rendering.md#terrain-replay-cache-trials)
+
 The retained display-list command limit is now 256 MiB. The earlier cap
 stopped a Far run with 127.9 MiB of live commands. The rebuilt client passed
 a ten-second interval after 65 seconds of warmup, advanced 200 World ticks
