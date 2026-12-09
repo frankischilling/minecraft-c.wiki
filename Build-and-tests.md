@@ -2,6 +2,13 @@
 
 ## Build validation
 
+The World-tick fixture writes each assembled Region once. Eight paired
+Windows Release runs went from 3.56 s to 0.76 s at the median. All 28
+Region files matched across both implementations and on WSL. The Windows
+storage test confirms that a refused replacement preserves the file and
+cache, then succeeds after the open handle closes.
+[World-tick fixture results](https://github.com/frankischilling/minecraft-c/blob/a4462369152a1f2b03ce4ba382f0e14bd78cc5d1/docs/testing.md#world-tick-fixture-region-writes)
+
 GCC 15.2 now builds the default Release target on WSL with compiler warnings
 treated as errors. The public suite passed all 1,392 tests with Xvfb and a
 private `en_US.UTF-8` locale. The OpenGL source-list test passed 65,707
