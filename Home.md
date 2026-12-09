@@ -7,6 +7,11 @@ Account authentication is excluded. The approved [native identity
 profile](Native-object-identity) preserves lazy hashing and collection rules
 while allowing concrete hashes and traversal order to differ from a JVM launch.
 
+The Player's water-entry callback now queues Bubble and Splash particles.
+An authored pool test covers both sprites, their movement and their removal.
+Fifteen prepared ticks match the original Java results.
+[Water particle behavior and test scope](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/particles.md#bubble-and-splash)
+
 A Bow fires immediately when the Player right-clicks with an Arrow in the
 main inventory. With no ammunition, it stays quiet. [Bow use and save checks](https://github.com/frankischilling/minecraft-c/blob/99fb221e68b32fd2923a6acf77d2a9571fc63dd0/docs/item/bow-use.md)
 

@@ -1122,8 +1122,11 @@ median read time on Windows fell from 1.581 to 0.947 µs with diagnostics.
 
 An eight-second DISPLAY2 saved-world trace recorded 17,261 Entity dispatches
 over 166 World ticks. Entity ticks took 41.34 ms of the 82.46 ms mean frame
-time. A longer run reproduced the missing Bubble allocation after 406 ticks.
+time. A longer run stopped at the then-missing Bubble allocation after 406
+ticks. Bubble and Splash now complete the Player's water-entry callback in an
+authored pool. The original saved route still needs a graphical rerun.
 [Retained-save trace](https://github.com/frankischilling/minecraft-c/blob/7746b3d81ebd4c506bb9b2b5736d3c2f5ed3b812/docs/client/renderer-frames.md#frame-cost-after-loading-the-moving-save)
+[Water particle behavior and test scope](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/particles.md#bubble-and-splash)
 
 ## Arrow contact and collection
 
