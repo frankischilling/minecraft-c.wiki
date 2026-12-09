@@ -2548,3 +2548,12 @@ fixtures complete both Entity ticks, reset the Spider's fall distance and
 verify that the pair stays mounted. The controls also cover a three-Entity
 chain, a refused passenger hold, a cycle and a base mount reporting damage
 to its passenger. [Movement and validation notes](https://github.com/frankischilling/minecraft-c/blob/43464a6daadefaddc0a4de31c139561fa290e626/docs/entity/mounting.md#landing-with-a-passenger)
+
+## Fire in terrain sections
+
+Fire now draws during terrain section compilation. Solid or combustible
+support below produces eight quads. Combustible blocks can also attach
+Fire to a side or hang it beneath them. Fourteen original Beta 1.7.3 cases
+match the native packed vertices word for word. A Windows saved World
+with Fire on Netherrack now opens, runs and saves cleanly.
+[Original geometry and saved World](https://github.com/frankischilling/minecraft-c/blob/3bf6dfdf239003b6f688b03f66382f91077da7c9/tests/reference/client/fire_world/README.md)
