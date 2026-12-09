@@ -8,6 +8,12 @@ load time fell 6.0–8.0% on Windows and 4.3–6.4% on WSL. All five Chunk
 planes matched. Streaming NBT parsing remains the largest step in the
 profile. [Load measurements](https://github.com/frankischilling/minecraft-c/blob/2e907bd18c4b96fe8bfbbc340c2c8f9dc45aaae7/docs/world/storage.md#block-id-normalization)
 
+The pinned zlib decoder now fills long runs of one byte and copies
+disjoint matches in bulk. With Block ID normalization in both builds,
+layered and mixed-ID saved worlds loaded 23–26% faster. Empty worlds
+loaded 41–43% faster. All Chunk planes and the independent decode
+checks matched. [Decode and load measurements](https://github.com/frankischilling/minecraft-c/blob/b1f8c8a29c627f4f7e3b70e81a4e6bbcae9bf1ee/docs/storage/compression.md#copies-in-the-inflate-fast-path)
+
 A Region commit failure now also stops writes and source closes on
 outputs that are already open. The regression test checks the retained
 error, open output state, RAF counters and Region bytes through native
