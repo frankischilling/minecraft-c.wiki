@@ -187,6 +187,12 @@ saves using stored UTF-16. Whole-save times varied. Separate measurements put
 snapshot assembly at 28–30 µs on first save and 6–9 µs on rewrite.
 [Windows save path measurements](https://github.com/frankischilling/minecraft-c/blob/6db82348a98af5b443fbd106a72117fa7495f411/docs/world/save-handler.md#windows-native-path-preparation)
 
+The changed-light drain at x=15/16 ran 7.9% faster at the paired median.
+All twelve pairs matched the 43,465 GETs, 1,536 ordered callbacks and light
+planes. The short-plane controls retain the original +Z failure on both
+sides of the world origin.
+[Boundary light measurements](https://github.com/frankischilling/minecraft-c/blob/5d46d1ec066a49449e88782ba7dc27df7ab9b358/docs/performance/far-terrain-frames.md#saved-light-reads-at-x-boundaries)
+
 The retained display-list command limit is now 256 MiB. The earlier cap
 stopped a Far run with 127.9 MiB of live commands. The rebuilt client passed
 a ten-second interval after 65 seconds of warmup, advanced 200 World ticks
