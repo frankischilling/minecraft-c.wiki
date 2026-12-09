@@ -239,6 +239,15 @@ The authored 31,936-cell drain fell from 18.36 to 16.38 ms at the median
 and from 22.18 to 17.66 ms at p95. The light planes, acquisition counts
 and failure receipts matched. [Drain and scalar measurements](https://github.com/frankischilling/minecraft-c/blob/198e7a0fe89216761feb8bf4478e2ca09981350d/docs/performance/world-queries.md#saved-light-reads-after-acquisition)
 
+Interior Block-light drains reuse the center Chunk's packed light plane.
+The six-neighbor reduction reads the four horizontal samples with a shared
+shift. The fixed 3,992-voxel drain fell from 0.524 to 0.395 ms in Windows
+MSVC Release and from 0.476 to 0.339 ms in WSL GCC Release. The
+corresponding Sky-light medians were 0.373 to 0.374 ms and 0.311 to
+0.317 ms. The authored replay matched the light planes, queue, Random
+state, GET counts, and failure diagnostics.
+[Workload and paired measurements](https://github.com/frankischilling/minecraft-c/blob/cd69aa02a7f8fba2ba099f0c59fb896f2f8ad75e/docs/performance/far-terrain-frames.md#packed-neighbor-reads-during-block-light-drains)
+
 ## Nearby entities during collision queries
 
 Collision queries validate the gathered list's backing arrays once.
