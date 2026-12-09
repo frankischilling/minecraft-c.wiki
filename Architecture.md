@@ -148,6 +148,16 @@ fixtures. Early Far p99 fell from 15.62 to 15.24 ms at about 76 FPS.
 Settled median FPS rose from 448.73 to 450.86 and p99 went from 6.13 to
 6.21 ms. [Measurements and test coverage](https://github.com/frankischilling/minecraft-c/blob/baf2129c28ae623a9c337645b57bd5dcf746fc3d/docs/performance/chunk-rendering.md#tessellator-vertices-under-a-scene-hold).
 
+## Unlit draw snapshots
+
+Unlit immediate cloud and HUD draws copy current color and normal when
+there are no staged attribute changes. Across four settled Far pairs,
+median FPS rose from 686.03 to 690.54 and frame p99 fell from 3.977 to
+3.922 ms. Median longest interval rose from 6.379 to 6.642 ms. The
+fixed draw framebuffer and floating-point flags matched. Eleven Windows
+graphics checks and five WSL sanitizer checks passed.
+[Frame and draw measurements](https://github.com/frankischilling/minecraft-c/blob/085ae9b9cdf078b23bd2a1d45e8971f7d72333f3/docs/performance/client-frame-baseline.md#unlit-immediate-draw-snapshots)
+
 ## Mesa 26 llvmpipe attribute support
 
 Display admits the measured Mesa 26.0.8-1ubuntu0.3 llvmpipe context with
