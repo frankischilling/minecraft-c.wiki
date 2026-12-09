@@ -250,11 +250,12 @@ state, GET counts, and failure diagnostics.
 
 ## Loaded-area checks
 
-The area scan checks the ChunkProvider once and reads Chunk membership in
-the original order. In the fixed 25-Chunk hit workload, the median paired
-time fell 56.9% on Windows MSVC and 56.7% on WSL GCC. The indexed and
-mutation-scope fixtures preserved query results, provider state and reached
-failure diagnostics. [Paired timings and benchmark instructions](https://github.com/frankischilling/minecraft-c/blob/83f09d5a1a68fd49439bd0561f2e6061f1fed293/docs/performance/world-queries.md#loaded-area-checks)
+The area scan validates a stable ChunkProvider index once and reads Chunk
+membership in the original order. In the fixed 25-Chunk hit workload, the
+median paired time fell 62.5% on Windows MSVC and 55.3% on WSL GCC. The
+scalar provider checks kept their original lookup. Tests matched membership,
+provider state and failure diagnostics.
+[Paired timings and benchmark instructions](https://github.com/frankischilling/minecraft-c/blob/99bd0b2d68627afb2bb1ae54ae4319915a163dde/docs/performance/world-queries.md#loaded-area-checks)
 
 ## Nearby entities during collision queries
 
