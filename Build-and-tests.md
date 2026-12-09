@@ -5,7 +5,10 @@
 Each hosted Linux and Windows test shard now saves its own compiler
 archive. The first build can seed that archive from the older shared
 cache. Later builds can reuse objects from the shard's own tests as well
-as common runtime objects. [Build and cache rules](https://github.com/frankischilling/minecraft-c/blob/83f09d5a1a68fd49439bd0561f2e6061f1fed293/docs/building.md)
+as common runtime objects. In the final run, all 15 build jobs restored their
+shard-specific archive. The former shard 2 through 5 jobs recorded 12 to 20
+misses each, down from 102 to 151 in the earlier shared-cache run.
+[Final compiler statistics](https://github.com/frankischilling/minecraft-c/actions/runs/48306100644) [Build and cache rules](https://github.com/frankischilling/minecraft-c/blob/83f09d5a1a68fd49439bd0561f2e6061f1fed293/docs/building.md)
 
 ## Build validation
 
