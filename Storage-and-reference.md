@@ -14,6 +14,11 @@ layered and mixed-ID saved worlds loaded 23–26% faster. Empty worlds
 loaded 41–43% faster. All Chunk planes and the independent decode
 checks matched. [Decode and load measurements](https://github.com/frankischilling/minecraft-c/blob/b1f8c8a29c627f4f7e3b70e81a4e6bbcae9bf1ee/docs/storage/compression.md#copies-in-the-inflate-fast-path)
 
+In the Xvfb client, the first frame after reload fell from 69.02 to
+56.33 ms. All eight native pairs reloaded faster. The settled scene
+held roughly 86 FPS with Mesa software rendering, within the repeat
+spread. [Client frame measurements](https://github.com/frankischilling/minecraft-c/blob/fa2434056e65deeed33ceac9614faa1dac8585f7/docs/performance/saved-world-frames.md)
+
 A Region commit failure now also stops writes and source closes on
 outputs that are already open. The regression test checks the retained
 error, open output state, RAF counters and Region bytes through native
