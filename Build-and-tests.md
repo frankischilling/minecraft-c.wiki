@@ -150,6 +150,14 @@ by 3.2% and Region rewrite time by 0.7%, with matching compressed output.
 Live autosave medians stayed near 13.44 ms across the comparison.
 [Autosave and codec measurements](https://github.com/frankischilling/minecraft-c/blob/70596ccec5308b1d3f890b6363fd776045d09f1f/docs/performance/far-terrain-frames.md#autosaves-during-far-traversal)
 
+The ambient-occlusion neighborhood trial cut fixed filled and surface
+section compile time by 12.5% and 5.7%, respectively. Vertex and draw
+proofs matched. All three 60-second baseline runs completed. The three
+trial runs stopped after the water crossing at known mob behavior gaps,
+so the runtime trial was reverted. The late Block-array failure test
+records both preceding flag writes and the reached failure site.
+[Section and endurance measurements](https://github.com/frankischilling/minecraft-c/blob/c405346092a8784b1256477aab72b642e68d7a54/docs/performance/chunk-rendering.md#ambient-occlusion-flags-inside-one-chunk-trial)
+
 The retained display-list command limit is now 256 MiB. The earlier cap
 stopped a Far run with 127.9 MiB of live commands. The rebuilt client passed
 a ten-second interval after 65 seconds of warmup, advanced 200 World ticks
