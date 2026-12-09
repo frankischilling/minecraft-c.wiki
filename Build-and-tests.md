@@ -2,6 +2,19 @@
 
 ## Build validation
 
+GCC 15.2 now builds the default Release target on WSL with compiler warnings
+treated as errors. The public suite passed all 1,392 tests with Xvfb and a
+private `en_US.UTF-8` locale. The OpenGL source-list test passed 65,707
+checks. An authored scene also exercised both Button release paths, two
+saves and World reselection with matching circuit cells and Player data.
+[Release and locale setup](https://github.com/frankischilling/minecraft-c/blob/c4664e07cd51d04462798019b09d2e7b56aea9ea/docs/building.md)
+
+On GCC Release, the scalar Display matrix fallback could choose different
+NaN payloads depending on instruction operand order. It now keeps the
+left payload when both operands are NaNs. The rounded operation still
+sets the exception flags, and finite matrices use the existing packed
+path. [Matrix replay checks](https://github.com/frankischilling/minecraft-c/blob/c4664e07cd51d04462798019b09d2e7b56aea9ea/docs/performance/chunk-rendering.md#packed-matrix-replay)
+
 The optional 289-Chunk lighting check replays 40 recorded constructor clock
 inputs. Windows and WSL runs matched all four Chunk snapshots and emptied
 the startup-grid light queue in 801 drain calls. [Startup-grid snapshots](https://github.com/frankischilling/minecraft-c/blob/5af1523c62670b418d1eae41a146a810f03d19cf/docs/world/light-propagation.md#repeatable-startup-grid-snapshots)
