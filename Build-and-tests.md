@@ -158,6 +158,11 @@ so the runtime trial was reverted. The late Block-array failure test
 records both preceding flag writes and the reached failure site.
 [Section and endurance measurements](https://github.com/frankischilling/minecraft-c/blob/c405346092a8784b1256477aab72b642e68d7a54/docs/performance/chunk-rendering.md#ambient-occlusion-flags-inside-one-chunk-trial)
 
+Interrupted frame runs now retain their reported World tick count, water
+crossing and cleanup in `run.json`. Three previously captured route failures
+replayed through the driver retained 561, 599 and 619 ticks.
+[Frame observer diagnostics](https://github.com/frankischilling/minecraft-c/blob/d1f4792a0d6c322bf31e039933719eaab8ab03b7/tests/benchmarks/client_frames.md#saved-world-client-frames)
+
 The retained display-list command limit is now 256 MiB. The earlier cap
 stopped a Far run with 127.9 MiB of live commands. The rebuilt client passed
 a ten-second interval after 65 seconds of warmup, advanced 200 World ticks
