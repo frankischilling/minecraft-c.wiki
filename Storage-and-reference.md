@@ -352,6 +352,13 @@ Storage layers have separate contracts and ownership:
   semantic NBT and optional per-occurrence preservation; native preservation
   policy has its own finite tests.
 
+Adler-32 now updates the second sum in bulk for verified zero groups.
+Across eight fixed-work pairs, decoding the same Chunk records took
+1.8% less time on Windows MSVC and 2.4% less on WSL GCC. Compressed output
+matched byte for byte. The native Region rewrite and 289-Chunk load
+comparisons stayed within repeat-run variation.
+[Checksum measurements](https://github.com/frankischilling/minecraft-c/blob/acd755d7414dad2e61c07592744f496d7799c64f/docs/storage/compression.md#zero-runs-in-adler-32)
+
 The [binary audit](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/binaries.md) identifies the supplied
 client and server archives by hash. Original archives and imported resources
 remain local; the [resource record](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/reference/resources.md) describes
