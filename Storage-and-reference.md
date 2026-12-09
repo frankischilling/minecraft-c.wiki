@@ -1,5 +1,18 @@
 # Storage and original references
 
+## Saved Chunk loads and Region failures
+
+Block ID normalization now checks 16 bytes at a time when the validated
+registry IDs form one range. Across three 289-Chunk saved worlds, paired
+load time fell 6.0–8.0% on Windows and 4.3–6.4% on WSL. All five Chunk
+planes matched. Streaming NBT parsing remains the largest step in the
+profile. [Load measurements](https://github.com/frankischilling/minecraft-c/blob/2e907bd18c4b96fe8bfbbc340c2c8f9dc45aaae7/docs/world/storage.md#block-id-normalization)
+
+A Region commit failure now also stops writes and source closes on
+outputs that are already open. The regression test checks the retained
+error, open output state, RAF counters and Region bytes through native
+retirement. [Region failure handling](https://github.com/frankischilling/minecraft-c/blob/2e907bd18c4b96fe8bfbbc340c2c8f9dc45aaae7/docs/world/region-output.md#failure-ownership)
+
 ## Modified UTF-8 in NBT
 
 Buffered NBT reads and writes reuse the string sizes established during
