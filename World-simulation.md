@@ -1161,6 +1161,13 @@ authored pool. The original saved route still needs a graphical rerun.
 [Retained-save trace](https://github.com/frankischilling/minecraft-c/blob/7746b3d81ebd4c506bb9b2b5736d3c2f5ed3b812/docs/client/renderer-frames.md#frame-cost-after-loading-the-moving-save)
 [Water particle behavior and test scope](https://github.com/frankischilling/minecraft-c/blob/feature/normal-population/docs/client/particles.md#bubble-and-splash)
 
+An authored Far route now crosses a shallow pool while surrounding terrain
+generates. A 25-second run completed 500 World ticks, entered water at
+tick 172 and left it at tick 244. An extended attempt crossed the pool and
+stopped at the unimplemented Spider attack after 563 World ticks. The
+observer records the nested call and releases its forward input.
+[Traversal measurements](https://github.com/frankischilling/minecraft-c/blob/1c8aedc4198a626e9a24f9dbd6b81522d4e5cff2/docs/client/renderer-frames.md#forward-water-crossing-with-live-terrain-generation)
+
 ## Arrow contact and collection
 
 Nearby Arrow contact now reaches the Arrow's own pickup method. The native
