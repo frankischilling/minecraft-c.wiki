@@ -1,5 +1,14 @@
 # World simulation
 
+## First-person fire and inside-block overlays
+
+The loaded Lava test puts the Player's feet in Lava. A regular World tick
+sets the burn counter, both fire quads draw, and the World and HUD return.
+The inside-block overlay preserves the original double draw for a solid
+center and the last solid selection among eight corner checks.
+Four prepared cases match the original client's packed first vertex in
+the final batch. [Overlay behavior and test scope](https://github.com/frankischilling/minecraft-c/blob/0627dc29d9916762de1b4cdc04858b388636b67b/docs/client/first-person-hand.md#source-order)
+
 ## Underwater rendering
 
 Entering water now draws the first-person water texture and shows remaining
