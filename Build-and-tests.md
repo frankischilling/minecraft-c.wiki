@@ -143,6 +143,13 @@ The vertex cache now allows 160 MiB. In three Windows comparisons on the
 framebuffer hashes, pixel coverage and draw order at both limits.
 [Traversal and fixed replay measurements](https://github.com/frankischilling/minecraft-c/blob/193abd0c93f863c3c01853f2b9c74f187ab682d6/docs/performance/far-terrain-frames.md#vertex-cache-budget-during-traversal)
 
+During the Far water crossing, each autosave wrote 24 Chunks. Median
+autosave time was 13.33 ms, including 6.66 ms in deflate calls and 0.32 ms
+in Region commits. Batching the final deflate links cut fixed codec time
+by 3.2% and Region rewrite time by 0.7%, with matching compressed output.
+Live autosave medians stayed near 13.44 ms across the comparison.
+[Autosave and codec measurements](https://github.com/frankischilling/minecraft-c/blob/70596ccec5308b1d3f890b6363fd776045d09f1f/docs/performance/far-terrain-frames.md#autosaves-during-far-traversal)
+
 The retained display-list command limit is now 256 MiB. The earlier cap
 stopped a Far run with 127.9 MiB of live commands. The rebuilt client passed
 a ten-second interval after 65 seconds of warmup, advanced 200 World ticks
