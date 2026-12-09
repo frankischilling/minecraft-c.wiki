@@ -1,5 +1,12 @@
 # Build and tests
 
+## Compiler caches by test shard
+
+Each hosted Linux and Windows test shard now saves its own compiler
+archive. The first build can seed that archive from the older shared
+cache. Later builds can reuse objects from the shard's own tests as well
+as common runtime objects. [Build and cache rules](https://github.com/frankischilling/minecraft-c/blob/83f09d5a1a68fd49439bd0561f2e6061f1fed293/docs/building.md)
+
 ## Build validation
 
 The World-tick fixture writes each assembled Region once. Eight paired

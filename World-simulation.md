@@ -248,6 +248,14 @@ corresponding Sky-light medians were 0.373 to 0.374 ms and 0.311 to
 state, GET counts, and failure diagnostics.
 [Workload and paired measurements](https://github.com/frankischilling/minecraft-c/blob/cd69aa02a7f8fba2ba099f0c59fb896f2f8ad75e/docs/performance/far-terrain-frames.md#packed-neighbor-reads-during-block-light-drains)
 
+## Loaded-area checks
+
+The area scan checks the ChunkProvider once and reads Chunk membership in
+the original order. In the fixed 25-Chunk hit workload, the median paired
+time fell 56.9% on Windows MSVC and 56.7% on WSL GCC. The indexed and
+mutation-scope fixtures preserved query results, provider state and reached
+failure diagnostics. [Paired timings and benchmark instructions](https://github.com/frankischilling/minecraft-c/blob/83f09d5a1a68fd49439bd0561f2e6061f1fed293/docs/performance/world-queries.md#loaded-area-checks)
+
 ## Nearby entities during collision queries
 
 Collision queries validate the gathered list's backing arrays once.
