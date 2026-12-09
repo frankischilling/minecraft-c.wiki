@@ -1,5 +1,13 @@
 # World simulation
 
+## Underwater rendering
+
+Entering water now draws the first-person water texture and shows remaining
+air above the hearts. A Windows generated-world run continued for 15 seconds
+of forward input and closed through the normal client shutdown path. The
+authored HUD test checks full and popping bubble pixels at six air levels.
+[Water overlay and generated-world run](https://github.com/frankischilling/minecraft-c/blob/dad7ccc26f945fbc38f646ea35a9c0b16a276931/docs/client/first-person-hand.md#source-order) · [Air meter](https://github.com/frankischilling/minecraft-c/blob/dad7ccc26f945fbc38f646ea35a9c0b16a276931/docs/client/gui-ingame.md#source-drawing)
+
 ## Quiet setter acquisition diagnostics
 
 Quiet setters project a complete acquisition failure from the existing
