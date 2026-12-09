@@ -221,6 +221,18 @@ Paired elapsed medians fell 3.3–4.7% across the three changed-light
 workloads. Logical GET counts, callback order, and light planes matched.
 [Center Chunk measurements](https://github.com/frankischilling/minecraft-c/blob/37badfb8a2c5ed7a47fcbd00a7cef2c6dbbe2181/docs/performance/far-terrain-frames.md#center-chunk-reuse-during-sky-propagation)
 
+Recent light writes keep the same Chunk lease through callbacks.
+RenderGlobal computes wrapped section coordinates with fewer divisions.
+Windows Release changed-light drains ran 3.1–4.5% faster at the paired
+median and matched the callback order and light planes.
+[Changed-light measurements](https://github.com/frankischilling/minecraft-c/blob/7079291de038a6fc5562a7b83e2083a55b4a20a3/docs/performance/light-callbacks.md#recent-light-writes-and-section-marking)
+
+The connected Leaves workload now skips writing successful Registry
+diagnostics while reading the live Block names. Median time fell from
+72.877 to 51.606 µs per call. All six Windows Release pairs were faster
+with matching Chunk and scratch data, events, and Random state.
+[Leaves measurements](https://github.com/frankischilling/minecraft-c/blob/7079291de038a6fc5562a7b83e2083a55b4a20a3/docs/performance/random-block-ticks.md#named-block-reads-during-leaves-ticks)
+
 The retained display-list command limit is now 256 MiB. The earlier cap
 stopped a Far run with 127.9 MiB of live commands. The rebuilt client passed
 a ten-second interval after 65 seconds of warmup, advanced 200 World ticks
