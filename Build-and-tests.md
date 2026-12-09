@@ -200,6 +200,12 @@ the light planes in all twelve pairs. The unchanged drain stayed near its
 same-executable repeat.
 [Z-boundary and mixed drain measurements](https://github.com/frankischilling/minecraft-c/blob/b1edf39d7140485ab00e7ad6244e9d5312e72bfc/docs/performance/far-terrain-frames.md#saved-light-reads-at-z-boundaries)
 
+Sky exposure now uses one recent Chunk lookup for presence and GET.
+The 499-region unchanged drain ran 17.2% faster at the paired median.
+The mixed changed-light drain ran 7.6% faster. Both kept the same logical
+GET counts and light planes, and the changed-light drain kept callback order.
+[Sky-exposure measurements](https://github.com/frankischilling/minecraft-c/blob/28bb04d1942ac81ff03db2045f67248216232d8d/docs/performance/far-terrain-frames.md#sky-exposure-on-a-recent-chunk)
+
 The retained display-list command limit is now 256 MiB. The earlier cap
 stopped a Far run with 127.9 MiB of live commands. The rebuilt client passed
 a ten-second interval after 65 seconds of warmup, advanced 200 World ticks
