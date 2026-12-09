@@ -233,6 +233,18 @@ diagnostics while reading the live Block names. Median time fell from
 with matching Chunk and scratch data, events, and Random state.
 [Leaves measurements](https://github.com/frankischilling/minecraft-c/blob/7079291de038a6fc5562a7b83e2083a55b4a20a3/docs/performance/random-block-ticks.md#named-block-reads-during-leaves-ticks)
 
+Perlin corners share the six coordinate operands for the current
+masked Y cell. Windows Release density sampling took 20.7% less time
+at the paired median. Native ChunkProvider generation took 3.7% less
+time with matching Chunk planes, density, climate and Random state.
+[Noise measurements](https://github.com/frankischilling/minecraft-c/blob/f4a92ab09309677448b1e2a728988f7695364fd4/docs/performance/noise-sampling.md#reusing-operands-at-perlin-corners)
+
+Scheduled membership computes the same wrapped hash with unsigned
+arithmetic. The two fixed 1,001-record queues drained 5.54% and 5.65%
+faster at the paired median, preserving removal order and the saved
+identity of the final record.
+[Queue measurements](https://github.com/frankischilling/minecraft-c/blob/f4a92ab09309677448b1e2a728988f7695364fd4/docs/world/scheduling.md#scheduled-key-hashing)
+
 The retained display-list command limit is now 256 MiB. The earlier cap
 stopped a Far run with 127.9 MiB of live commands. The rebuilt client passed
 a ten-second interval after 65 seconds of warmup, advanced 200 World ticks
