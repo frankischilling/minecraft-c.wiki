@@ -156,6 +156,12 @@ and list conversions, retained normals, and five material sequences.
 On WSL the lighting controls and all 72 direct raster modes passed.
 [Device verification](https://github.com/frankischilling/minecraft-c/blob/b321b9e0580a8926091cb5ba8ec63dc8c0b0a7b3/docs/client/lighting-raster.md#local-mesa-26-device-support).
 
+The Mesa 26.2.4 update on Ubuntu 26.04 WSL also passes the authored GLX
+probe. The client recognizes its llvmpipe context and passes eight
+sanitizer checks covering startup, World-frame code, Fire section
+compilation, first-person overlays, and display lists.
+[Startup diagnosis and test coverage](https://github.com/frankischilling/minecraft-c/blob/893217943d12b435ee43b1e1fa750312ba53d166/docs/client/lighting-raster.md#mesa-2624-on-ubuntu-2604-wsl).
+
 ## Block-read diagnostics during section builds
 
 The shared Chunk byte reader reports its result before callers build a
