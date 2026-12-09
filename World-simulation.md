@@ -8,6 +8,15 @@ of forward input and closed through the normal client shutdown path. The
 authored HUD test checks full and popping bubble pixels at six air levels.
 [Water overlay and generated-world run](https://github.com/frankischilling/minecraft-c/blob/dad7ccc26f945fbc38f646ea35a9c0b16a276931/docs/client/first-person-hand.md#source-order) · [Air meter](https://github.com/frankischilling/minecraft-c/blob/dad7ccc26f945fbc38f646ea35a9c0b16a276931/docs/client/gui-ingame.md#source-drawing)
 
+## Section compilation during terrain generation
+
+In the latest Far-distance traces, one slow draw spent 16.16 ms acquiring
+Chunks and another spent 11.15 ms building Block render passes for resident
+Chunks. A small shading change preserved the fixed mesh output. Across four
+Far-view pairs, median p99 fell from 29.33 to 28.21 ms. Median FPS held near
+62, and the median longest frame rose from 35.95 to 41.34 ms.
+[Frame measurements](https://github.com/frankischilling/minecraft-c/blob/bc1ac42d52aa40049664f820520e9bb1d28d30bb/docs/performance/far-terrain-frames.md#section-compilation-during-generated-terrain-frames)
+
 ## Quiet setter acquisition diagnostics
 
 Quiet setters project a complete acquisition failure from the existing
