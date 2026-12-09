@@ -337,8 +337,8 @@ moved from 38.21 to 39.02 and p99 frame time fell from 65.88 to 58.59 ms.
 An earlier three-pair replay with different link layouts also measured
 shorter saves, with lower FPS and higher p99.
 
-SSE2 Adler-32 reduced zlib decode time by 23ï¿½27% across three sets of
-Chunk records. Full 512-Chunk writes and rewrites took 4.4ï¿½4.7% less
+SSE2 Adler-32 reduced zlib decode time by 23–27% across three sets of
+Chunk records. Full 512-Chunk writes and rewrites took 4.4–4.7% less
 time at the paired median. Scalar and SSE2 streams matched on each
 platform, and saved region bytes matched outside timestamp sectors.
 [Checksum and save measurements](https://github.com/frankischilling/minecraft-c/blob/a1d978539dc29790b18e86440f3457485b7eb823/docs/storage/compression.md#adler-32-checksums)
@@ -534,7 +534,7 @@ Six Windows Release pairs of authored section transforms used 44.4% fewer thread
 
 Seven focused checks passed on Windows and under WSL Clang sanitizers. The authored device tests matched framebuffer bytes and 48 recorded sky states. All 16 hosted jobs passed. [Measurements](https://github.com/frankischilling/minecraft-c/blob/fbbe3e64a50a4fec6e613c17caa0e0fd8ec90588/tests/benchmarks/source_matrix_replay_windows.json) [Hosted checks](https://github.com/frankischilling/minecraft-c/actions/runs/47388481456)
 
-Packing small NBT allocations into blocks cut parser CPU cycles by 15ï¿½19%
+Packing small NBT allocations into blocks cut parser CPU cycles by 15–19%
 on saved Chunk records without the inflater and by 4.1% through the
 zlib port. Loading 511 saved Chunks through the native World used 2.8%
 fewer thread cycles at the paired median. Elapsed times varied.
@@ -646,8 +646,8 @@ matched across the pairs. [Textured terrain measurements](https://github.com/fra
 
 In an authored terrain scene that exceeded the vertex cache budget, median frame time fell from 77.90 to 74.27 ms and median p95 from 102.23 to 89.13 ms across eight Windows Release pairs. Framebuffer and work hashes matched. Three smaller scenes gave mixed results. [Vertex cache measurements](https://github.com/frankischilling/minecraft-c/blob/7e7f51f8b415219f11176b79768f5ce4ee24eae1/docs/client/world-renderer.md#size-tiers-under-eviction-pressure)
 
-A compact vertex cache index cut CPU time by 26ï¿½43% in the runs that
-repeatedly rescanned the oldest slot. The touch-only control took 3ï¿½7%
+A compact vertex cache index cut CPU time by 26–43% in the runs that
+repeatedly rescanned the oldest slot. The touch-only control took 3–7%
 longer. RTX 3060 frame times varied by scene, and all framebuffer and
 submitted-work checks matched. [Vertex cache measurements](https://github.com/frankischilling/minecraft-c/blob/b8d4e8897c649152205dc960f922806dd48f643b/docs/client/world-renderer.md#timestamp-layout-under-eviction-pressure)
 
