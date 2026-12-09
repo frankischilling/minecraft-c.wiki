@@ -182,6 +182,11 @@ random Block tick time from 0.973 to 0.831 ms on air and from 0.918 to
 0.837 ms on stone. The two executables passed the same 15 native controls.
 [Save validation](https://github.com/frankischilling/minecraft-c/blob/f053f57aeadedd12cc68dcc1b29846f49aa2d010/docs/storage/nbt.md#compound-name-validation) · [Random Block ticks](https://github.com/frankischilling/minecraft-c/blob/f053f57aeadedd12cc68dcc1b29846f49aa2d010/docs/performance/far-terrain-frames.md#chunk-acquisition-diagnostics-during-random-block-ticks)
 
+Windows native path preparation took about half as long in paired one-Chunk
+saves using stored UTF-16. Whole-save times varied. Separate measurements put
+snapshot assembly at 28–30 µs on first save and 6–9 µs on rewrite.
+[Windows save path measurements](https://github.com/frankischilling/minecraft-c/blob/6db82348a98af5b443fbd106a72117fa7495f411/docs/world/save-handler.md#windows-native-path-preparation)
+
 The retained display-list command limit is now 256 MiB. The earlier cap
 stopped a Far run with 127.9 MiB of live commands. The rebuilt client passed
 a ten-second interval after 65 seconds of warmup, advanced 200 World ticks
