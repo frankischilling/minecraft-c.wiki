@@ -136,6 +136,13 @@ Across four uninstrumented Windows pairs, median FPS rose from 30.83 to
 check matched framebuffer and draw-work hashes at both limits.
 [Far terrain measurements](https://github.com/frankischilling/minecraft-c/blob/a72c2fee8cb880e92591e73070b7b569e42acb32/docs/performance/far-terrain-frames.md#opaque-terrain-vertex-cache)
 
+The vertex cache now allows 160 MiB. In three Windows comparisons on the
+25-second Far water crossing, the median longest frame fell from 75.85 to
+46.20 ms and median p99 fell from 36.34 to 30.83 ms. Average FPS stayed near
+59. The extra 32 MiB is allocated as needed. A fixed replay matched
+framebuffer hashes, pixel coverage and draw order at both limits.
+[Traversal and fixed replay measurements](https://github.com/frankischilling/minecraft-c/blob/193abd0c93f863c3c01853f2b9c74f187ab682d6/docs/performance/far-terrain-frames.md#vertex-cache-budget-during-traversal)
+
 The retained display-list command limit is now 256 MiB. The earlier cap
 stopped a Far run with 127.9 MiB of live commands. The rebuilt client passed
 a ten-second interval after 65 seconds of warmup, advanced 200 World ticks
