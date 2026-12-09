@@ -193,6 +193,13 @@ planes. The short-plane controls retain the original +Z failure on both
 sides of the world origin.
 [Boundary light measurements](https://github.com/frankischilling/minecraft-c/blob/5d46d1ec066a49449e88782ba7dc27df7ab9b358/docs/performance/far-terrain-frames.md#saved-light-reads-at-x-boundaries)
 
+Propagation now reuses the resolved plane at Z boundaries. The Z-only
+changed-light drain was 10.4% faster, and the mixed X/Z drain was 5.9%
+faster at the paired median. Both matched all 1,536 ordered callbacks and
+the light planes in all twelve pairs. The unchanged drain stayed near its
+same-executable repeat.
+[Z-boundary and mixed drain measurements](https://github.com/frankischilling/minecraft-c/blob/b1edf39d7140485ab00e7ad6244e9d5312e72bfc/docs/performance/far-terrain-frames.md#saved-light-reads-at-z-boundaries)
+
 The retained display-list command limit is now 256 MiB. The earlier cap
 stopped a Far run with 127.9 MiB of live commands. The rebuilt client passed
 a ten-second interval after 65 seconds of warmup, advanced 200 World ticks
