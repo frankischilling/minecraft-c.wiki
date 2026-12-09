@@ -214,6 +214,13 @@ mixed changed light at the paired median. The mixed case kept the same
 state.
 [Column and recheck measurements](https://github.com/frankischilling/minecraft-c/blob/8d567bb7cfe77a18f864bffddd1f2a0b3eb07ec5/docs/performance/far-terrain-frames.md#column-checks-and-sky-light-rechecks)
 
+Sky propagation now uses the Chunk already found for the center light
+read to check height and sample six neighbors inside that Chunk. The
+unchanged-light drain fell from 0.620 to 0.372 ms on Windows Release.
+Paired elapsed medians fell 3.3–4.7% across the three changed-light
+workloads. Logical GET counts, callback order, and light planes matched.
+[Center Chunk measurements](https://github.com/frankischilling/minecraft-c/blob/37badfb8a2c5ed7a47fcbd00a7cef2c6dbbe2181/docs/performance/far-terrain-frames.md#center-chunk-reuse-during-sky-propagation)
+
 The retained display-list command limit is now 256 MiB. The earlier cap
 stopped a Far run with 127.9 MiB of live commands. The rebuilt client passed
 a ten-second interval after 65 seconds of warmup, advanced 200 World ticks
