@@ -1,5 +1,13 @@
 # Storage and original references
 
+## Modified UTF-8 in NBT
+
+Buffered NBT reads and writes reuse the string sizes established during
+validation. A Windows benchmark with 64 short strings went from 16.46 to
+13.17 µs per read and from 8.78 to 5.21 µs per write. The authored Chunk
+showed a smaller change. Windows Save and Quit and ten reload cycles passed.
+[Measurements and scope](https://github.com/frankischilling/minecraft-c/blob/737d1a2ab4efbc05fd22c6f8ee249905b5fa78bd/docs/reference/mutf8.md#buffered-string-reads-and-writes)
+
 ## Region commit writes
 
 Region commits write each four-byte length, offset and timestamp in one
