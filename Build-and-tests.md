@@ -193,6 +193,13 @@ crossing and cleanup in `run.json`. Three previously captured route failures
 replayed through the driver retained 561, 599 and 619 ticks.
 [Frame observer diagnostics](https://github.com/frankischilling/minecraft-c/blob/d1f4792a0d6c322bf31e039933719eaab8ab03b7/tests/benchmarks/client_frames.md#saved-world-client-frames)
 
+HUD rectangles now use the bounded Tessellator quad writer with a
+live scene. In the saved-world test, median preparation for 23
+rectangles fell from 6.7 to 3.7 microseconds per frame. Whole-frame
+timings varied. The authored default HUD and sleep overlay PNGs
+matched byte for byte, along with Tessellator and blend checks.
+[HUD measurements](https://github.com/frankischilling/minecraft-c/blob/b80589511ac9a86c56eaf812f07b6a6f839a668b/docs/performance/saved-world-frames.md#hud-rectangle-preparation-and-vignette-timing)
+
 On llvmpipe, the saved-world client spent 5.87 ms in Display.update,
 including 5.73 ms in swap. A diagnostic finish moved 5.44 ms of waiting
 ahead of swap. The event transport now skips native dispatch scans when
