@@ -1111,6 +1111,13 @@ retained-save pairs reduced sampled Gravel addition from 30.20 to
 22.61 ms, with matching World ticks and live Chunk digests.
 [Scheduling measurements](https://github.com/frankischilling/minecraft-c/blob/3a3602020b39abe3c1f1eb28406b4ced37ebb95d/docs/world/scheduling.md#world-insertion)
 
+Repeated Chunk Store reads now check the last successful index slot against
+its live key. The changed-light fixture used fewer thread cycles in all ten
+pairs. Three fixed startup pairs also spent less time inside light drains
+and matched every Chunk snapshot. Whole-probe wall time and live Far frame
+tails varied.
+[Measurements and test results](https://github.com/frankischilling/minecraft-c/blob/43ae834a26262967f69f06aeb3f72e5e6a7a29b0/docs/performance/far-terrain-frames.md#recent-chunk-store-lookups)
+
 ## Scheduled diagnostics in Falling Block and fluid hooks
 
 Falling Block and fluid calls give the World scheduler their existing
